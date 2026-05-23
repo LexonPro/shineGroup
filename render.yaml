@@ -1,0 +1,45 @@
+# Render Blueprint Specification for Shine Group Full-Stack Platform
+# Reference: https://render.com/docs/blueprints
+
+services:
+  # 1. Express Backend Web Service
+  - type: web
+    name: shine-group-api
+    env: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: PORT
+        value: 5000
+      - key: MONGO_URI
+        sync: false # Render will prompt you to enter your secure MongoDB Atlas URI string
+      - key: JWT_SECRET
+        generateValue: true # Render will automatically generate a secure unique crypt-key
+      - key: ADMIN_USERNAME
+        value: admin # Default admin username (changeable in Render panel)
+      - key: ADMIN_PASSWORD
+        value: admin123 # Default admin password (changeable in Render panel)
+
+  # 2. React Frontend Static Site (Hosted completely free on Render!)
+  - type: web
+    name: shine-group-client
+    env: static
+    plan: free
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    publishDir: dist
+    # SPA Rewrite rule to ensure React Router client routes resolve cleanly on reload
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      # Advanced: Auto-bind frontend VITE_API_URL variable to the dynamic API service URL
+      - key: VITE_API_URL
+        fromService:
+          type: web
+          name: shine-group-api
+          property: host
+        value: _placeholder # fallback placeholder, overridden by fromService
