@@ -2,7 +2,7 @@
 # Reference: https://render.com/docs/blueprints
 
 services:
-  # 1. Express Backend Web Service
+  # 1. Express Backend Web Service (Requires free tier plan configuration)
   - type: web
     name: shine-group-api
     env: node
@@ -22,11 +22,10 @@ services:
       - key: ADMIN_PASSWORD
         value: admin123 # Default admin password (changeable in Render panel)
 
-  # 2. React Frontend Static Site (Hosted completely free on Render!)
+  # 2. React Frontend Static Site (Hosted completely free on Render CDN!)
   - type: web
     name: shine-group-client
     runtime: static
-    plan: free
     rootDir: frontend
     buildCommand: npm install && npm run build
     staticPublishPath: dist
