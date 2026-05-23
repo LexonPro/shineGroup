@@ -23,9 +23,8 @@ services:
         value: admin123 # Default admin password (changeable in Render panel)
 
   # 2. React Frontend Static Site (Hosted completely free on Render!)
-  - type: web
+  - type: static
     name: shine-group-client
-    env: static
     plan: free
     rootDir: frontend
     buildCommand: npm install && npm run build
@@ -36,10 +35,9 @@ services:
         source: /*
         destination: /index.html
     envVars:
-      # Advanced: Auto-bind frontend VITE_API_URL variable to the dynamic API service URL
+      # Auto-bind frontend VITE_API_URL variable to the dynamic API service URL
       - key: VITE_API_URL
         fromService:
           type: web
           name: shine-group-api
           property: host
-        value: _placeholder # fallback placeholder, overridden by fromService
