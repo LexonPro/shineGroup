@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { BookOpen, Sun, Shield, ArrowRight, ShieldCheck, Zap, Award, Users } from 'lucide-react';
+import { BookOpen, Sun, Shield, ArrowRight, ShieldCheck, Zap, Award, Users, Cpu } from 'lucide-react';
 
 const Home = () => {
   const containerVariants = {
