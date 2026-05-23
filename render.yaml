@@ -23,12 +23,13 @@ services:
         value: admin123 # Default admin password (changeable in Render panel)
 
   # 2. React Frontend Static Site (Hosted completely free on Render!)
-  - type: static
+  - type: web
     name: shine-group-client
+    runtime: static
     plan: free
     rootDir: frontend
     buildCommand: npm install && npm run build
-    publishDir: dist
+    staticPublishPath: dist
     # SPA Rewrite rule to ensure React Router client routes resolve cleanly on reload
     routes:
       - type: rewrite
