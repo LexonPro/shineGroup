@@ -30,17 +30,22 @@ app.use(express.urlencoded({ extended: true }));
 // Dynamic Self-Seeding Routine
 const seedDatabase = async () => {
   try {
-    // 1. Seed Admin User
-    const adminCount = await Admin.countDocuments();
-    if (adminCount === 0) {
-      const username = process.env.ADMIN_USERNAME || 'admin';
-      const password = process.env.ADMIN_PASSWORD || 'admin123';
-      
+    // 1. Seed Admin User & Heal Corrupted Hashes
+    const username = process.env.ADMIN_USERNAME || 'admin';
+    const password = process.env.ADMIN_PASSWORD || 'admin123';
+    
+    const existingAdmin = await Admin.findOne({ username });
+    if (!existingAdmin) {
       await Admin.create({
         username,
         password // Encrypted by schema pre-save hook
       });
-      console.log(`[SEED] Created default administrator account. Username: "${username}" | Password: "${password}"`);
+      console.log(`[SEED] Created default administrator account. Username: "${username}"`);
+    } else {
+      // Force update the password to guarantee the hash is fresh and not corrupted by old double-hashing
+      existingAdmin.password = password;
+      await existingAdmin.save();
+      console.log(`[SEED] Re-secured administrator account to heal any corrupted double-hashes.`);
     }
 
     // 2. Seed Sample Inquiries (only if database is completely empty)
