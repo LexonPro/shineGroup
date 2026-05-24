@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import { Cpu, Mail, Phone, MapPin, ArrowUp } from 'lucide-react';
 

@@ -1,5 +1,4 @@
-import React, { useState } from 'react';
-import axios from 'axios';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, MapPin, BookOpen, CircleDollarSign, GraduationCap, X, Send, Sparkles, CheckCircle } from 'lucide-react';
 import API from '../utils/api';

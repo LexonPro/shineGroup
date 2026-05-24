@@ -1,12 +1,11 @@
-import React, { useState, useEffect } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { Link, NavLink } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Cpu, Menu, X, BookOpen, Sun, Shield, LayoutDashboard, LogOut } from 'lucide-react';
+import { Cpu, Menu, X, BookOpen, Sun, Shield, LayoutDashboard } from 'lucide-react';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const location = useLocation();
 
   // Track scroll depth to adjust background opacity
   useEffect(() => {

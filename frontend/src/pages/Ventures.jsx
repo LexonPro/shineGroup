@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sun, CheckCircle, Search, CircleDollarSign, Percent, ShieldCheck, Settings, Wrench, X, Send, Sparkles } from 'lucide-react';
 import API from '../utils/api';

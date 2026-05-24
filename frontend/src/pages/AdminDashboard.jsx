@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
 import {
@@ -13,14 +13,12 @@ import {
   RefreshCw,
   Clock,
   CheckCircle,
-  FileSpreadsheet,
-  AlertTriangle,
-  UserCheck
+  AlertTriangle
 } from 'lucide-react';
 import API from '../utils/api';
 
 const AdminDashboard = () => {
-  const { logout, admin } = useAuth();
+  const { logout } = useAuth();
   
   // Dashboard state
   const [activeTab, setActiveTab] = useState('overview'); // overview, education, ventures, security
@@ -30,13 +28,10 @@ const AdminDashboard = () => {
   const [error, setError] = useState('');
   const [actionLoading, setActionLoading] = useState(false);
 
-  // Load metrics and list values on mount
-  useEffect(() => {
-    fetchDashboardData();
-  }, []);
-
-  const fetchDashboardData = async () => {
-    setLoading(true);
+  const fetchDashboardData = async (showSpinner = false) => {
+    if (showSpinner) {
+      setLoading(true);
+    }
     setError('');
     try {
       // Parallel requests for inquiries & stats aggregates
@@ -56,6 +51,19 @@ const AdminDashboard = () => {
       setLoading(false);
     }
   };
+
+  // Load metrics and list values on mount
+  useEffect(() => {
+    let isMounted = true;
+    Promise.resolve().then(() => {
+      if (isMounted) {
+        fetchDashboardData(false);
+      }
+    });
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   // Perform mark contacted status update
   const handleMarkContacted = async (type, id) => {
@@ -514,7 +522,7 @@ const AdminDashboard = () => {
 
         {/* Sync Controls */}
         <button
-          onClick={fetchDashboardData}
+          onClick={() => fetchDashboardData(true)}
           disabled={loading}
           className="w-full flex items-center justify-center gap-2 py-2.5 rounded border border-glassBorder hover:border-neonCyan bg-darkCanvas/40 hover:shadow-[0_0_10px_rgba(0,240,255,0.2)] transition duration-300 text-xs font-orbitron text-gray-400 hover:text-white uppercase tracking-wider disabled:opacity-50"
         >

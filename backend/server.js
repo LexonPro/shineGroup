@@ -160,6 +160,20 @@ app.get('/health', (req, res) => {
 // Port configuration
 const PORT = process.env.PORT || 5000;
 
+// Render Free Tier Keep-Alive Self-Pinger
+const RENDER_EXTERNAL_URL = process.env.RENDER_EXTERNAL_URL;
+if (RENDER_EXTERNAL_URL) {
+  console.log(`[KEEP-ALIVE] Initiating self-ping daemon on host: ${RENDER_EXTERNAL_URL}`);
+  setInterval(async () => {
+    try {
+      const response = await fetch(`${RENDER_EXTERNAL_URL}/health`);
+      console.log(`[KEEP-ALIVE] Pinged self at ${RENDER_EXTERNAL_URL}/health. Status: ${response.status} (${response.statusText})`);
+    } catch (error) {
+      console.error(`[KEEP-ALIVE ERROR] Failed to self-ping:`, error.message);
+    }
+  }, 10 * 60 * 1000); // Ping every 10 minutes to stay clear of Render's 15-minute shutdown timer
+}
+
 app.listen(PORT, () => {
   console.log(`[SERVER] Cybernetic Shine Group Backend Engine active on port: ${PORT}`);
 });

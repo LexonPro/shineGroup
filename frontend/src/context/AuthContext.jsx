@@ -1,51 +1,57 @@
-import React, { createContext, useState, useEffect, useContext } from 'react';
-import axios from 'axios';
+/* eslint-disable react-refresh/only-export-components */
+import { createContext, useState, useEffect, useContext } from 'react';
+import API from '../utils/api';
 
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   const [admin, setAdmin] = useState(null);
-  const [loading, setLoading] = useState(true);
   const [token, setToken] = useState(localStorage.getItem('adminToken') || null);
+  // Lazy initialize loading state based on presence of a token to avoid synchronous state transitions in effects
+  const [loading, setLoading] = useState(!!localStorage.getItem('adminToken'));
 
-  // Setup default axios authorization header if token exists
+  const logout = () => {
+    localStorage.removeItem('adminToken');
+    setToken(null);
+    setAdmin(null);
+    setLoading(false);
+  };
+
+  // Verify security profile with backend on startup if token is present
   useEffect(() => {
-    if (token) {
-      axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-      localStorage.setItem('adminToken', token);
-      
-      // Optionally verify profile with backend
-      axios.get('http://localhost:5000/api/auth/profile')
-        .then(response => {
+    if (!token) return;
+
+    let isMounted = true;
+    
+    API.get('/auth/profile')
+      .then(response => {
+        if (isMounted) {
           if (response.data.success) {
             setAdmin(response.data.admin);
           } else {
             logout();
           }
-        })
-        .catch(err => {
-          console.error('[AUTH CONTEXT] Token verification failed:', err.message);
-          // If server is down, keep the token but clear loading
-        })
-        .finally(() => setLoading(false));
-    } else {
-      delete axios.defaults.headers.common['Authorization'];
-      localStorage.removeItem('adminToken');
-      setAdmin(null);
-      setLoading(false);
-    }
+        }
+      })
+      .catch(err => {
+        console.error('[AUTH CONTEXT] Token verification failed:', err.message);
+        // Do not wipe local auth token if connection failed (e.g. backend warming up/offline)
+      })
+      .finally(() => {
+        if (isMounted) {
+          setLoading(false);
+        }
+      });
+
+    return () => {
+      isMounted = false;
+    };
   }, [token]);
 
   const login = (jwtToken, adminData) => {
+    localStorage.setItem('adminToken', jwtToken);
     setToken(jwtToken);
     setAdmin(adminData);
-  };
-
-  const logout = () => {
-    setToken(null);
-    setAdmin(null);
-    localStorage.removeItem('adminToken');
-    delete axios.defaults.headers.common['Authorization'];
   };
 
   return (

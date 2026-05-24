@@ -1,4 +1,3 @@
-import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import Navbar from './components/Navbar';
@@ -6,6 +5,7 @@ import Footer from './components/Footer';
 import ParticleBg from './components/ParticleBg';
 import WhatsAppButton from './components/WhatsAppButton';
 import ProtectedRoute from './components/ProtectedRoute';
+import BackendStatus from './components/BackendStatus';
 
 // Import Pages
 import Home from './pages/Home';
@@ -50,6 +50,9 @@ function App() {
 
           {/* Floating WhatsApp Interactive Button */}
           <WhatsAppButton />
+
+          {/* Real-time Cybernetic Backend Warmup Status Dot */}
+          <BackendStatus />
 
           {/* Glowing Futuristic Glass Footer */}
           <Footer />

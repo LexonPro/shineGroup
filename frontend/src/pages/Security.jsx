@@ -1,10 +1,9 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Shield, ShieldAlert, Award, Star, UserCheck, ShieldCheck, Users, Clock, MapPin, X, Send, Sparkles, CheckCircle } from 'lucide-react';
+import { Shield, ShieldAlert, Award, Star, UserCheck, ShieldCheck, Users, Clock, X, Send, Sparkles, CheckCircle } from 'lucide-react';
 import API from '../utils/api';
 
 const Security = () => {
-  const [selectedService, setSelectedService] = useState('All');
   const [activeServiceForForm, setActiveServiceForForm] = useState(null);
 
   // Inquiry form states
