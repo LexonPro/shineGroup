@@ -146,6 +146,17 @@ app.get('/', (req, res) => {
   });
 });
 
+// Health Check Route
+app.get('/health', (req, res) => {
+  res.status(200).json({
+    success: true,
+    status: 'OK',
+    message: 'Server is running successfully',
+    uptime: process.uptime(),
+    timestamp: new Date()
+  });
+});
+
 // Port configuration
 const PORT = process.env.PORT || 5000;
 
