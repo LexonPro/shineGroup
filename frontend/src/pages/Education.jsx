@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, MapPin, BookOpen, CircleDollarSign, GraduationCap, X, Send, Sparkles, CheckCircle } from 'lucide-react';
 import API from '../utils/api';
+import educationBanner from '../assets/education_banner.png';
 
 const Education = () => {
   const [searchTerm, setSearchTerm] = useState('');
@@ -196,8 +197,17 @@ const Education = () => {
           <span className="px-3 py-1 bg-brandNavy/5 text-brandNavy border border-brandNavy/15 rounded-md">Since 2015</span>
           <span className="px-3 py-1 bg-[#25D366]/10 text-emerald-700 border border-[#25D366]/20 rounded-md">Counselor Support</span>
         </div>
+
+        {/* Complete Official Banner */}
+        <div className="w-full max-w-4xl rounded-xl overflow-hidden shadow-2xl border border-brandGold/20 mt-8 mb-2 relative group bg-[#0C1226]">
+          <img 
+            src={educationBanner} 
+            alt="Shine Group of Education Official Banner" 
+            className="w-full h-auto object-cover object-center transform group-hover:scale-[1.008] transition-transform duration-500"
+          />
+        </div>
         
-        <div className="w-12 h-[2px] bg-brandGold mt-4"></div>
+        <div className="w-12 h-[2px] bg-brandGold mt-6"></div>
       </div>
 
       {/* SEARCH AND FILTERS */}
