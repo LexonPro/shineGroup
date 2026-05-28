@@ -32,14 +32,14 @@ const WhatsAppButton = () => {
       href={`https://wa.me/${WHATSAPP_NUMBER}?text=${getWhatsAppMessage()}`}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 bg-[#25D366] hover:bg-[#20ba59] text-white font-semibold rounded-full shadow-[0_8px_25px_rgba(37,211,102,0.3)] transition-all duration-300 transform hover:scale-105 active:scale-95 group font-outfit text-xs font-bold tracking-wider uppercase"
+      className="fixed bottom-6 right-6 z-50 flex items-center justify-center gap-2 w-12 h-12 sm:w-auto sm:h-auto p-3 sm:px-5 sm:py-3.5 bg-[#25D366] hover:bg-[#20ba59] text-white font-semibold rounded-full shadow-[0_8px_25px_rgba(37,211,102,0.3)] transition-all duration-300 transform hover:scale-105 active:scale-95 group font-outfit text-xs font-bold tracking-wider uppercase"
     >
       {/* Dynamic Glow Wave effect */}
       <span className="absolute -inset-1 rounded-full bg-[#25D366] opacity-25 blur-sm group-hover:opacity-45 transition duration-300 -z-10 animate-pulse"></span>
       
       {/* WhatsApp SVG Icon */}
       <svg
-        className="w-4.5 h-4.5 fill-current"
+        className="w-5 h-5 fill-current shrink-0"
         viewBox="0 0 24 24"
         xmlns="http://www.w3.org/2000/svg"
       >

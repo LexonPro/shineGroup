@@ -101,7 +101,7 @@ const Navbar = () => {
               className="flex items-center gap-1.5 px-5 py-2 rounded bg-brandGold text-brandNavyDark text-xs font-outfit font-bold uppercase tracking-widest transition-all duration-300 hover:bg-brandGoldLight hover:scale-105"
             >
               <LayoutDashboard className="w-3.5 h-3.5" />
-              Console
+              Admin Panel
             </Link>
           ) : (
             <Link
@@ -160,7 +160,7 @@ const Navbar = () => {
                   className="flex items-center justify-center gap-2 py-3 rounded bg-brandGold text-brandNavyDark text-xs font-outfit font-bold uppercase tracking-widest"
                 >
                   <LayoutDashboard className="w-4 h-4" />
-                  Admin Console
+                  Admin Panel
                 </Link>
               ) : (
                 <Link

@@ -343,7 +343,7 @@ const AdminDashboard = () => {
               className="w-full flex items-center justify-center gap-2 py-3 bg-brandNavy hover:bg-brandNavyLight text-white hover:text-brandGold text-xs font-outfit font-bold uppercase tracking-widest rounded-lg transition-all duration-300 shadow-md mt-2"
             >
               <Download className="w-3.5 h-3.5" />
-              Backup Console Core (JSON)
+              Export Database Backup (JSON)
             </button>
           </div>
 
@@ -497,7 +497,7 @@ const AdminDashboard = () => {
 
           <div className="flex flex-col">
             <span className="font-outfit font-bold text-sm text-white tracking-widest">
-              CONSOLE CORE
+              ADMIN PANEL
             </span>
             <span className="text-[9px] font-outfit tracking-widest text-brandGold uppercase mt-1">
               Admin Session Active
