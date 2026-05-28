@@ -24,8 +24,8 @@ function App() {
           {/* Sticky Premium Navbar */}
           <Navbar />
           
-          {/* Main Content Area with padding for the fixed Navbar */}
-          <main className="flex-grow pt-24">
+          {/* Main Content Area */}
+          <main className="flex-grow">
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/education" element={<Education />} />

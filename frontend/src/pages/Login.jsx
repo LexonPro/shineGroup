@@ -43,7 +43,7 @@ const Login = () => {
   };
 
   return (
-    <div className="relative min-h-[80vh] flex items-center justify-center px-6 bg-offWhite">
+    <div className="relative min-h-[80vh] flex items-center justify-center px-6 pt-28 pb-16 bg-offWhite">
       
       <motion.div
         initial={{ y: 20, opacity: 0 }}

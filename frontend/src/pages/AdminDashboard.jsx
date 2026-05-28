@@ -483,7 +483,7 @@ const AdminDashboard = () => {
   };
 
   return (
-    <div className="relative w-full px-6 py-12 max-w-7xl mx-auto flex flex-col lg:flex-row gap-8 bg-offWhite min-h-screen">
+    <div className="relative w-full px-6 pt-28 pb-12 max-w-7xl mx-auto flex flex-col lg:flex-row gap-8 bg-offWhite min-h-screen">
       
       {/* SIDEBAR NAVIGATION PANEL */}
       <aside className="w-full lg:w-64 shrink-0 flex flex-col gap-4">

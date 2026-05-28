@@ -145,7 +145,7 @@ const Ventures = () => {
   const setupMetrics = calculateSolarSetup(calculatorInput);
 
   return (
-    <div className="relative w-full px-6 py-16 max-w-7xl mx-auto bg-offWhite min-h-screen text-charcoal">
+    <div className="relative w-full px-6 pt-28 pb-16 max-w-7xl mx-auto bg-offWhite min-h-screen text-charcoal">
       
       {/* 1. SECTION HEADER */}
       <div className="flex flex-col items-center gap-2 text-center mb-16 mt-6">

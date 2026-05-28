@@ -71,19 +71,19 @@ const Home = () => {
     {
       title: 'Shine Education',
       desc: 'Empowering minds through quality education, innovative learning, and holistic development.',
-      icon: <GraduationCap className="w-10 h-10 text-brandNavy" />,
+      icon: <GraduationCap className="w-10 h-10" />,
       link: '/education'
     },
     {
       title: 'Shine Ventures',
       desc: 'Investing in ideas, supporting growth, and building ventures that shape the future.',
-      icon: <Briefcase className="w-10 h-10 text-brandNavy" />,
+      icon: <Briefcase className="w-10 h-10" />,
       link: '/ventures'
     },
     {
       title: 'Shine Security Services',
       desc: 'Providing professional security solutions to ensure safety, protection, and peace of mind.',
-      icon: <Shield className="w-10 h-10 text-brandNavy" />,
+      icon: <Shield className="w-10 h-10" />,
       link: '/security'
     }
   ];
@@ -125,7 +125,7 @@ const Home = () => {
     <div className="relative w-full overflow-hidden bg-offWhite text-charcoal">
       
       {/* 1. PROFESSIONAL HERO SECTION */}
-      <section className="relative min-h-[90vh] flex items-center bg-brandNavyDark text-white pt-12 md:pt-0">
+      <section className="relative min-h-[90vh] flex items-center bg-brandNavyDark text-white pt-28 pb-16">
         
         {/* Background Image with Blended Dark Overlay */}
         <div className="absolute inset-0 z-0">
@@ -243,7 +243,7 @@ const Home = () => {
                 <div className="absolute top-0 left-0 w-full h-[4px] bg-brandGold rounded-t-xl opacity-0 group-hover:opacity-100 transition duration-300"></div>
                 
                 {/* Icon Box */}
-                <div className="p-4 rounded-xl bg-gray-50 w-fit mb-6 border border-gray-100 group-hover:bg-brandNavy group-hover:text-white transition duration-300">
+                <div className="p-4 rounded-xl bg-gray-50 w-fit mb-6 border border-gray-100 text-brandNavy group-hover:bg-brandNavy group-hover:text-white transition duration-300">
                   {div.icon}
                 </div>
 
