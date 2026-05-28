@@ -11,6 +11,10 @@ const VenturesInquirySchema = new mongoose.Schema({
     required: true,
     trim: true
   },
+  email: {
+    type: String,
+    trim: true
+  },
   city: {
     type: String,
     required: true,

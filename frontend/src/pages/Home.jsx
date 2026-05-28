@@ -64,30 +64,33 @@ const Home = () => {
         res = await API.post('/inquiries/ventures', {
           name: contactData.name,
           phone: contactData.phone,
+          email: contactData.email,
           city: 'Corporate HQ Site',
           requirement: 'Ventures Inquiry via Home Contact',
           budget: '$5,000 - $10,000',
-          message: `[Email: ${contactData.email}] ${contactData.message}`
+          message: contactData.message
         });
       } else if (dept === 'Shine Security Services') {
         res = await API.post('/inquiries/security', {
           name: contactData.name,
           phone: contactData.phone,
+          email: contactData.email,
           serviceType: 'Executive Shielding Inquiry',
           location: 'HQ Deployment',
           requirement: 'Security Service requested via Home Contact',
           duration: 'Indefinite',
-          message: `[Email: ${contactData.email}] ${contactData.message}`
+          message: contactData.message
         });
       } else {
         // General Inquiry routed to ventures
         res = await API.post('/inquiries/ventures', {
           name: contactData.name,
           phone: contactData.phone,
+          email: contactData.email,
           city: 'Corporate HQ Site',
           requirement: 'General Corporate Contact Inquiry',
           budget: 'Less than $5,000',
-          message: `[Email: ${contactData.email}] ${contactData.message}`
+          message: contactData.message
         });
       }
 

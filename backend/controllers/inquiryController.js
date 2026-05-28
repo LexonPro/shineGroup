@@ -38,7 +38,7 @@ const createEducationInquiry = async (req, res) => {
 // @route   POST /api/inquiries/ventures
 // @access  Public
 const createVenturesInquiry = async (req, res) => {
-  const { name, phone, city, requirement, budget, message } = req.body;
+  const { name, phone, email, city, requirement, budget, message } = req.body;
 
   try {
     if (!name || !phone || !city || !requirement || !budget || !message) {
@@ -48,6 +48,7 @@ const createVenturesInquiry = async (req, res) => {
     const inquiry = await VenturesInquiry.create({
       name,
       phone,
+      email,
       city,
       requirement,
       budget,
@@ -69,7 +70,7 @@ const createVenturesInquiry = async (req, res) => {
 // @route   POST /api/inquiries/security
 // @access  Public
 const createSecurityInquiry = async (req, res) => {
-  const { name, phone, serviceType, location, requirement, duration, message } = req.body;
+  const { name, phone, email, serviceType, location, requirement, duration, message } = req.body;
 
   try {
     if (!name || !phone || !serviceType || !location || !requirement || !duration || !message) {
@@ -79,6 +80,7 @@ const createSecurityInquiry = async (req, res) => {
     const inquiry = await SecurityInquiry.create({
       name,
       phone,
+      email,
       serviceType,
       location,
       requirement,
