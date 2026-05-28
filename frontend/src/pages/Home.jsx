@@ -472,7 +472,7 @@ const Home = () => {
 
             <div className="flex flex-col sm:flex-row gap-4 shrink-0 w-full md:w-auto">
               <a 
-                href="https://wa.me/917355578289?text=Hello%20Shine%20Group%20I%20want%2520to%2520inquire%2520about%2520your%2520services."
+                href="https://wa.me/917355578289?text=Hello%20Shine%20Group%20I%20want%20to%20inquire%20about%20your%20services."
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="gold-btn px-6 py-3.5 rounded text-center text-xs tracking-wider uppercase font-bold"

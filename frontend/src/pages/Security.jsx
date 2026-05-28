@@ -238,7 +238,7 @@ const Security = () => {
                 Inquire Service
               </button>
               <a
-                href="https://wa.me/917355578289?text=Hello%20Shine%20Security%20Services%2C%20I%2520need%2520security%2520coverage."
+                href="https://wa.me/917355578289?text=Hello%20Shine%20Security%20Services%2C%20I%20need%20security%20coverage."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-4 py-2.5 rounded-lg border border-gray-200 text-emerald-600 hover:border-brandGold hover:text-brandGold transition duration-300 text-xs font-outfit font-bold tracking-widest uppercase flex items-center justify-center gap-1.5"
