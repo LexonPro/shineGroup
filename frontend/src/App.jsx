@@ -21,10 +21,7 @@ function App() {
       <Router>
         <div className="relative min-h-screen flex flex-col overflow-hidden">
           
-          {/* Animated Matrix Particle Canvas Background */}
-          <ParticleBg />
-          
-          {/* Fixed Glowing Glass Navbar */}
+          {/* Sticky Premium Navbar */}
           <Navbar />
           
           {/* Main Content Area with padding for the fixed Navbar */}

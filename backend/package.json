@@ -1,7 +1,7 @@
 {
   "name": "shine-group-backend",
   "version": "1.0.0",
-  "description": "Futuristic Shine Group backend API service",
+  "description": "Shine Group Premium Business Corporate backend API service",
   "main": "server.js",
   "type": "commonjs",
   "scripts": {

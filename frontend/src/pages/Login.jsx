@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Cpu, Lock, User, Sparkles, AlertCircle } from 'lucide-react';
+import { Lock, User, Sparkles, AlertCircle } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import API from '../utils/api';
 
@@ -36,47 +36,45 @@ const Login = () => {
       }
     } catch (err) {
       console.error(err);
-      setError(err.response?.data?.message || 'Access Denied: Invalid Authentication');
+      setError(err.response?.data?.message || 'Access Denied: Invalid Administrative Credentials');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="relative min-h-[75vh] flex items-center justify-center px-6">
-      {/* Sci-Fi Grid lines */}
-      <div className="absolute inset-0 cyber-grid -z-20 pointer-events-none opacity-20"></div>
+    <div className="relative min-h-[80vh] flex items-center justify-center px-6 bg-offWhite">
       
-      {/* Glowing core bg */}
-      <div className="absolute w-[350px] h-[350px] radial-glow -z-10 opacity-70"></div>
-
       <motion.div
-        initial={{ y: 30, opacity: 0 }}
+        initial={{ y: 20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ type: 'spring', stiffness: 80, damping: 15 }}
-        className="w-full max-w-sm glass-card border border-glassBorder rounded-xl p-8 shadow-[0_20px_50px_rgba(0,0,0,0.8)] relative overflow-hidden"
+        transition={{ type: 'spring', stiffness: 100, damping: 18 }}
+        className="w-full max-w-sm bg-brandNavyDark text-white border border-white/5 rounded-2xl p-8 shadow-2xl relative overflow-hidden text-left"
       >
-        {/* Glow neon top strip */}
-        <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-neonPurple to-neonCyan"></div>
+        {/* Gold Accent Top Line */}
+        <div className="absolute top-0 left-0 w-full h-[4px] bg-brandGold"></div>
 
         {/* Brand Icon Header */}
-        <div className="flex flex-col items-center gap-2 mb-8 text-center">
-          <div className="relative flex items-center justify-center w-12 h-12 rounded bg-gradient-to-tr from-neonPurple to-neonCyan p-[1px] shadow-neon-purple animate-pulse-glow">
-            <div className="w-full h-full rounded bg-darkCanvas flex items-center justify-center text-neonCyan">
-              <Cpu className="w-6 h-6" />
-            </div>
-          </div>
-          <h2 className="font-orbitron font-extrabold text-lg text-white uppercase tracking-widest mt-2 text-glow-cyan">
-            PORTAL SIGN IN
+        <div className="flex flex-col items-center gap-2 mb-8 text-center mt-2">
+          
+          {/* Logo representation */}
+          <svg className="w-12 h-12 text-brandGold" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="50,6 92,30 92,70 50,94 8,70 8,30" stroke="#C5A880" strokeWidth="5" fill="none" strokeLinejoin="round"/>
+            <polygon points="50,20 78,36 78,64 50,80 22,64 22,36" stroke="#ffffff" strokeWidth="2.5" fill="none" opacity="0.9" strokeLinejoin="round"/>
+            <path d="M50 32L68 50L50 68L32 50Z" fill="#C5A880" />
+          </svg>
+
+          <h2 className="font-outfit font-bold text-xl text-white uppercase tracking-wider mt-4">
+            Portal Sign In
           </h2>
-          <span className="text-[9px] font-orbitron tracking-widest text-neonPurple uppercase -mt-1 font-semibold">
+          <span className="text-[10px] font-outfit tracking-widest text-brandGold uppercase font-semibold">
             Administrative Access Only
           </span>
         </div>
 
-        {/* Input validations error alerts */}
+        {/* Alert Error Feedbacks */}
         {error && (
-          <div className="p-3 mb-6 rounded border border-red-500/30 bg-red-950/20 text-red-400 text-xs flex items-center gap-2">
+          <div className="p-3 mb-6 rounded-lg border border-red-500/20 bg-red-950/20 text-red-400 text-xs flex items-center gap-2">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{error}</span>
           </div>
@@ -85,42 +83,42 @@ const Login = () => {
         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
           {/* Username Input */}
           <div className="flex flex-col gap-2">
-            <label className="font-orbitron text-[10px] text-gray-400 uppercase tracking-widest">
+            <label className="font-outfit text-[11px] font-bold text-gray-400 uppercase tracking-wider">
               Terminal Identifier
             </label>
             <div className="relative">
-              <User className="w-4 h-4 text-gray-500 absolute left-3 top-3" />
+              <User className="w-4.5 h-4.5 text-gray-500 absolute left-3 top-3" />
               <input
                 type="text"
                 required
                 placeholder="e.g. admin"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                className="w-full pl-9 pr-4 py-2.5 text-xs rounded glass-input border border-glassBorder"
+                className="w-full pl-9 pr-4 py-2.5 text-xs rounded-lg glass-input-dark"
               />
             </div>
           </div>
 
           {/* Password Input */}
           <div className="flex flex-col gap-2">
-            <label className="font-orbitron text-[10px] text-gray-400 uppercase tracking-widest">
+            <label className="font-outfit text-[11px] font-bold text-gray-400 uppercase tracking-wider">
               Security Cipher
             </label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-gray-500 absolute left-3 top-3" />
+              <Lock className="w-4.5 h-4.5 text-gray-500 absolute left-3 top-3" />
               <input
                 type="password"
                 required
                 placeholder="e.g. admin123"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full pl-9 pr-4 py-2.5 text-xs rounded glass-input border border-glassBorder"
+                className="w-full pl-9 pr-4 py-2.5 text-xs rounded-lg glass-input-dark"
               />
             </div>
           </div>
 
           {/* Seed credentials notice */}
-          <span className="text-[9px] text-gray-500 font-mono text-center -mt-1">
+          <span className="text-[10px] text-gray-500 font-mono text-center -mt-1 block">
             Developer Defaults: admin / admin123
           </span>
 
@@ -128,14 +126,14 @@ const Login = () => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full flex items-center justify-center gap-2 py-3 bg-gradient-to-r from-neonPurple to-neonCyan hover:scale-[1.02] text-white text-xs font-orbitron uppercase tracking-widest font-semibold rounded futuristic-btn shadow-neon-purple mt-2 disabled:opacity-50"
+            className="w-full flex items-center justify-center gap-2 py-3.5 mt-2 bg-brandGold hover:bg-brandGoldLight text-brandNavyDark text-xs font-outfit font-bold uppercase tracking-widest rounded-lg transition-all duration-300 disabled:opacity-50"
           >
             {loading ? (
-              <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+              <span className="w-4 h-4 border-2 border-brandNavyDark border-t-transparent rounded-full animate-spin"></span>
             ) : (
               <>
-                <Sparkles className="w-3.5 h-3.5 animate-spin-slow" />
-                Authenticate Terminal
+                <Sparkles className="w-3.5 h-3.5" />
+                Authenticate Session
               </>
             )}
           </button>

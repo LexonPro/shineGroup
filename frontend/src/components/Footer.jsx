@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Cpu, Mail, Phone, MapPin, ArrowUp } from 'lucide-react';
+import { Mail, Phone, MapPin, ArrowUp, Send } from 'lucide-react';
 
 const Footer = () => {
   const scrollToTop = () => {
@@ -9,31 +9,43 @@ const Footer = () => {
     });
   };
 
+  const Logo = () => (
+    <div className="flex items-center gap-3">
+      <svg className="w-8 h-8 text-brandGold shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="50,8 88,30 88,70 50,92 12,70 12,30" stroke="#C5A880" strokeWidth="4.5" fill="none" strokeLinejoin="round"/>
+        <polygon points="50,22 76,38 76,62 50,78 24,62 24,38" stroke="#ffffff" strokeWidth="2" fill="none" opacity="0.8" strokeLinejoin="round"/>
+        <path d="M50 8V92" stroke="#C5A880" strokeWidth="2" strokeDasharray="3 3"/>
+        <path d="M50 35L65 50L50 65L35 50Z" fill="#C5A880" opacity="0.9"/>
+      </svg>
+      <div className="flex flex-col select-none">
+        <span className="font-outfit font-bold text-md tracking-wider text-white leading-none">
+          SHINE GROUP
+        </span>
+        <span className="text-[7px] font-outfit tracking-widest text-brandGold uppercase mt-1">
+          Building Trust. Creating Value.
+        </span>
+      </div>
+    </div>
+  );
+
   return (
-    <footer className="relative w-full overflow-hidden border-t border-glassBorder bg-darkCanvas/80 backdrop-blur-md mt-24">
-      {/* Visual cybernetic accent lines */}
-      <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-neonCyan to-transparent"></div>
+    <footer className="relative w-full overflow-hidden border-t border-white/5 bg-[#070B18] text-white">
+      {/* Fine gold accent line at top */}
+      <div className="absolute top-0 left-0 w-full h-[1.5px] bg-[#C5A880]"></div>
       
       <div className="max-w-7xl mx-auto px-6 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           
-          {/* Section 1: Logo & Tagline */}
-          <div className="flex flex-col gap-4">
-            <Link to="/" className="flex items-center gap-2 group w-fit">
-              <div className="relative flex items-center justify-center w-8 h-8 rounded bg-gradient-to-tr from-neonPurple to-neonCyan p-[1px]">
-                <div className="w-full h-full rounded bg-darkCanvas flex items-center justify-center text-neonCyan">
-                  <Cpu className="w-4 h-4" />
-                </div>
-              </div>
-              <span className="font-orbitron font-extrabold text-md tracking-wider text-white">
-                SHINE GROUP
-              </span>
+          {/* Section 1: Logo, Tagline & Socials */}
+          <div className="flex flex-col gap-6">
+            <Link to="/" className="w-fit">
+              <Logo />
             </Link>
-            <p className="text-gray-400 text-xs leading-relaxed max-w-sm">
-              Empowering Education, Business & Security. We are a pioneering consortium spearheading multi-sector technological evolution and next-gen operational security.
+            <p className="text-gray-400 text-xs leading-relaxed max-w-sm font-light">
+              Shine Group is a diversified organization offering premier services in professional education, clean energy ventures, and high-security defense protocols.
             </p>
             
-            {/* Social Links */}
+            {/* Social Icons */}
             <div className="flex gap-4 mt-2">
               {[
                 { 
@@ -43,7 +55,7 @@ const Footer = () => {
                     </svg>
                   ), 
                   href: 'https://facebook.com', 
-                  color: 'hover:text-[#1877F2] hover:shadow-[0_0_10px_rgba(24,119,242,0.5)]' 
+                  color: 'hover:text-[#C5A880] hover:border-[#C5A880]' 
                 },
                 { 
                   icon: (
@@ -52,7 +64,7 @@ const Footer = () => {
                     </svg>
                   ), 
                   href: 'https://twitter.com', 
-                  color: 'hover:text-[#1DA1F2] hover:shadow-[0_0_10px_rgba(29,161,242,0.5)]' 
+                  color: 'hover:text-[#C5A880] hover:border-[#C5A880]' 
                 },
                 { 
                   icon: (
@@ -61,7 +73,7 @@ const Footer = () => {
                     </svg>
                   ), 
                   href: 'https://linkedin.com', 
-                  color: 'hover:text-[#0A66C2] hover:shadow-[0_0_10px_rgba(10,102,194,0.5)]' 
+                  color: 'hover:text-[#C5A880] hover:border-[#C5A880]' 
                 }
               ].map((item, idx) => (
                 <a
@@ -69,7 +81,7 @@ const Footer = () => {
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`w-8 h-8 rounded-md bg-white/5 border border-glassBorder flex items-center justify-center text-gray-400 transition-all duration-300 ${item.color} hover:bg-white/10 hover:border-transparent`}
+                  className={`w-9 h-9 rounded-md bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 transition-all duration-300 ${item.color} hover:bg-white/10`}
                 >
                   {item.icon}
                 </a>
@@ -77,59 +89,85 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Section 2: Division Navigation */}
-          <div className="flex flex-col gap-4">
-            <h4 className="font-orbitron font-semibold text-xs text-white tracking-widest uppercase text-glow-cyan">
-              Sectors
+          {/* Section 2: Quick Links */}
+          <div className="flex flex-col gap-6">
+            <h4 className="font-outfit font-bold text-xs text-white tracking-widest uppercase">
+              Quick Links
             </h4>
-            <div className="flex flex-col gap-2.5 text-xs text-gray-400">
-              <Link to="/education" className="hover:text-neonCyan transition duration-300 hover:translate-x-1 inline-block">
+            <div className="flex flex-col gap-3.5 text-xs text-gray-450 font-light">
+              <Link to="/" className="hover:text-brandGold transition duration-300 hover:translate-x-1 inline-block">
+                Home
+              </Link>
+              <a href="#about" className="hover:text-brandGold transition duration-300 hover:translate-x-1 inline-block">
+                About Us
+              </a>
+              <a href="#services" className="hover:text-brandGold transition duration-300 hover:translate-x-1 inline-block">
+                Services
+              </a>
+              <a href="#divisions" className="hover:text-brandGold transition duration-300 hover:translate-x-1 inline-block">
+                Businesses
+              </a>
+              <a href="#contact" className="hover:text-brandGold transition duration-300 hover:translate-x-1 inline-block">
+                Contact Us
+              </a>
+            </div>
+          </div>
+
+          {/* Section 3: Our Businesses */}
+          <div className="flex flex-col gap-6">
+            <h4 className="font-outfit font-bold text-xs text-white tracking-widest uppercase">
+              Our Businesses
+            </h4>
+            <div className="flex flex-col gap-3.5 text-xs text-gray-450 font-light">
+              <Link to="/education" className="hover:text-brandGold transition duration-300 hover:translate-x-1 inline-block">
                 Shine Education
               </Link>
-              <Link to="/ventures" className="hover:text-neonCyan transition duration-300 hover:translate-x-1 inline-block">
-                Shine Ventures (Solar)
+              <Link to="/ventures" className="hover:text-brandGold transition duration-300 hover:translate-x-1 inline-block">
+                Shine Ventures
               </Link>
-              <Link to="/security" className="hover:text-neonCyan transition duration-300 hover:translate-x-1 inline-block">
+              <Link to="/security" className="hover:text-brandGold transition duration-300 hover:translate-x-1 inline-block">
                 Shine Security Services
               </Link>
             </div>
           </div>
 
-          {/* Section 3: Legal & Resources */}
-          <div className="flex flex-col gap-4">
-            <h4 className="font-orbitron font-semibold text-xs text-white tracking-widest uppercase text-glow-purple">
-              Console Portal
+          {/* Section 4: Contact & Newsletter */}
+          <div className="flex flex-col gap-6">
+            <h4 className="font-outfit font-bold text-xs text-white tracking-widest uppercase">
+              Contact Info
             </h4>
-            <div className="flex flex-col gap-2.5 text-xs text-gray-400">
-              <Link to="/login" className="hover:text-neonPurple transition duration-300 hover:translate-x-1 inline-block">
-                Administrative Terminal
-              </Link>
-              <Link to="/admin" className="hover:text-neonPurple transition duration-300 hover:translate-x-1 inline-block">
-                Core Command Center
-              </Link>
-              <a href="#about" className="hover:text-neonPurple transition duration-300 hover:translate-x-1 inline-block">
-                Global Operations
-              </a>
-            </div>
-          </div>
+            <div className="flex flex-col gap-4 text-xs text-gray-450 font-light">
+              <div className="flex items-center gap-3">
+                <Phone className="w-4 h-4 text-brandGold shrink-0" />
+                <span>7355578289</span>
+              </div>
+              <div className="flex items-center gap-3">
+                <Mail className="w-4 h-4 text-brandGold shrink-0" />
+                <span>info@shinegroup.com</span>
+              </div>
+              <div className="flex items-start gap-3">
+                <MapPin className="w-4 h-4 text-brandGold shrink-0 mt-0.5" />
+                <span>India</span>
+              </div>
 
-          {/* Section 4: Contact Information */}
-          <div className="flex flex-col gap-4">
-            <h4 className="font-orbitron font-semibold text-xs text-white tracking-widest uppercase text-glow-green">
-              Headquarters
-            </h4>
-            <div className="flex flex-col gap-3 text-xs text-gray-400">
-              <div className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-neonGreen shrink-0 mt-0.5" />
-                <span>101 Cyber Heights, 4th Block, Silicon Valley, CA 94025</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-neonGreen shrink-0" />
-                <span>+1 555-0100 (HQ Support)</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-neonGreen shrink-0" />
-                <span>inquiries@shinegroup.com</span>
+              {/* Newsletter Form */}
+              <div className="flex flex-col gap-2 mt-2">
+                <span className="text-[10px] text-gray-450 font-outfit uppercase tracking-widest font-semibold">Newsletter</span>
+                <form onSubmit={(e) => e.preventDefault()} className="flex items-center w-full max-w-[280px]">
+                  <input
+                    type="email"
+                    placeholder="Enter your email"
+                    required
+                    className="w-full px-3 py-2 text-xs rounded-l-md glass-input-dark border-r-0 border-white/10"
+                  />
+                  <button
+                    type="submit"
+                    className="p-2.5 rounded-r-md bg-brandGold text-brandNavyDark hover:bg-brandGoldLight transition duration-300 shrink-0"
+                    aria-label="Subscribe"
+                  >
+                    <Send className="w-3.5 h-3.5" />
+                  </button>
+                </form>
               </div>
             </div>
           </div>
@@ -137,17 +175,24 @@ const Footer = () => {
         </div>
 
         {/* Divider */}
-        <hr className="border-glassBorder my-10" />
+        <hr className="border-white/5 my-10" />
 
         {/* Bottom Section */}
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-[11px] text-gray-500 font-orbitron">
-          <span>&copy; {new Date().getFullYear()} SHINE GROUP. All operations authenticated under standard protocol.</span>
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-6 text-[11px] text-gray-500 font-outfit px-6 pb-10">
+          <span>&copy; {new Date().getFullYear()} Shine Group. All Rights Reserved.</span>
+          
+          <div className="flex items-center gap-6">
+            <Link to="/login" className="hover:text-brandGold transition">Privacy Policy</Link>
+            <span className="text-gray-700">|</span>
+            <Link to="/login" className="hover:text-brandGold transition">Terms &amp; Conditions</Link>
+          </div>
+
           <button
             onClick={scrollToTop}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white/5 border border-glassBorder text-gray-400 hover:text-neonCyan hover:border-neonCyan transition-all duration-300"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white/5 border border-white/10 text-gray-400 hover:text-brandGold hover:border-brandGold transition-all duration-300"
           >
             <ArrowUp className="w-3.5 h-3.5" />
-            <span>Ascend Terminal</span>
+            <span>Scroll Top</span>
           </button>
         </div>
       </div>

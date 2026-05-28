@@ -56,7 +56,7 @@ const seedDatabase = async () => {
           name: 'Sarah Johnson',
           phone: '+1 555-0199',
           email: 'sarah.j@example.com',
-          interestedCollege: 'Shine Futuristic Institute of Technology',
+          interestedCollege: 'Shine Institute of Advanced Technology',
           message: 'Interested in B.Tech in Artificial Intelligence. What is the fee structure and placement details?',
           status: 'pending',
           createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000) // 3 days ago
@@ -105,7 +105,7 @@ const seedDatabase = async () => {
     if (securityCount === 0) {
       await SecurityInquiry.insertMany([
         {
-          name: 'Cybernetic Tech Expo',
+          name: 'Shine Corporate Summit',
           phone: '+1 555-0105',
           serviceType: 'Event Security',
           location: 'Vegas Convention Center',
@@ -146,7 +146,7 @@ app.use('/api/stats', require('./routes/stats'));
 app.get('/', (req, res) => {
   res.json({
     success: true,
-    message: 'Welcome to the Shine Group Futuristic API Services Portal v1.0.0',
+    message: 'Welcome to the Shine Group Corporate API Services Portal v1.0.0',
     status: 'ONLINE'
   });
 });
@@ -180,5 +180,5 @@ if (RENDER_EXTERNAL_URL) {
 }
 
 app.listen(PORT, () => {
-  console.log(`[SERVER] Cybernetic Shine Group Backend Engine active on port: ${PORT}`);
+  console.log(`[SERVER] Shine Group Corporate Backend Server active on port: ${PORT}`);
 });

@@ -3,27 +3,27 @@ import { useLocation } from 'react-router-dom';
 const WhatsAppButton = () => {
   const location = useLocation();
 
-  // Change phone number as desired (using standard placeholder international format)
-  const WHATSAPP_NUMBER = '919876543210'; 
+  // Change phone number to user's requested number: 7355578289
+  const WHATSAPP_NUMBER = '917355578289'; 
 
   const getWhatsAppMessage = () => {
     const path = location.pathname;
     
     if (path.includes('/education')) {
-      return encodeURIComponent('Hello Shine Education, I want admission details.');
+      return encodeURIComponent('Hello Shine Education, I want to inquire about admission consultation details.');
     } else if (path.includes('/ventures')) {
-      return encodeURIComponent('Hello Shine Ventures, I want solar panel details.');
+      return encodeURIComponent('Hello Shine Ventures, I want to inquire about solar panel integration details.');
     } else if (path.includes('/security')) {
-      return encodeURIComponent('Hello Shine Security Service, I need security services.');
+      return encodeURIComponent('Hello Shine Security Services, I need details about executive security services.');
     }
-    return encodeURIComponent('Hello Shine Group, I want to inquire about your services.');
+    return encodeURIComponent('Hello Shine Group, I want to inquire about your professional services.');
   };
 
   const getLabel = () => {
     const path = location.pathname;
-    if (path.includes('/education')) return 'Education Inquiry';
-    if (path.includes('/ventures')) return 'Solar Solution Chat';
-    if (path.includes('/security')) return 'Emergency Guard Intake';
+    if (path.includes('/education')) return 'Education Consultation';
+    if (path.includes('/ventures')) return 'Solar Solution Consultation';
+    if (path.includes('/security')) return 'Security Services Chat';
     return 'Chat with Shine Group';
   };
 
@@ -32,14 +32,14 @@ const WhatsAppButton = () => {
       href={`https://wa.me/${WHATSAPP_NUMBER}?text=${getWhatsAppMessage()}`}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 bg-[#25D366] hover:bg-[#20ba59] text-white font-semibold rounded-full shadow-[0_4px_20px_rgba(37,211,102,0.4)] transition-all duration-300 transform hover:scale-105 active:scale-95 group font-orbitron text-xs tracking-wider"
+      className="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 bg-[#25D366] hover:bg-[#20ba59] text-white font-semibold rounded-full shadow-[0_8px_25px_rgba(37,211,102,0.3)] transition-all duration-300 transform hover:scale-105 active:scale-95 group font-outfit text-xs font-bold tracking-wider uppercase"
     >
       {/* Dynamic Glow Wave effect */}
-      <span className="absolute -inset-1 rounded-full bg-[#25D366] opacity-35 blur-sm group-hover:opacity-60 transition duration-300 -z-10 animate-pulse"></span>
+      <span className="absolute -inset-1 rounded-full bg-[#25D366] opacity-25 blur-sm group-hover:opacity-45 transition duration-300 -z-10 animate-pulse"></span>
       
       {/* WhatsApp SVG Icon */}
       <svg
-        className="w-5 h-5 fill-current"
+        className="w-4.5 h-4.5 fill-current"
         viewBox="0 0 24 24"
         xmlns="http://www.w3.org/2000/svg"
       >

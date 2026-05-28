@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Cpu, Menu, X, BookOpen, Sun, Shield, LayoutDashboard } from 'lucide-react';
+import { Menu, X, LayoutDashboard } from 'lucide-react';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const location = useLocation();
 
   // Track scroll depth to adjust background opacity
   useEffect(() => {
@@ -21,40 +22,49 @@ const Navbar = () => {
   }, []);
 
   const navLinks = [
-    { name: 'Home', path: '/', icon: <Cpu className="w-4 h-4" /> },
-    { name: 'Shine Education', path: '/education', icon: <BookOpen className="w-4 h-4" /> },
-    { name: 'Shine Ventures', path: '/ventures', icon: <Sun className="w-4 h-4" /> },
-    { name: 'Shine Security', path: '/security', icon: <Shield className="w-4 h-4" /> },
+    { name: 'Home', path: '/' },
+    { name: 'Shine Education', path: '/education' },
+    { name: 'Shine Ventures', path: '/ventures' },
+    { name: 'Shine Security', path: '/security' },
   ];
 
   // Check if admin is authenticated to show dashboard link
   const token = localStorage.getItem('adminToken');
   const isAdmin = !!token;
 
+  // Render a highly premium geometric logo representing Shine Group
+  const Logo = () => (
+    <div className="flex items-center gap-3">
+      <svg className="w-9 h-9 text-brandGold shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="50,8 88,30 88,70 50,92 12,70 12,30" stroke="#C5A880" strokeWidth="4.5" fill="none" strokeLinejoin="round"/>
+        <polygon points="50,22 76,38 76,62 50,78 24,62 24,38" stroke="#ffffff" strokeWidth="2" fill="none" opacity="0.8" strokeLinejoin="round"/>
+        <path d="M50 8V92" stroke="#C5A880" strokeWidth="2" strokeDasharray="3 3"/>
+        <path d="M50 35L65 50L50 65L35 50Z" fill="#C5A880" opacity="0.9"/>
+      </svg>
+      <div className="flex flex-col select-none">
+        <span className="font-outfit font-bold text-lg tracking-wider text-white leading-none">
+          SHINE GROUP
+        </span>
+        <span className="text-[8px] font-outfit tracking-widest text-brandGold uppercase mt-1">
+          Building Trust. Creating Value.
+        </span>
+      </div>
+    </div>
+  );
+
   return (
     <nav
-      className={`fixed top-0 left-0 w-full z-40 transition-all duration-500 ${
-        scrolled ? 'glass-navbar py-3 shadow-[0_10px_30px_rgba(0,0,0,0.5)]' : 'bg-transparent py-5'
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+        scrolled
+          ? 'glass-navbar py-3 shadow-[0_10px_30px_rgba(0,0,0,0.3)]'
+          : 'bg-transparent py-6'
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
         
-        {/* Futuristic Brand Logo */}
-        <Link to="/" className="flex items-center gap-2 group">
-          <div className="relative flex items-center justify-center w-10 h-10 rounded-lg bg-gradient-to-tr from-neonPurple to-neonCyan p-[1px] group-hover:scale-105 transition-transform duration-300">
-            <div className="w-full h-full rounded-lg bg-darkCanvas flex items-center justify-center text-neonCyan shadow-neon-inset">
-              <Cpu className="w-5 h-5 group-hover:rotate-45 transition-transform duration-500" />
-            </div>
-            <div className="absolute -inset-0.5 rounded-lg bg-neonCyan opacity-30 blur-sm group-hover:opacity-75 transition duration-300 -z-10"></div>
-          </div>
-          <div className="flex flex-col">
-            <span className="font-orbitron font-black text-lg tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-300 to-neonCyan">
-              SHINE GROUP
-            </span>
-            <span className="text-[9px] font-orbitron tracking-widest text-neonPurple -mt-1 uppercase">
-              Quantum Horizons
-            </span>
-          </div>
+        {/* Brand Logo */}
+        <Link to="/" className="group flex items-center">
+          <Logo />
         </Link>
 
         {/* Desktop Navigation Links */}
@@ -64,19 +74,18 @@ const Navbar = () => {
               key={link.path}
               to={link.path}
               className={({ isActive }) =>
-                `relative flex items-center gap-2 font-orbitron text-xs tracking-wider uppercase py-2 px-1 transition-colors duration-300 ${
-                  isActive ? 'text-neonCyan font-bold text-glow-cyan' : 'text-gray-400 hover:text-white'
+                `relative flex items-center font-outfit text-xs font-semibold tracking-widest uppercase py-2 px-1 transition-colors duration-300 ${
+                  isActive ? 'text-brandGold' : 'text-gray-300 hover:text-white'
                 }`
               }
             >
               {({ isActive }) => (
                 <>
-                  {link.icon}
                   {link.name}
                   {isActive && (
                     <motion.div
                       layoutId="activeBorder"
-                      className="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-neonCyan to-neonPurple"
+                      className="absolute bottom-0 left-0 w-full h-[2px] bg-brandGold"
                       transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     />
                   )}
@@ -85,11 +94,11 @@ const Navbar = () => {
             </NavLink>
           ))}
 
-          {/* Admin panel link */}
+          {/* Admin / Portal CTA */}
           {isAdmin ? (
             <Link
               to="/admin"
-              className="flex items-center gap-1.5 px-4 py-1.5 rounded bg-gradient-to-r from-neonPurple to-neonCyan text-white text-xs font-orbitron uppercase tracking-wider futuristic-btn shadow-neon-purple hover:scale-105 transition-transform duration-300"
+              className="flex items-center gap-1.5 px-5 py-2 rounded bg-brandGold text-brandNavyDark text-xs font-outfit font-bold uppercase tracking-widest transition-all duration-300 hover:bg-brandGoldLight hover:scale-105"
             >
               <LayoutDashboard className="w-3.5 h-3.5" />
               Console
@@ -97,7 +106,7 @@ const Navbar = () => {
           ) : (
             <Link
               to="/login"
-              className="text-gray-400 hover:text-white font-orbitron text-xs tracking-wider uppercase border border-gray-700 hover:border-neonCyan px-3 py-1.5 rounded transition-all duration-300 hover:shadow-[0_0_10px_rgba(0,240,255,0.3)] bg-darkCanvas/40"
+              className="text-gray-300 hover:text-brandGold font-outfit text-xs font-semibold tracking-widest uppercase border border-gray-700 hover:border-brandGold px-4 py-2 rounded transition-all duration-300 bg-brandNavyDark/20"
             >
               Portal Login
             </Link>
@@ -107,10 +116,10 @@ const Navbar = () => {
         {/* Mobile Navigation Menu Toggle */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="lg:hidden text-gray-300 hover:text-neonCyan transition duration-300 p-1"
+          className="lg:hidden text-gray-300 hover:text-brandGold transition duration-300 p-1"
           aria-label="Toggle Menu"
         >
-          {isOpen ? <X className="w-6 h-6 animate-pulse" /> : <Menu className="w-6 h-6" />}
+          {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
       </div>
 
@@ -121,44 +130,43 @@ const Navbar = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="lg:hidden w-full glass-navbar overflow-hidden border-t border-glassBorder shadow-[0_10px_35px_rgba(0,0,0,0.6)]"
+            transition={{ duration: 0.25 }}
+            className="lg:hidden w-full glass-navbar overflow-hidden border-t border-glassBorder shadow-[0_10px_35px_rgba(0,0,0,0.5)]"
           >
-            <div className="flex flex-col gap-4 px-6 py-6 bg-darkBg/95">
+            <div className="flex flex-col gap-4 px-6 py-6 bg-[#070B18]/95">
               {navLinks.map((link) => (
                 <NavLink
                   key={link.path}
                   to={link.path}
                   onClick={() => setIsOpen(false)}
                   className={({ isActive }) =>
-                    `flex items-center gap-3 font-orbitron text-xs tracking-wider uppercase py-2 px-3 rounded-md transition-colors duration-300 ${
+                    `flex items-center font-outfit text-xs font-semibold tracking-widest uppercase py-3 px-4 rounded-md transition-all duration-300 ${
                       isActive
-                        ? 'bg-gradient-to-r from-neonPurple/20 to-neonCyan/20 text-neonCyan border-l-2 border-neonCyan'
-                        : 'text-gray-400 hover:text-white hover:bg-white/5'
+                        ? 'bg-brandNavyLight text-brandGold border-l-4 border-brandGold'
+                        : 'text-gray-300 hover:text-white hover:bg-white/5'
                     }`
                   }
                 >
-                  {link.icon}
                   {link.name}
                 </NavLink>
               ))}
 
-              <hr className="border-gray-800 my-2" />
+              <hr className="border-gray-850 my-2" />
 
               {isAdmin ? (
                 <Link
                   to="/admin"
                   onClick={() => setIsOpen(false)}
-                  className="flex items-center justify-center gap-2 py-2.5 rounded bg-gradient-to-r from-neonPurple to-neonCyan text-white text-xs font-orbitron uppercase tracking-wider"
+                  className="flex items-center justify-center gap-2 py-3 rounded bg-brandGold text-brandNavyDark text-xs font-outfit font-bold uppercase tracking-widest"
                 >
                   <LayoutDashboard className="w-4 h-4" />
-                  Admin Dashboard
+                  Admin Console
                 </Link>
               ) : (
                 <Link
                   to="/login"
                   onClick={() => setIsOpen(false)}
-                  className="text-center text-gray-400 hover:text-white font-orbitron text-xs tracking-wider uppercase border border-gray-700 py-2.5 rounded-md hover:border-neonCyan hover:shadow-[0_0_10px_rgba(0,240,255,0.3)] bg-darkCanvas/40"
+                  className="text-center text-gray-300 hover:text-brandGold font-outfit text-xs font-semibold tracking-widest uppercase border border-gray-700 py-3 rounded-md hover:border-brandGold bg-brandNavyDark/20"
                 >
                   Portal Login
                 </Link>

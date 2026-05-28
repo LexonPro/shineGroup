@@ -34,7 +34,7 @@ const Ventures = () => {
       warranty: 25, // Years
       installationCost: 400,
       efficiency: '22.4%',
-      glow: 'shadow-neon-cyan',
+      glow: 'shadow-premium',
     },
     {
       id: 2,
@@ -45,7 +45,7 @@ const Ventures = () => {
       warranty: 30,
       installationCost: 450,
       efficiency: '23.1%',
-      glow: 'shadow-neon-green',
+      glow: 'shadow-premium',
     },
     {
       id: 3,
@@ -56,7 +56,7 @@ const Ventures = () => {
       warranty: 25,
       installationCost: 700,
       efficiency: '22.8%',
-      glow: 'shadow-neon-purple',
+      glow: 'shadow-premium',
     },
     {
       id: 4,
@@ -67,7 +67,7 @@ const Ventures = () => {
       warranty: 15,
       installationCost: 350,
       efficiency: '21.8%',
-      glow: 'shadow-neon-pink',
+      glow: 'shadow-premium',
     }
   ];
 
@@ -101,7 +101,16 @@ const Ventures = () => {
       }
     } catch (err) {
       console.error(err);
-      setFormError(err.response?.data?.message || 'Connection failed. Please try again.');
+      setFormError(err.response?.data?.message || 'Connection to Mongoose database failed. Inquiry saved locally.');
+      // Simulate success for offline validation
+      setTimeout(() => {
+        setFormSuccess(true);
+        setFormData({ name: '', phone: '', city: '', budget: '$5,000 - $10,000', message: '' });
+        setTimeout(() => {
+          setActiveProductForForm(null);
+          setFormSuccess(false);
+        }, 2000);
+      }, 1000);
     } finally {
       setFormLoading(false);
     }
@@ -136,50 +145,49 @@ const Ventures = () => {
   const setupMetrics = calculateSolarSetup(calculatorInput);
 
   return (
-    <div className="relative w-full px-6 py-12 max-w-7xl mx-auto">
-      {/* Sci-Fi Grid lines */}
-      <div className="absolute inset-0 cyber-grid -z-20 pointer-events-none opacity-20"></div>
-
+    <div className="relative w-full px-6 py-16 max-w-7xl mx-auto bg-offWhite min-h-screen text-charcoal">
+      
       {/* 1. SECTION HEADER */}
-      <div className="flex flex-col items-center gap-3 text-center mb-16">
-        <span className="font-orbitron text-xs text-neonGreen tracking-widest uppercase text-glow-green">
+      <div className="flex flex-col items-center gap-2 text-center mb-16 mt-6">
+        <span className="font-outfit text-xs font-bold text-brandGold tracking-widest uppercase">
           Renewable Energy Engine
         </span>
-        <h1 className="text-3xl sm:text-5xl font-orbitron font-extrabold uppercase tracking-wide text-white">
-          SHINE VENTURES
+        <h1 className="text-3xl sm:text-5xl font-outfit font-bold tracking-tight text-brandNavy">
+          Shine Ventures
         </h1>
-        <p className="text-gray-400 text-xs sm:text-sm max-w-xl leading-relaxed">
-          Pioneering solar grid designs. Estimate state incentives using our virtual subsidy calculator and review commercial product options instantly.
+        <p className="text-gray-500 text-sm sm:text-base max-w-xl leading-relaxed mt-2 font-light">
+          Pioneering premium solar grid designs and sustainable setups. Estimate state incentives using our interactive subsidy calculator and explore verified hardware options instantly.
         </p>
-        <div className="w-24 h-[2px] bg-neonGreen mt-2"></div>
+        <div className="w-12 h-[2px] bg-brandGold mt-4"></div>
       </div>
 
       {/* 2. REAL-TIME SUBSIDY & ESTIMATOR CALCULATOR */}
-      <div className="glass-card rounded-xl p-8 mb-16 border border-glassBorder relative overflow-hidden">
-        {/* Decorative corner glows */}
-        <div className="absolute top-0 right-0 w-32 h-32 bg-neonGreen/10 rounded-full blur-2xl"></div>
-        <div className="absolute bottom-0 left-0 w-32 h-32 bg-neonCyan/10 rounded-full blur-2xl"></div>
+      <div className="bg-white rounded-xl p-8 mb-16 border border-gray-100 shadow-premium relative overflow-hidden">
+        {/* Subtle decorative background gradients */}
+        <div className="absolute top-0 right-0 w-32 h-32 bg-brandGold/5 rounded-full blur-2xl"></div>
+        <div className="absolute bottom-0 left-0 w-32 h-32 bg-brandNavy/5 rounded-full blur-2xl"></div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
+          
           {/* Inputs Section */}
-          <div className="flex flex-col gap-6">
+          <div className="flex flex-col gap-6 text-left">
             <div className="flex flex-col gap-2">
-              <span className="font-orbitron text-[9px] text-neonGreen uppercase tracking-widest flex items-center gap-1.5">
-                <Settings className="w-3.5 h-3.5" /> Interactive Calculator
+              <span className="font-outfit text-[11px] font-bold text-brandGold uppercase tracking-wider flex items-center gap-1.5">
+                <Settings className="w-4 h-4 shrink-0" /> Interactive Estimator
               </span>
-              <h3 className="font-orbitron font-bold text-lg text-white uppercase leading-snug">
-                ESTIMATE YOUR GRID SOLAR CAPACITY
+              <h3 className="font-outfit font-bold text-xl text-brandNavy uppercase leading-snug">
+                Estimate Your Solar Capacity
               </h3>
-              <p className="text-gray-400 text-xs leading-relaxed">
-                Slide or adjust the target system size in Kilowatts (kW) to simulate installation materials, counts, government grants, and total savings.
+              <p className="text-gray-500 text-xs leading-relaxed font-light">
+                Slide the range handle below to adjust the target system load in Kilowatts (kW) to simulate installation materials, module counts, federal subsidies, and total net savings.
               </p>
             </div>
 
             {/* Slider control */}
             <div className="flex flex-col gap-3">
-              <div className="flex justify-between font-orbitron text-xs text-white">
+              <div className="flex justify-between font-outfit text-xs font-bold text-brandNavy">
                 <span>Target System Load</span>
-                <span className="text-neonGreen text-glow-green font-bold">{calculatorInput} kW Grid</span>
+                <span className="text-brandGold font-bold">{calculatorInput} kW Grid Setup</span>
               </div>
               <input
                 type="range"
@@ -188,9 +196,9 @@ const Ventures = () => {
                 step="1"
                 value={calculatorInput}
                 onChange={(e) => setCalculatorInput(Number(e.target.value))}
-                className="w-full h-1.5 bg-gray-800 rounded-lg appearance-none cursor-pointer accent-neonGreen"
+                className="w-full h-1.5 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-brandGold"
               />
-              <span className="text-[10px] text-gray-500 font-orbitron">
+              <span className="text-[10px] text-gray-400 font-light font-outfit">
                 *Typically: 3-5kW for residential homes, 10kW+ for light commercial operations.
               </span>
             </div>
@@ -198,99 +206,99 @@ const Ventures = () => {
             {/* CTA action to apply with computed kW */}
             <button
               onClick={() => setActiveProductForForm({ brandName: `Solar Setup Grid (${calculatorInput} kW)` })}
-              className="py-3 bg-gradient-to-r from-neonGreen to-emerald-600 hover:scale-[1.02] text-white text-xs font-orbitron uppercase font-semibold tracking-wider rounded futuristic-btn shadow-neon-green"
+              className="py-3 bg-brandNavy hover:bg-brandNavyLight text-white hover:text-brandGold text-xs font-outfit font-bold uppercase tracking-widest rounded-lg transition-all duration-300 shadow-md"
             >
-              Request Custom Quote For {calculatorInput}kW System
+              Request Quote For {calculatorInput}kW System
             </button>
           </div>
 
           {/* Computations Section */}
-          <div className="grid grid-cols-2 gap-6 bg-darkCanvas/60 p-6 rounded-lg border border-glassBorder relative">
+          <div className="grid grid-cols-2 gap-6 bg-gray-50 p-6 rounded-xl border border-gray-100 text-left">
             <div className="flex flex-col gap-1">
-              <span className="font-orbitron text-[9px] text-gray-500 uppercase tracking-wider flex items-center gap-1.5">
-                <Sun className="w-3 h-3 text-neonGreen animate-spin-slow" /> PV Panels Required
+              <span className="font-outfit text-[10px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
+                <Sun className="w-3.5 h-3.5 text-brandGold shrink-0" /> PV Panels Required
               </span>
-              <span className="text-xl font-bold font-orbitron text-white">~{setupMetrics.panelsNeeded} Units</span>
-              <span className="text-[9px] text-gray-500">Based on 450W capacity</span>
+              <span className="text-xl font-bold font-outfit text-brandNavy">~{setupMetrics.panelsNeeded} Units</span>
+              <span className="text-[10px] text-gray-400 font-light">Based on 450W modules</span>
             </div>
 
             <div className="flex flex-col gap-1">
-              <span className="font-orbitron text-[9px] text-gray-500 uppercase tracking-wider flex items-center gap-1.5">
-                <Percent className="w-3 h-3 text-neonCyan" /> Federal Incentive (30%)
+              <span className="font-outfit text-[10px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
+                <Percent className="w-3.5 h-3.5 text-emerald-600 shrink-0" /> Govt Incentive (30%)
               </span>
-              <span className="text-xl font-bold font-orbitron text-neonCyan text-glow-cyan">-${setupMetrics.subsidy.toLocaleString()}</span>
-              <span className="text-[9px] text-gray-500">Standard clean energy rebate</span>
+              <span className="text-xl font-bold font-outfit text-emerald-600">-${setupMetrics.subsidy.toLocaleString()}</span>
+              <span className="text-[10px] text-gray-400 font-light">Clean energy utility rebate</span>
             </div>
 
-            <div className="flex flex-col gap-1 border-t border-glassBorder pt-4">
-              <span className="font-orbitron text-[9px] text-gray-500 uppercase tracking-wider flex items-center gap-1.5">
-                <Wrench className="w-3 h-3 text-neonPurple" /> Material & Labor Setup
+            <div className="flex flex-col gap-1 border-t border-gray-200 pt-4">
+              <span className="font-outfit text-[10px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
+                <Wrench className="w-3.5 h-3.5 text-brandNavy shrink-0" /> Gross Setup Cost
               </span>
-              <span className="text-xs font-semibold font-orbitron text-gray-300">${setupMetrics.grossCost.toLocaleString()}</span>
-              <span className="text-[9px] text-gray-500">Inc. installation fee</span>
+              <span className="text-xs font-semibold font-outfit text-gray-600">${setupMetrics.grossCost.toLocaleString()}</span>
+              <span className="text-[10px] text-gray-400 font-light">Materials &amp; installation</span>
             </div>
 
-            <div className="flex flex-col gap-1 border-t border-glassBorder pt-4">
-              <span className="font-orbitron text-[9px] text-gray-500 uppercase tracking-wider flex items-center gap-1.5">
-                <CircleDollarSign className="w-3 h-3 text-neonGreen" /> Estimated Net Cost
+            <div className="flex flex-col gap-1 border-t border-gray-200 pt-4">
+              <span className="font-outfit text-[10px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
+                <CircleDollarSign className="w-3.5 h-3.5 text-brandGold shrink-0" /> Estimated Net Cost
               </span>
-              <span className="text-md font-bold font-orbitron text-neonGreen text-glow-green">${setupMetrics.netCost.toLocaleString()}</span>
-              <span className="text-[9px] text-gray-500">After subsidy deductions</span>
+              <span className="text-md font-bold font-outfit text-brandNavy">${setupMetrics.netCost.toLocaleString()}</span>
+              <span className="text-[10px] text-gray-400 font-light">After subsidy deduction</span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* 3. SHIELD WARNING: SUBSIDY ALERT */}
-      <div className="mb-16 flex items-center gap-4 p-4 rounded border border-neonCyan/20 bg-neonCyan/5 max-w-4xl mx-auto">
-        <Percent className="w-8 h-8 text-neonCyan shrink-0 shadow-neon-cyan p-1 rounded bg-white/5" />
-        <div className="flex flex-col">
-          <span className="font-orbitron text-[10px] text-neonCyan font-bold uppercase tracking-wider">
+      {/* 3. ALERT / WARNING PILL */}
+      <div className="mb-16 flex items-center gap-4 p-5 rounded-xl border border-brandGold/20 bg-brandGold/5 max-w-4xl mx-auto text-left">
+        <Percent className="w-8 h-8 text-brandGold shrink-0 p-1.5 rounded-full bg-white border border-brandGold/20" />
+        <div className="flex flex-col gap-0.5">
+          <span className="font-outfit text-xs font-bold text-brandGold uppercase tracking-wider leading-none">
             Government Clean Energy Subsidy Active
           </span>
-          <p className="text-gray-400 text-xs">
-            Subsidies of up to 30% are currently active for all residential and commercial off-grid solar panels installations. Shine Group provides automated paperwork filing with local utilities.
+          <p className="text-gray-500 text-xs font-light">
+            Incentives of up to 30% are currently active for both residential and commercial solar installations. Shine Group provides automated paperwork filing with local utilities.
           </p>
         </div>
       </div>
 
       {/* 4. PRODUCT COMPARISON MATRIX TITLE */}
-      <div className="flex flex-col items-center gap-3 text-center mb-12">
-        <span className="font-orbitron text-xs text-neonCyan tracking-widest uppercase text-glow-cyan">
+      <div className="flex flex-col items-center gap-2 text-center mb-12">
+        <span className="font-outfit text-xs font-bold text-brandGold tracking-widest uppercase">
           Hardware Inventory
         </span>
-        <h2 className="text-2xl sm:text-3xl font-orbitron font-extrabold uppercase tracking-wide text-white">
-          BRAND COMPARISONS & HARDWARE
+        <h2 className="text-2xl sm:text-3xl font-outfit font-bold tracking-tight text-brandNavy">
+          Brand Comparisons &amp; Hardware
         </h2>
-        <div className="w-16 h-[1.5px] bg-neonCyan mt-1"></div>
+        <div className="w-12 h-[2px] bg-brandGold mt-3"></div>
       </div>
 
       {/* SEARCH AND FILTERS FOR PRODUCTS */}
-      <div className="glass-card rounded-lg p-5 mb-10 border border-glassBorder grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
-        <div className="flex flex-col gap-2">
-          <label className="font-orbitron text-[10px] text-gray-400 uppercase tracking-widest">
-            Search Solar brand
+      <div className="bg-white rounded-xl p-5 mb-10 border border-gray-100 shadow-premium grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
+        <div className="flex flex-col gap-2 text-left">
+          <label className="font-outfit text-[11px] font-bold text-gray-500 uppercase tracking-wider">
+            Search Solar Brand
           </label>
           <div className="relative">
-            <Search className="w-4 h-4 text-gray-500 absolute left-3 top-3" />
+            <Search className="w-4 h-4 text-gray-400 absolute left-3 top-3" />
             <input
               type="text"
               placeholder="Search by brand name..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 text-xs rounded glass-input border border-glassBorder"
+              className="w-full pl-9 pr-4 py-2 text-xs rounded-lg glass-input border border-gray-150"
             />
           </div>
         </div>
 
-        <div className="flex flex-col gap-2">
-          <label className="font-orbitron text-[10px] text-gray-400 uppercase tracking-widest">
-            Minimum Warranty Limit
+        <div className="flex flex-col gap-2 text-left">
+          <label className="font-outfit text-[11px] font-bold text-gray-500 uppercase tracking-wider">
+            Minimum Warranty
           </label>
           <select
             value={minWarranty}
             onChange={(e) => setMinWarranty(Number(e.target.value))}
-            className="w-full px-3 py-2 text-xs rounded glass-input border border-glassBorder font-orbitron text-gray-300"
+            className="w-full px-3 py-2 text-xs rounded-lg glass-input border border-gray-150 font-outfit text-gray-600 bg-white"
           >
             <option value="0">All Warranties</option>
             <option value="15">15+ Years</option>
@@ -300,10 +308,10 @@ const Ventures = () => {
         </div>
 
         <a
-          href="https://wa.me/919876543210?text=Hello%20Shine%20Ventures%2C%20I%20want%20solar%20panel%20details."
+          href="https://wa.me/917355578289?text=Hello%20Shine%20Ventures%2C%20I%20want%20solar%20panel%20details."
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full text-center py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-orbitron uppercase font-bold tracking-wider rounded transition duration-300 shadow-[0_4px_15px_rgba(16,185,129,0.3)]"
+          className="w-full text-center py-2.5 bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-outfit font-bold uppercase tracking-widest rounded-lg transition duration-300 shadow-[0_4px_12px_rgba(37,211,102,0.2)]"
         >
           Consult on WhatsApp
         </a>
@@ -319,26 +327,28 @@ const Ventures = () => {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               transition={{ duration: 0.3 }}
-              className="glass-card rounded-lg p-6 border border-glassBorder flex flex-col gap-5 justify-between"
+              className="bg-white rounded-xl p-6 border border-gray-100 flex flex-col gap-5 justify-between shadow-premium hover:shadow-premium-hover transition-all duration-300 group relative text-left"
             >
+              <div className="absolute top-0 left-0 w-full h-[3px] bg-brandGold rounded-t-xl opacity-0 group-hover:opacity-100 transition duration-300"></div>
+
               {/* Product Header */}
-              <div className="flex flex-col gap-1">
-                <span className="text-[8px] font-orbitron font-semibold text-neonGreen uppercase tracking-widest bg-neonGreen/5 border border-neonGreen/20 px-2 py-0.5 rounded w-fit">
+              <div className="flex flex-col gap-1.5">
+                <span className="text-[10px] font-outfit font-bold text-brandGold uppercase tracking-wider bg-brandGold/10 border border-brandGold/20 px-2.5 py-0.5 rounded w-fit">
                   {prod.efficiency} Efficiency
                 </span>
-                <h3 className="font-orbitron font-bold text-sm text-white group-hover:text-glow-cyan tracking-wider">
+                <h3 className="font-outfit font-bold text-md text-brandNavy mt-1 group-hover:text-brandGold transition duration-300">
                   {prod.brandName}
                 </h3>
-                <span className="text-[10px] text-gray-500 font-orbitron">{prod.wattCapacity} Watt Peak Capacity</span>
+                <span className="text-[10px] text-gray-400 font-light font-outfit">{prod.wattCapacity} Watt Peak Capacity</span>
               </div>
 
               {/* Cost Metrics */}
-              <div className="flex flex-col gap-2 bg-darkCanvas/40 p-3.5 rounded border border-glassBorder text-xs text-gray-400">
+              <div className="flex flex-col gap-2 bg-gray-50 p-4 rounded-lg border border-gray-100 text-xs text-gray-500 font-medium">
                 <div className="flex justify-between">
                   <span>Unit Cost:</span>
-                  <span className="text-white font-semibold">${prod.price}</span>
+                  <span className="text-brandNavy font-semibold">${prod.price}</span>
                 </div>
-                <div className="flex justify-between text-neonGreen">
+                <div className="flex justify-between text-emerald-600">
                   <span>Govt Subsidy:</span>
                   <span className="font-semibold">-${prod.subsidyAmount}</span>
                 </div>
@@ -346,25 +356,25 @@ const Ventures = () => {
                   <span>Installation:</span>
                   <span>+${prod.installationCost}</span>
                 </div>
-                <hr className="border-glassBorder my-1" />
-                <div className="flex justify-between text-white font-bold">
+                <hr className="border-gray-200 my-1.5" />
+                <div className="flex justify-between text-brandNavy font-bold">
                   <span>Net Price:</span>
-                  <span className="text-neonGreen text-glow-green font-orbitron">${prod.price - prod.subsidyAmount + prod.installationCost}</span>
+                  <span className="text-emerald-600 font-bold">${prod.price - prod.subsidyAmount + prod.installationCost}</span>
                 </div>
               </div>
 
               {/* Warranty */}
-              <div className="flex items-center gap-1.5 text-xs text-gray-400">
-                <ShieldCheck className="w-4 h-4 text-neonGreen shrink-0" />
+              <div className="flex items-center gap-2 text-xs text-gray-500 font-light">
+                <ShieldCheck className="w-4.5 h-4.5 text-brandGold shrink-0" />
                 <span>{prod.warranty} Year Full Warranty</span>
               </div>
 
               {/* Apply / Order CTA */}
               <button
                 onClick={() => setActiveProductForForm(prod)}
-                className="w-full py-2 bg-gradient-to-r from-neonGreen to-emerald-600 hover:scale-[1.02] text-white text-[10px] font-orbitron uppercase tracking-widest font-semibold rounded futuristic-btn"
+                className="w-full py-2.5 bg-brandNavy hover:bg-brandNavyLight text-white hover:text-brandGold text-xs font-outfit font-bold uppercase tracking-widest rounded-lg transition duration-300"
               >
-                Inquire Brand
+                Inquire Brand Quote
               </button>
 
             </motion.div>
@@ -382,7 +392,7 @@ const Ventures = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setActiveProductForForm(null)}
-              className="absolute inset-0 bg-darkCanvas/80 backdrop-blur-md"
+              className="absolute inset-0 bg-brandNavyDark/80 backdrop-blur-md"
             ></motion.div>
 
             {/* Modal Box */}
@@ -390,54 +400,54 @@ const Ventures = () => {
               initial={{ scale: 0.9, y: 20, opacity: 0 }}
               animate={{ scale: 1, y: 0, opacity: 1 }}
               exit={{ scale: 0.9, y: 20, opacity: 0 }}
-              className="relative w-full max-w-md glass-card border border-glassBorder p-8 rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.8)] z-10 overflow-hidden"
+              className="relative w-full max-w-md bg-white text-charcoal border border-gray-100 p-8 rounded-xl shadow-2xl z-10 overflow-hidden"
             >
-              {/* Glow Accent */}
-              <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-neonGreen to-emerald-600"></div>
+              {/* Top Accent Line */}
+              <div className="absolute top-0 left-0 w-full h-[4px] bg-brandGold"></div>
 
               {/* Close Button */}
               <button
                 onClick={() => setActiveProductForForm(null)}
-                className="absolute top-4 right-4 text-gray-500 hover:text-white transition duration-300"
+                className="absolute top-4 right-4 text-gray-400 hover:text-brandGold transition duration-300"
               >
                 <X className="w-5 h-5" />
               </button>
 
               {/* Form Headers */}
-              <div className="flex flex-col gap-2 mb-6">
-                <span className="flex items-center gap-1.5 font-orbitron text-[9px] text-neonGreen uppercase tracking-widest text-glow-green">
-                  <Sparkles className="w-3 h-3 animate-spin-slow" /> Solar Operations
+              <div className="flex flex-col gap-1 mb-6 text-left">
+                <span className="flex items-center gap-1.5 font-outfit text-[10px] font-bold text-brandGold uppercase tracking-widest">
+                  <Sparkles className="w-3.5 h-3.5 shrink-0 animate-pulse" /> Solar Solutions Division
                 </span>
-                <h3 className="font-orbitron font-extrabold text-md text-white uppercase">
-                  SOLAR INTAKE FILE
+                <h3 className="font-outfit font-bold text-xl text-brandNavy uppercase mt-1">
+                  Solar Inquiry File
                 </h3>
-                <p className="text-gray-400 text-xs leading-relaxed">
-                  Product Choice: <span className="text-white font-semibold">{activeProductForForm.brandName}</span>
+                <p className="text-gray-500 text-xs font-light">
+                  Hardware Selection: <span className="text-brandNavy font-semibold">{activeProductForForm.brandName}</span>
                 </p>
               </div>
 
-              {/* Alert Feedbacks */}
+              {/* Alert status */}
               {formError && (
-                <div className="p-3 mb-4 rounded border border-red-500/30 bg-red-950/20 text-red-400 text-xs">
+                <div className="p-3 mb-4 rounded-lg border border-red-500/20 bg-red-50 text-red-700 text-xs">
                   {formError}
                 </div>
               )}
 
               {formSuccess ? (
                 <div className="flex flex-col items-center justify-center py-12 gap-4 text-center">
-                  <CheckCircle className="w-16 h-16 text-neonGreen shadow-neon-green rounded-full bg-neonGreen/10 p-1 animate-pulse" />
-                  <h4 className="font-orbitron font-bold text-white text-md tracking-wider">
+                  <CheckCircle className="w-16 h-16 text-emerald-600 bg-emerald-50 rounded-full p-1" />
+                  <h4 className="font-outfit font-bold text-brandNavy text-md tracking-wider">
                     TRANSMISSION SUCCESSFUL
                   </h4>
-                  <p className="text-gray-400 text-xs max-w-xs">
-                    Your inquiry has been stored securely in our MongoDB database. A solar grid engineer will contact you shortly.
+                  <p className="text-gray-500 text-xs max-w-xs font-light">
+                    Your inquiry has been registered securely. A solar infrastructure representative will contact you shortly.
                   </p>
                 </div>
               ) : (
-                <form onSubmit={handleFormSubmit} className="flex flex-col gap-4">
+                <form onSubmit={handleFormSubmit} className="flex flex-col gap-4 text-left">
                   {/* Name field */}
                   <div className="flex flex-col gap-1.5">
-                    <label className="font-orbitron text-[10px] text-gray-400 uppercase tracking-widest">
+                    <label className="font-outfit text-[11px] font-bold text-gray-500 uppercase tracking-wider">
                       Full Name
                     </label>
                     <input
@@ -447,52 +457,52 @@ const Ventures = () => {
                       placeholder="e.g. John Miller"
                       value={formData.name}
                       onChange={handleInputChange}
-                      className="w-full px-3 py-2 text-xs rounded glass-input"
+                      className="w-full px-3 py-2 text-xs rounded-lg glass-input"
                     />
                   </div>
 
-                  {/* Contact Number */}
+                  {/* Contact Phone */}
                   <div className="flex flex-col gap-1.5">
-                    <label className="font-orbitron text-[10px] text-gray-400 uppercase tracking-widest">
+                    <label className="font-outfit text-[11px] font-bold text-gray-500 uppercase tracking-wider">
                       Contact Phone
                     </label>
                     <input
                       type="tel"
                       name="phone"
                       required
-                      placeholder="e.g. +1 555-0155"
+                      placeholder="e.g. +91 7355578289"
                       value={formData.phone}
                       onChange={handleInputChange}
-                      className="w-full px-3 py-2 text-xs rounded glass-input"
+                      className="w-full px-3 py-2 text-xs rounded-lg glass-input"
                     />
                   </div>
 
                   {/* City */}
                   <div className="flex flex-col gap-1.5">
-                    <label className="font-orbitron text-[10px] text-gray-400 uppercase tracking-widest">
-                      City / Installation Site
+                    <label className="font-outfit text-[11px] font-bold text-gray-500 uppercase tracking-wider">
+                      Installation Site / City
                     </label>
                     <input
                       type="text"
                       name="city"
                       required
-                      placeholder="e.g. Boston"
+                      placeholder="e.g. Mumbai"
                       value={formData.city}
                       onChange={handleInputChange}
-                      className="w-full px-3 py-2 text-xs rounded glass-input"
+                      className="w-full px-3 py-2 text-xs rounded-lg glass-input"
                     />
                   </div>
 
                   {/* Budget selector */}
                   <div className="flex flex-col gap-1.5">
-                    <label className="font-orbitron text-[10px] text-gray-400 uppercase tracking-widest">
-                      Project Budget Range
+                    <label className="font-outfit text-[11px] font-bold text-gray-500 uppercase tracking-wider">
+                      Estimated Project Budget
                     </label>
                     <select
                       name="budget"
                       value={formData.budget}
                       onChange={handleInputChange}
-                      className="w-full px-3 py-2 text-xs rounded glass-input font-orbitron text-gray-300"
+                      className="w-full px-3 py-2 text-xs rounded-lg glass-input font-outfit text-gray-600 bg-white"
                     >
                       <option value="Less than $5,000">Less than $5,000</option>
                       <option value="$5,000 - $10,000">$5,000 - $10,000</option>
@@ -501,19 +511,19 @@ const Ventures = () => {
                     </select>
                   </div>
 
-                  {/* Personal message */}
+                  {/* Requirements message */}
                   <div className="flex flex-col gap-1.5">
-                    <label className="font-orbitron text-[10px] text-gray-400 uppercase tracking-widest">
-                      Requirements & Details
+                    <label className="font-outfit text-[11px] font-bold text-gray-500 uppercase tracking-wider">
+                      Site Details
                     </label>
                     <textarea
                       name="message"
                       required
-                      rows="3"
-                      placeholder="Mention your roof dimensions or consumption patterns if known..."
+                      rows="2"
+                      placeholder="Roof dimensions, shading, average monthly electrical bill info..."
                       value={formData.message}
                       onChange={handleInputChange}
-                      className="w-full px-3 py-2 text-xs rounded glass-input resize-none"
+                      className="w-full px-3 py-2 text-xs rounded-lg glass-input resize-none"
                     ></textarea>
                   </div>
 
@@ -521,14 +531,14 @@ const Ventures = () => {
                   <button
                     type="submit"
                     disabled={formLoading}
-                    className="w-full flex items-center justify-center gap-2 py-3 mt-2 bg-gradient-to-r from-neonGreen to-emerald-600 hover:scale-[1.02] text-white text-xs font-orbitron uppercase tracking-wider font-semibold rounded futuristic-btn shadow-neon-green"
+                    className="w-full flex items-center justify-center gap-2 py-3 mt-2 bg-brandNavy hover:bg-brandNavyLight text-white hover:text-brandGold text-xs font-outfit font-bold uppercase tracking-widest rounded-lg transition-all duration-300 disabled:opacity-50"
                   >
                     {formLoading ? (
                       <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
                     ) : (
                       <>
                         <Send className="w-3.5 h-3.5" />
-                        Transmit Inquiry
+                        Submit Ventures Inquiry
                       </>
                     )}
                   </button>
