@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin, ArrowUp, Send } from 'lucide-react';
+import shineGroupLogo from '../assets/shine_group_logo.jpg';
 
 const Footer = () => {
   const scrollToTop = () => {
@@ -11,42 +12,13 @@ const Footer = () => {
 
   const Logo = () => (
     <div className="flex items-center gap-3">
-      <svg className="w-8 h-8 text-brandGold shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-        {/* Sunburst Rays rising from the cap */}
-        <g opacity="0.85">
-          <path d="M50 8 L50 2" stroke="#C5A880" strokeWidth="2" strokeLinecap="round"/>
-          <path d="M38 10 L34 4" stroke="#C5A880" strokeWidth="2" strokeLinecap="round"/>
-          <path d="M62 10 L66 4" stroke="#C5A880" strokeWidth="2" strokeLinecap="round"/>
-          <path d="M28 17 L22 12" stroke="#C5A880" strokeWidth="2" strokeLinecap="round"/>
-          <path d="M72 17 L78 12" stroke="#C5A880" strokeWidth="2" strokeLinecap="round"/>
-          <path d="M20 28 L13 25" stroke="#C5A880" strokeWidth="2" strokeLinecap="round"/>
-          <path d="M80 28 L87 25" stroke="#C5A880" strokeWidth="2" strokeLinecap="round"/>
-        </g>
-
-        {/* Mortarboard Hat (Graduation Cap) */}
-        {/* Diamond Top */}
-        <polygon points="50,18 85,30 50,42 15,30" fill="#C5A880" stroke="#9A7B56" strokeWidth="1.5" strokeLinejoin="round"/>
-        <polygon points="50,21 78,30 50,39 22,30" fill="#E6CFA3"/>
-
-        {/* Cap Skull/Base */}
-        <path d="M32 36 V45 C32 52, 68 52, 68 45 V36" fill="#C5A880" stroke="#9A7B56" strokeWidth="1" strokeLinejoin="round"/>
-        
-        {/* Tassel */}
-        <path d="M50 30 L28 38 V46" stroke="#FFFFFF" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-        <circle cx="28" cy="48" r="2" fill="#E6CFA3" />
-
-        {/* Stylized Open Book / Wings Emblem below (forming a gold shield) */}
-        <path d="M15 54 C15 54, 30 50, 50 56 C70 50, 85 54, 85 54 C85 54, 90 72, 50 88 C10 72, 15 54, 15 54 Z" fill="#C5A880" opacity="0.9" stroke="#9A7B56" strokeWidth="1.5" strokeLinejoin="round"/>
-        
-        {/* Inside pages lines (forming open pages) */}
-        <path d="M50 56 V88" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round"/>
-        <path d="M25 61 C35 58, 45 61, 45 61" stroke="#FFFFFF" strokeWidth="1.5" opacity="0.85"/>
-        <path d="M75 61 C65 58, 55 61, 55 61" stroke="#FFFFFF" strokeWidth="1.5" opacity="0.85"/>
-        <path d="M23 68 C33 65, 45 68, 45 68" stroke="#FFFFFF" strokeWidth="1.5" opacity="0.85"/>
-        <path d="M77 68 C67 65, 55 68, 55 68" stroke="#FFFFFF" strokeWidth="1.5" opacity="0.85"/>
-        <path d="M22 75 C32 72, 45 75, 45 75" stroke="#FFFFFF" strokeWidth="1.5" opacity="0.85"/>
-        <path d="M78 75 C68 72, 55 75, 55 75" stroke="#FFFFFF" strokeWidth="1.5" opacity="0.85"/>
-      </svg>
+      <div className="w-8 h-8 rounded-full overflow-hidden border border-brandGold/30 flex items-center justify-center bg-white shadow-sm shrink-0">
+        <img 
+          src={shineGroupLogo} 
+          alt="Shine Group Logo" 
+          className="w-full h-full object-cover" 
+        />
+      </div>
       <div className="flex flex-col select-none">
         <span className="font-outfit font-extrabold text-md tracking-wider text-white leading-none">
           SHINE GROUP
