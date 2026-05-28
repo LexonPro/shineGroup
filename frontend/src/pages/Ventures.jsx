@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sun, CheckCircle, Search, CircleDollarSign, Percent, ShieldCheck, Settings, Wrench, X, Send, Sparkles } from 'lucide-react';
 import API from '../utils/api';
+import venturesLogo from '../assets/ventures_logo.jpg';
 
 const Ventures = () => {
   const [searchTerm, setSearchTerm] = useState('');
@@ -148,7 +149,16 @@ const Ventures = () => {
     <div className="relative w-full px-6 pt-28 pb-16 max-w-7xl mx-auto bg-offWhite min-h-screen text-charcoal">
       
       {/* 1. SECTION HEADER */}
-      <div className="flex flex-col items-center gap-2 text-center mb-16 mt-6">
+      <div className="flex flex-col items-center gap-4 text-center mb-16 mt-6">
+        {/* Professional Logo Badge */}
+        <div className="p-1 bg-white rounded-full shadow-[0_8px_30px_rgba(15,26,60,0.15)] border border-brandGold/20 mb-2 transform hover:scale-105 transition-all duration-300 w-24 h-24 overflow-hidden flex items-center justify-center">
+          <img 
+            src={venturesLogo} 
+            alt="Shine Ventures Official Logo" 
+            className="w-full h-full object-cover rounded-full"
+          />
+        </div>
+
         <span className="font-outfit text-xs font-bold text-brandGold tracking-widest uppercase">
           Renewable Energy Engine
         </span>

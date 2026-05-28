@@ -23,6 +23,9 @@ import {
 import API from '../utils/api';
 import corporateSkyscraper from '../assets/corporate_skyscraper.png';
 import conferenceRoom from '../assets/conference_room.png';
+import educationLogo from '../assets/education_logo.png';
+import venturesLogo from '../assets/ventures_logo.jpg';
+import securityLogo from '../assets/security_logo.jpg';
 
 const Home = () => {
   // Contact Form State
@@ -126,19 +129,19 @@ const Home = () => {
     {
       title: 'Shine Group of Education',
       desc: 'UGC Approved Universities. Offering Regular & Distance programs, secondary, degree, and professional certifications.',
-      icon: <GraduationCap className="w-10 h-10" />,
+      logo: educationLogo,
       link: '/education'
     },
     {
       title: 'Shine Ventures',
       desc: 'Investing in clean energy ventures and engineering sustainable commercial solar grid integration setups.',
-      icon: <Briefcase className="w-10 h-10" />,
+      logo: venturesLogo,
       link: '/ventures'
     },
     {
       title: 'Shine Secure Service',
       desc: 'Providing high-end professional security solutions, tactical defense deployments, and executive protection shielding.',
-      icon: <Shield className="w-10 h-10" />,
+      logo: securityLogo,
       link: '/security'
     }
   ];
@@ -327,9 +330,9 @@ const Home = () => {
                 {/* Visual Top Highlight */}
                 <div className="absolute top-0 left-0 w-full h-[4px] bg-brandGold rounded-t-xl opacity-0 group-hover:opacity-100 transition duration-300"></div>
                 
-                {/* Icon Box */}
-                <div className="p-4 rounded-xl bg-gray-50 w-fit mb-6 border border-gray-100 text-brandNavy group-hover:bg-brandNavy group-hover:text-white transition duration-300">
-                  {div.icon}
+                {/* Logo Box */}
+                <div className="w-16 h-16 rounded-full overflow-hidden mb-6 border border-gray-150 shadow-sm flex items-center justify-center bg-white transform group-hover:scale-105 transition-all duration-300">
+                  <img src={div.logo} alt={div.title} className="w-full h-full object-cover" />
                 </div>
 
                 <div className="flex flex-col gap-4 flex-grow">
