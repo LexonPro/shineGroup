@@ -36,34 +36,40 @@ const Navbar = () => {
   const Logo = () => (
     <div className="flex items-center gap-3">
       <svg className="w-10 h-10 text-brandGold shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-        {/* Sunburst Rays / Background Glow */}
-        <path d="M50 15 L58 35 L78 35 L62 47 L68 67 L50 55 L32 67 L38 47 L22 35 L42 35 Z" fill="#C5A880" opacity="0.15" />
-        
-        {/* Sun Rays rising above cap */}
-        <path d="M50 5 L50 18" stroke="#C5A880" strokeWidth="2" strokeLinecap="round"/>
-        <path d="M38 8 L44 19" stroke="#C5A880" strokeWidth="2" strokeLinecap="round"/>
-        <path d="M62 8 L56 19" stroke="#C5A880" strokeWidth="2" strokeLinecap="round"/>
-        <path d="M28 15 L37 23" stroke="#C5A880" strokeWidth="2" strokeLinecap="round"/>
-        <path d="M72 15 L63 23" stroke="#C5A880" strokeWidth="2" strokeLinecap="round"/>
+        {/* Sunburst Rays rising from the cap */}
+        <g opacity="0.85">
+          <path d="M50 8 L50 2" stroke="#C5A880" strokeWidth="2" strokeLinecap="round"/>
+          <path d="M38 10 L34 4" stroke="#C5A880" strokeWidth="2" strokeLinecap="round"/>
+          <path d="M62 10 L66 4" stroke="#C5A880" strokeWidth="2" strokeLinecap="round"/>
+          <path d="M28 17 L22 12" stroke="#C5A880" strokeWidth="2" strokeLinecap="round"/>
+          <path d="M72 17 L78 12" stroke="#C5A880" strokeWidth="2" strokeLinecap="round"/>
+          <path d="M20 28 L13 25" stroke="#C5A880" strokeWidth="2" strokeLinecap="round"/>
+          <path d="M80 28 L87 25" stroke="#C5A880" strokeWidth="2" strokeLinecap="round"/>
+        </g>
 
-        {/* Mortarboard Hat (Graduation Cap) Diamond Top */}
-        <polygon points="50,22 82,34 50,46 18,34" fill="#C5A880" stroke="#C5A880" strokeWidth="1.5" strokeLinejoin="round"/>
-        <polygon points="50,25 76,34 50,43 24,34" fill="#E6CFA3" opacity="0.8"/>
-        
+        {/* Mortarboard Hat (Graduation Cap) */}
+        {/* Diamond Top */}
+        <polygon points="50,18 85,30 50,42 15,30" fill="#C5A880" stroke="#9A7B56" strokeWidth="1.5" strokeLinejoin="round"/>
+        <polygon points="50,21 78,30 50,39 22,30" fill="#E6CFA3"/>
+
         {/* Cap Skull/Base */}
-        <path d="M34 39.5 V48 C34 54, 66 54, 66 48 V39.5" fill="#C5A880" stroke="#C5A880" strokeWidth="1" strokeLinejoin="round"/>
+        <path d="M32 36 V45 C32 52, 68 52, 68 45 V36" fill="#C5A880" stroke="#9A7B56" strokeWidth="1" strokeLinejoin="round"/>
         
         {/* Tassel */}
-        <path d="M50 34 L30 42 V49" stroke="#ffffff" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-        <circle cx="30" cy="50" r="1.5" fill="#ffffff" />
+        <path d="M50 30 L28 38 V46" stroke="#FFFFFF" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+        <circle cx="28" cy="48" r="2" fill="#E6CFA3" />
+
+        {/* Stylized Open Book / Wings Emblem below (forming a gold shield) */}
+        <path d="M15 54 C15 54, 30 50, 50 56 C70 50, 85 54, 85 54 C85 54, 90 72, 50 88 C10 72, 15 54, 15 54 Z" fill="#C5A880" opacity="0.9" stroke="#9A7B56" strokeWidth="1.5" strokeLinejoin="round"/>
         
-        {/* Open Book Emblem below */}
-        <path d="M20 62 C35 58, 50 64, 50 64 C50 64, 65 58, 80 62 V78 C65 74, 50 80, 50 80 C50 80, 35 74, 20 78 Z" fill="#C5A880" opacity="0.9" stroke="#C5A880" strokeWidth="1" strokeLinejoin="round" />
-        <path d="M50 64 V80" stroke="#ffffff" strokeWidth="1.5" strokeLinecap="round"/>
-        <path d="M25 67 C35 64, 45 68, 45 68" stroke="#ffffff" strokeWidth="1" opacity="0.8"/>
-        <path d="M75 67 C65 64, 55 68, 55 68" stroke="#ffffff" strokeWidth="1" opacity="0.8"/>
-        <path d="M25 72 C35 69, 45 73, 45 73" stroke="#ffffff" strokeWidth="1" opacity="0.8"/>
-        <path d="M75 72 C65 69, 55 73, 55 73" stroke="#ffffff" strokeWidth="1" opacity="0.8"/>
+        {/* Inside pages lines (forming open pages) */}
+        <path d="M50 56 V88" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round"/>
+        <path d="M25 61 C35 58, 45 61, 45 61" stroke="#FFFFFF" strokeWidth="1.5" opacity="0.85"/>
+        <path d="M75 61 C65 58, 55 61, 55 61" stroke="#FFFFFF" strokeWidth="1.5" opacity="0.85"/>
+        <path d="M23 68 C33 65, 45 68, 45 68" stroke="#FFFFFF" strokeWidth="1.5" opacity="0.85"/>
+        <path d="M77 68 C67 65, 55 68, 55 68" stroke="#FFFFFF" strokeWidth="1.5" opacity="0.85"/>
+        <path d="M22 75 C32 72, 45 75, 45 75" stroke="#FFFFFF" strokeWidth="1.5" opacity="0.85"/>
+        <path d="M78 75 C68 72, 55 75, 55 75" stroke="#FFFFFF" strokeWidth="1.5" opacity="0.85"/>
       </svg>
       <div className="flex flex-col select-none">
         <span className="font-outfit font-extrabold text-lg tracking-wider text-white leading-none">
