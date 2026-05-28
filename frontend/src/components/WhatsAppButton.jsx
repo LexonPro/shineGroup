@@ -14,7 +14,7 @@ const WhatsAppButton = () => {
     } else if (path.includes('/ventures')) {
       return encodeURIComponent('Hello Shine Ventures, I want to inquire about solar panel integration details.');
     } else if (path.includes('/security')) {
-      return encodeURIComponent('Hello Shine Secure Service, I need details about professional security operations.');
+      return encodeURIComponent('Hello Shine Secure Security Service, I need details about professional security operations.');
     }
     return encodeURIComponent('Hello Shine Group, I want to inquire about your corporate services.');
   };
@@ -23,7 +23,7 @@ const WhatsAppButton = () => {
     const path = location.pathname;
     if (path.includes('/education')) return 'Education Admissions';
     if (path.includes('/ventures')) return 'Solar Ventures Chat';
-    if (path.includes('/security')) return 'Secure Service Chat';
+    if (path.includes('/security')) return 'Secure Security Service Chat';
     return 'Chat with Shine Group';
   };
 

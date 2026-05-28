@@ -26,6 +26,7 @@ import conferenceRoom from '../assets/conference_room.png';
 import educationLogo from '../assets/education_logo.png';
 import venturesLogo from '../assets/ventures_logo.jpg';
 import securityLogo from '../assets/security_logo.jpg';
+import shineGroupLogo from '../assets/shine_group_logo.jpg';
 
 const Home = () => {
   // Contact Form State
@@ -73,7 +74,7 @@ const Home = () => {
           budget: '$5,000 - $10,000',
           message: contactData.message
         });
-      } else if (dept === 'Shine Secure Service') {
+      } else if (dept === 'Shine Secure Security Service') {
         res = await API.post('/inquiries/security', {
           name: contactData.name,
           phone: contactData.phone,
@@ -139,7 +140,7 @@ const Home = () => {
       link: '/ventures'
     },
     {
-      title: 'Shine Secure Service',
+      title: 'Shine Secure Security Service',
       desc: 'Providing high-end professional security solutions, tactical defense deployments, and executive protection shielding.',
       logo: securityLogo,
       link: '/security'
@@ -251,43 +252,14 @@ const Home = () => {
             >
               <div className="absolute inset-0 bg-brandNavy/35 rounded-2xl -z-10"></div>
               
-              {/* Refined Banner Logo SVG */}
-              <svg className="w-24 h-24 text-brandGold" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                {/* Sunburst Rays rising from the cap */}
-                <g opacity="0.85">
-                  <path d="M50 8 L50 2" stroke="#C5A880" strokeWidth="2.5" strokeLinecap="round"/>
-                  <path d="M38 10 L34 4" stroke="#C5A880" strokeWidth="2.5" strokeLinecap="round"/>
-                  <path d="M62 10 L66 4" stroke="#C5A880" strokeWidth="2.5" strokeLinecap="round"/>
-                  <path d="M28 17 L22 12" stroke="#C5A880" strokeWidth="2.5" strokeLinecap="round"/>
-                  <path d="M72 17 L78 12" stroke="#C5A880" strokeWidth="2.5" strokeLinecap="round"/>
-                  <path d="M20 28 L13 25" stroke="#C5A880" strokeWidth="2.5" strokeLinecap="round"/>
-                  <path d="M80 28 L87 25" stroke="#C5A880" strokeWidth="2.5" strokeLinecap="round"/>
-                </g>
-
-                {/* Mortarboard Hat (Graduation Cap) */}
-                {/* Diamond Top */}
-                <polygon points="50,18 85,30 50,42 15,30" fill="#C5A880" stroke="#9A7B56" strokeWidth="2" strokeLinejoin="round"/>
-                <polygon points="50,21 78,30 50,39 22,30" fill="#E6CFA3"/>
-
-                {/* Cap Skull/Base */}
-                <path d="M32 36 V45 C32 52, 68 52, 68 45 V36" fill="#C5A880" stroke="#9A7B56" strokeWidth="1.5" strokeLinejoin="round"/>
-                
-                {/* Tassel */}
-                <path d="M50 30 L28 38 V46" stroke="#FFFFFF" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-                <circle cx="28" cy="48" r="2" fill="#E6CFA3" />
-
-                {/* Stylized Open Book / Wings Emblem below (forming a gold shield) */}
-                <path d="M15 54 C15 54, 30 50, 50 56 C70 50, 85 54, 85 54 C85 54, 90 72, 50 88 C10 72, 15 54, 15 54 Z" fill="#C5A880" opacity="0.9" stroke="#9A7B56" strokeWidth="1.5" strokeLinejoin="round"/>
-                
-                {/* Inside pages lines (forming open pages) */}
-                <path d="M50 56 V88" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round"/>
-                <path d="M25 61 C35 58, 45 61, 45 61" stroke="#FFFFFF" strokeWidth="2" opacity="0.85"/>
-                <path d="M75 61 C65 58, 55 61, 55 61" stroke="#FFFFFF" strokeWidth="2" opacity="0.85"/>
-                <path d="M23 68 C33 65, 45 68, 45 68" stroke="#FFFFFF" strokeWidth="2" opacity="0.85"/>
-                <path d="M77 68 C67 65, 55 68, 55 68" stroke="#FFFFFF" strokeWidth="2" opacity="0.85"/>
-                <path d="M22 75 C32 72, 45 75, 45 75" stroke="#FFFFFF" strokeWidth="2" opacity="0.85"/>
-                <path d="M78 75 C68 72, 55 75, 55 75" stroke="#FFFFFF" strokeWidth="2" opacity="0.85"/>
-              </svg>
+              {/* Official Corporate Logo Badge */}
+              <div className="p-1.5 bg-white rounded-full shadow-[0_8px_30px_rgba(255,255,255,0.1)] border border-brandGold/20 transform hover:scale-105 transition-all duration-300 w-28 h-28 overflow-hidden flex items-center justify-center">
+                <img 
+                  src={shineGroupLogo} 
+                  alt="Shine Group Corporate Logo" 
+                  className="w-full h-full object-cover rounded-full"
+                />
+              </div>
 
               <div className="flex flex-col select-none mt-2">
                 <span className="font-outfit font-extrabold text-2xl tracking-widest text-white">
@@ -693,7 +665,7 @@ const Home = () => {
                      <option value="General Corporate">General Corporate Office</option>
                      <option value="Shine Group of Education">Shine Group of Education</option>
                      <option value="Shine Ventures">Shine Ventures</option>
-                     <option value="Shine Secure Service">Shine Secure Service</option>
+                     <option value="Shine Secure Security Service">Shine Secure Security Service</option>
                   </select>
                 </div>
 

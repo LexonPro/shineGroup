@@ -26,7 +26,7 @@ const Navbar = () => {
     { name: 'Home', path: '/' },
     { name: 'Shine Group of Education', path: '/education' },
     { name: 'Shine Ventures', path: '/ventures' },
-    { name: 'Shine Secure Service', path: '/security' },
+    { name: 'Shine Secure Security Service', path: '/security' },
   ];
 
   // Check if admin is authenticated to show dashboard link

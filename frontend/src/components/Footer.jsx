@@ -128,7 +128,7 @@ const Footer = () => {
                 Shine Ventures
               </Link>
               <Link to="/security" className="hover:text-brandGold transition duration-300 hover:translate-x-1 inline-block">
-                Shine Secure Service
+                Shine Secure Security Service
               </Link>
             </div>
           </div>

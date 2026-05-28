@@ -537,7 +537,7 @@ const AdminDashboard = () => {
             { id: 'overview', name: 'Dashboard Stats', icon: <LayoutDashboard className="w-4 h-4" /> },
             { id: 'education', name: 'Shine Group of Education', icon: <BookOpen className="w-4 h-4 text-brandNavy" /> },
             { id: 'ventures', name: 'Shine Ventures', icon: <Sun className="w-4 h-4 text-brandNavy" /> },
-            { id: 'security', name: 'Shine Secure Service', icon: <Shield className="w-4 h-4 text-brandNavy" /> },
+            { id: 'security', name: 'Shine Secure Security Service', icon: <Shield className="w-4 h-4 text-brandNavy" /> },
           ].map((tab) => (
             <button
               key={tab.id}

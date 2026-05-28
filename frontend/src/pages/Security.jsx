@@ -166,7 +166,7 @@ const Security = () => {
         <div className="p-1 bg-white rounded-full shadow-[0_8px_30px_rgba(15,26,60,0.15)] border border-brandGold/20 mb-2 transform hover:scale-105 transition-all duration-300 w-24 h-24 overflow-hidden flex items-center justify-center">
           <img 
             src={securityLogo} 
-            alt="Shine Secure Service Official Logo" 
+            alt="Shine Secure Security Service Official Logo" 
             className="w-full h-full object-cover rounded-full"
           />
         </div>
@@ -175,7 +175,7 @@ const Security = () => {
           Tactical Operations Command
         </span>
         <h1 className="text-3xl sm:text-5xl font-outfit font-bold tracking-tight text-brandNavy">
-          Shine Secure Service
+          Shine Secure Security Service
         </h1>
         <p className="text-gray-500 text-sm sm:text-base max-w-xl leading-relaxed mt-2 font-light font-outfit">
           Premium physical defense forces. Review licensed armed units, executive close protection details, standard pricing structures, and submit service bookings instantly.
