@@ -3,27 +3,27 @@ import { useLocation } from 'react-router-dom';
 const WhatsAppButton = () => {
   const location = useLocation();
 
-  // Change phone number to user's requested number: 7355578289
-  const WHATSAPP_NUMBER = '917355578289'; 
+  // Common WhatsApp number for all divisions: 8176991385
+  const WHATSAPP_NUMBER = '918176991385'; 
 
   const getWhatsAppMessage = () => {
     const path = location.pathname;
     
     if (path.includes('/education')) {
-      return encodeURIComponent('Hello Shine Education, I want to inquire about admission consultation details.');
+      return encodeURIComponent('Hello Shine Group of Education, I want to inquire about academic admission details.');
     } else if (path.includes('/ventures')) {
       return encodeURIComponent('Hello Shine Ventures, I want to inquire about solar panel integration details.');
     } else if (path.includes('/security')) {
-      return encodeURIComponent('Hello Shine Security Services, I need details about executive security services.');
+      return encodeURIComponent('Hello Shine Secure Service, I need details about professional security operations.');
     }
-    return encodeURIComponent('Hello Shine Group, I want to inquire about your professional services.');
+    return encodeURIComponent('Hello Shine Group, I want to inquire about your corporate services.');
   };
 
   const getLabel = () => {
     const path = location.pathname;
-    if (path.includes('/education')) return 'Education Consultation';
-    if (path.includes('/ventures')) return 'Solar Solution Consultation';
-    if (path.includes('/security')) return 'Security Services Chat';
+    if (path.includes('/education')) return 'Education Admissions';
+    if (path.includes('/ventures')) return 'Solar Ventures Chat';
+    if (path.includes('/security')) return 'Secure Service Chat';
     return 'Chat with Shine Group';
   };
 

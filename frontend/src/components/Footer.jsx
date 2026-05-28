@@ -12,13 +12,37 @@ const Footer = () => {
   const Logo = () => (
     <div className="flex items-center gap-3">
       <svg className="w-8 h-8 text-brandGold shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <polygon points="50,8 88,30 88,70 50,92 12,70 12,30" stroke="#C5A880" strokeWidth="4.5" fill="none" strokeLinejoin="round"/>
-        <polygon points="50,22 76,38 76,62 50,78 24,62 24,38" stroke="#ffffff" strokeWidth="2" fill="none" opacity="0.8" strokeLinejoin="round"/>
-        <path d="M50 8V92" stroke="#C5A880" strokeWidth="2" strokeDasharray="3 3"/>
-        <path d="M50 35L65 50L50 65L35 50Z" fill="#C5A880" opacity="0.9"/>
+        {/* Sunburst Rays / Background Glow */}
+        <path d="M50 15 L58 35 L78 35 L62 47 L68 67 L50 55 L32 67 L38 47 L22 35 L42 35 Z" fill="#C5A880" opacity="0.15" />
+        
+        {/* Sun Rays rising above cap */}
+        <path d="M50 5 L50 18" stroke="#C5A880" strokeWidth="2" strokeLinecap="round"/>
+        <path d="M38 8 L44 19" stroke="#C5A880" strokeWidth="2" strokeLinecap="round"/>
+        <path d="M62 8 L56 19" stroke="#C5A880" strokeWidth="2" strokeLinecap="round"/>
+        <path d="M28 15 L37 23" stroke="#C5A880" strokeWidth="2" strokeLinecap="round"/>
+        <path d="M72 15 L63 23" stroke="#C5A880" strokeWidth="2" strokeLinecap="round"/>
+
+        {/* Mortarboard Hat (Graduation Cap) Diamond Top */}
+        <polygon points="50,22 82,34 50,46 18,34" fill="#C5A880" stroke="#C5A880" strokeWidth="1.5" strokeLinejoin="round"/>
+        <polygon points="50,25 76,34 50,43 24,34" fill="#E6CFA3" opacity="0.8"/>
+        
+        {/* Cap Skull/Base */}
+        <path d="M34 39.5 V48 C34 54, 66 54, 66 48 V39.5" fill="#C5A880" stroke="#C5A880" strokeWidth="1" strokeLinejoin="round"/>
+        
+        {/* Tassel */}
+        <path d="M50 34 L30 42 V49" stroke="#ffffff" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+        <circle cx="30" cy="50" r="1.5" fill="#ffffff" />
+        
+        {/* Open Book Emblem below */}
+        <path d="M20 62 C35 58, 50 64, 50 64 C50 64, 65 58, 80 62 V78 C65 74, 50 80, 50 80 C50 80, 35 74, 20 78 Z" fill="#C5A880" opacity="0.9" stroke="#C5A880" strokeWidth="1" strokeLinejoin="round" />
+        <path d="M50 64 V80" stroke="#ffffff" strokeWidth="1.5" strokeLinecap="round"/>
+        <path d="M25 67 C35 64, 45 68, 45 68" stroke="#ffffff" strokeWidth="1" opacity="0.8"/>
+        <path d="M75 67 C65 64, 55 68, 55 68" stroke="#ffffff" strokeWidth="1" opacity="0.8"/>
+        <path d="M25 72 C35 69, 45 73, 45 73" stroke="#ffffff" strokeWidth="1" opacity="0.8"/>
+        <path d="M75 72 C65 69, 55 73, 55 73" stroke="#ffffff" strokeWidth="1" opacity="0.8"/>
       </svg>
       <div className="flex flex-col select-none">
-        <span className="font-outfit font-bold text-md tracking-wider text-white leading-none">
+        <span className="font-outfit font-extrabold text-md tracking-wider text-white leading-none">
           SHINE GROUP
         </span>
         <span className="text-[7px] font-outfit tracking-widest text-brandGold uppercase mt-1">
@@ -120,13 +144,13 @@ const Footer = () => {
             </h4>
             <div className="flex flex-col gap-3.5 text-xs text-gray-450 font-light">
               <Link to="/education" className="hover:text-brandGold transition duration-300 hover:translate-x-1 inline-block">
-                Shine Education
+                Shine Group of Education
               </Link>
               <Link to="/ventures" className="hover:text-brandGold transition duration-300 hover:translate-x-1 inline-block">
                 Shine Ventures
               </Link>
               <Link to="/security" className="hover:text-brandGold transition duration-300 hover:translate-x-1 inline-block">
-                Shine Security Services
+                Shine Secure Service
               </Link>
             </div>
           </div>
@@ -137,17 +161,45 @@ const Footer = () => {
               Contact Info
             </h4>
             <div className="flex flex-col gap-4 text-xs text-gray-450 font-light">
-              <div className="flex items-center gap-3">
-                <Phone className="w-4 h-4 text-brandGold shrink-0" />
-                <span>7355578289</span>
+              <div className="flex flex-col gap-2.5">
+                <div className="flex items-start gap-2.5">
+                  <Phone className="w-3.5 h-3.5 text-brandGold shrink-0 mt-0.5" />
+                  <div className="flex flex-col gap-1">
+                    <span className="text-[10px] text-gray-500 uppercase tracking-widest font-semibold font-outfit">Education</span>
+                    <span className="font-outfit text-white">+91 8176991385</span>
+                  </div>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <Phone className="w-3.5 h-3.5 text-brandGold shrink-0 mt-0.5" />
+                  <div className="flex flex-col gap-1">
+                    <span className="text-[10px] text-gray-500 uppercase tracking-widest font-semibold font-outfit">Ventures</span>
+                    <span className="font-outfit text-white">+91 7355578289</span>
+                  </div>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <Phone className="w-3.5 h-3.5 text-brandGold shrink-0 mt-0.5" />
+                  <div className="flex flex-col gap-1">
+                    <span className="text-[10px] text-gray-500 uppercase tracking-widest font-semibold font-outfit">Secure Service</span>
+                    <span className="font-outfit text-white">+91 8887192782</span>
+                  </div>
+                </div>
+                <div className="flex items-start gap-2.5 border-t border-white/5 pt-2.5">
+                  <svg className="w-3.5 h-3.5 text-brandGold shrink-0 mt-0.5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.5-5.739-1.453L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.42 9.864-9.858.002-2.635-1.023-5.11-2.887-6.978C16.578 1.94 14.104.916 11.474.915 6.038.915 1.619 5.335 1.615 10.772c-.001 1.702.453 3.361 1.314 4.816l-.972 3.553 3.639-.954z"/>
+                  </svg>
+                  <div className="flex flex-col gap-1">
+                    <span className="text-[10px] text-emerald-500 uppercase tracking-widest font-semibold font-outfit">Common WhatsApp</span>
+                    <span className="font-outfit text-emerald-450 font-bold">+91 8176991385</span>
+                  </div>
+                </div>
               </div>
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 mt-1.5">
                 <Mail className="w-4 h-4 text-brandGold shrink-0" />
-                <span>info@shinegroup.com</span>
+                <span className="break-all">shinegroupofeducation7@gmail.com</span>
               </div>
               <div className="flex items-start gap-3">
                 <MapPin className="w-4 h-4 text-brandGold shrink-0 mt-0.5" />
-                <span>India</span>
+                <span className="leading-relaxed">48A- Bhandari, Railway Station Road, Behind Bhandari Police Chowki, Near Reliance Tower, Sadar, Jaunpur- 222001 (U.P.)</span>
               </div>
 
               {/* Newsletter Form */}
@@ -179,7 +231,10 @@ const Footer = () => {
 
         {/* Bottom Section */}
         <div className="flex flex-col sm:flex-row justify-between items-center gap-6 text-[11px] text-gray-500 font-outfit px-6 pb-10">
-          <span>&copy; {new Date().getFullYear()} Shine Group. All Rights Reserved.</span>
+          <div className="flex flex-col gap-1 sm:items-start items-center">
+            <span>&copy; {new Date().getFullYear()} Shine Group. All Rights Reserved.</span>
+            <span className="text-[10px] text-gray-600">Reg. No. UP-38-0025187 | Since 2015</span>
+          </div>
           
           <div className="flex items-center gap-6">
             <Link to="/login" className="hover:text-brandGold transition">Privacy Policy</Link>

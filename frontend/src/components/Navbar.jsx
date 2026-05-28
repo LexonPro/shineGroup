@@ -23,9 +23,9 @@ const Navbar = () => {
 
   const navLinks = [
     { name: 'Home', path: '/' },
-    { name: 'Shine Education', path: '/education' },
+    { name: 'Shine Group of Education', path: '/education' },
     { name: 'Shine Ventures', path: '/ventures' },
-    { name: 'Shine Security', path: '/security' },
+    { name: 'Shine Secure Service', path: '/security' },
   ];
 
   // Check if admin is authenticated to show dashboard link
@@ -35,14 +35,38 @@ const Navbar = () => {
   // Render a highly premium geometric logo representing Shine Group
   const Logo = () => (
     <div className="flex items-center gap-3">
-      <svg className="w-9 h-9 text-brandGold shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <polygon points="50,8 88,30 88,70 50,92 12,70 12,30" stroke="#C5A880" strokeWidth="4.5" fill="none" strokeLinejoin="round"/>
-        <polygon points="50,22 76,38 76,62 50,78 24,62 24,38" stroke="#ffffff" strokeWidth="2" fill="none" opacity="0.8" strokeLinejoin="round"/>
-        <path d="M50 8V92" stroke="#C5A880" strokeWidth="2" strokeDasharray="3 3"/>
-        <path d="M50 35L65 50L50 65L35 50Z" fill="#C5A880" opacity="0.9"/>
+      <svg className="w-10 h-10 text-brandGold shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        {/* Sunburst Rays / Background Glow */}
+        <path d="M50 15 L58 35 L78 35 L62 47 L68 67 L50 55 L32 67 L38 47 L22 35 L42 35 Z" fill="#C5A880" opacity="0.15" />
+        
+        {/* Sun Rays rising above cap */}
+        <path d="M50 5 L50 18" stroke="#C5A880" strokeWidth="2" strokeLinecap="round"/>
+        <path d="M38 8 L44 19" stroke="#C5A880" strokeWidth="2" strokeLinecap="round"/>
+        <path d="M62 8 L56 19" stroke="#C5A880" strokeWidth="2" strokeLinecap="round"/>
+        <path d="M28 15 L37 23" stroke="#C5A880" strokeWidth="2" strokeLinecap="round"/>
+        <path d="M72 15 L63 23" stroke="#C5A880" strokeWidth="2" strokeLinecap="round"/>
+
+        {/* Mortarboard Hat (Graduation Cap) Diamond Top */}
+        <polygon points="50,22 82,34 50,46 18,34" fill="#C5A880" stroke="#C5A880" strokeWidth="1.5" strokeLinejoin="round"/>
+        <polygon points="50,25 76,34 50,43 24,34" fill="#E6CFA3" opacity="0.8"/>
+        
+        {/* Cap Skull/Base */}
+        <path d="M34 39.5 V48 C34 54, 66 54, 66 48 V39.5" fill="#C5A880" stroke="#C5A880" strokeWidth="1" strokeLinejoin="round"/>
+        
+        {/* Tassel */}
+        <path d="M50 34 L30 42 V49" stroke="#ffffff" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+        <circle cx="30" cy="50" r="1.5" fill="#ffffff" />
+        
+        {/* Open Book Emblem below */}
+        <path d="M20 62 C35 58, 50 64, 50 64 C50 64, 65 58, 80 62 V78 C65 74, 50 80, 50 80 C50 80, 35 74, 20 78 Z" fill="#C5A880" opacity="0.9" stroke="#C5A880" strokeWidth="1" strokeLinejoin="round" />
+        <path d="M50 64 V80" stroke="#ffffff" strokeWidth="1.5" strokeLinecap="round"/>
+        <path d="M25 67 C35 64, 45 68, 45 68" stroke="#ffffff" strokeWidth="1" opacity="0.8"/>
+        <path d="M75 67 C65 64, 55 68, 55 68" stroke="#ffffff" strokeWidth="1" opacity="0.8"/>
+        <path d="M25 72 C35 69, 45 73, 45 73" stroke="#ffffff" strokeWidth="1" opacity="0.8"/>
+        <path d="M75 72 C65 69, 55 73, 55 73" stroke="#ffffff" strokeWidth="1" opacity="0.8"/>
       </svg>
       <div className="flex flex-col select-none">
-        <span className="font-outfit font-bold text-lg tracking-wider text-white leading-none">
+        <span className="font-outfit font-extrabold text-lg tracking-wider text-white leading-none">
           SHINE GROUP
         </span>
         <span className="text-[8px] font-outfit tracking-widest text-brandGold uppercase mt-1">

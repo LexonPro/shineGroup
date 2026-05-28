@@ -52,7 +52,7 @@ const Home = () => {
     try {
       const dept = contactData.department;
       let res;
-      if (dept === 'Shine Education') {
+      if (dept === 'Shine Group of Education') {
         res = await API.post('/inquiries/education', {
           name: contactData.name,
           phone: contactData.phone,
@@ -70,7 +70,7 @@ const Home = () => {
           budget: '$5,000 - $10,000',
           message: contactData.message
         });
-      } else if (dept === 'Shine Security Services') {
+      } else if (dept === 'Shine Secure Service') {
         res = await API.post('/inquiries/security', {
           name: contactData.name,
           phone: contactData.phone,
@@ -124,20 +124,20 @@ const Home = () => {
 
   const divisions = [
     {
-      title: 'Shine Education',
-      desc: 'Empowering minds through quality education, innovative learning, and holistic development.',
+      title: 'Shine Group of Education',
+      desc: 'UGC Approved Universities. Offering Regular & Distance programs, secondary, degree, and professional certifications.',
       icon: <GraduationCap className="w-10 h-10" />,
       link: '/education'
     },
     {
       title: 'Shine Ventures',
-      desc: 'Investing in ideas, supporting growth, and building ventures that shape the future.',
+      desc: 'Investing in clean energy ventures and engineering sustainable commercial solar grid integration setups.',
       icon: <Briefcase className="w-10 h-10" />,
       link: '/ventures'
     },
     {
-      title: 'Shine Security Services',
-      desc: 'Providing professional security solutions to ensure safety, protection, and peace of mind.',
+      title: 'Shine Secure Service',
+      desc: 'Providing high-end professional security solutions, tactical defense deployments, and executive protection shielding.',
       icon: <Shield className="w-10 h-10" />,
       link: '/security'
     }
@@ -509,36 +509,62 @@ const Home = () => {
         <div className="max-w-5xl mx-auto relative z-10 flex flex-col gap-12">
           
           {/* Headline Contact Banner */}
-          <div className="glass-card-dark rounded-xl p-8 sm:p-10 border border-white/5 flex flex-col md:flex-row items-center justify-between gap-8 shadow-2xl relative overflow-hidden">
+          <div className="glass-card-dark rounded-xl p-8 sm:p-10 border border-white/5 flex flex-col lg:flex-row items-center justify-between gap-8 shadow-2xl relative overflow-hidden">
             <div className="absolute inset-0 bg-brandNavy/25 -z-10"></div>
             
-            <div className="flex items-center gap-4 text-left">
-              <div className="p-4 rounded-full bg-brandGold text-brandNavyDark">
-                <Phone className="w-6 h-6 animate-pulse" />
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full lg:w-3/4 text-left">
+              <div className="flex items-center gap-3">
+                <div className="p-2.5 rounded-full bg-brandGold/20 text-brandGold shrink-0">
+                  <Phone className="w-5 h-5 animate-pulse" />
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-[9px] text-gray-400 font-outfit uppercase tracking-widest leading-none">Education</span>
+                  <span className="font-outfit font-extrabold text-md text-white tracking-tight mt-1">
+                    +91 8176991385
+                  </span>
+                </div>
               </div>
-              <div className="flex flex-col">
-                <span className="text-xs text-gray-400 font-outfit uppercase tracking-widest leading-none">Have a Question?</span>
-                <span className="font-outfit font-black text-2xl sm:text-3xl text-white tracking-tight mt-1.5">
-                  7355578289
-                </span>
-                <span className="text-[10px] text-brandGold font-light mt-0.5">We are here to help you 24/7!</span>
+              <div className="flex items-center gap-3">
+                <div className="p-2.5 rounded-full bg-brandGold/20 text-brandGold shrink-0">
+                  <Phone className="w-5 h-5 animate-pulse" />
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-[9px] text-gray-400 font-outfit uppercase tracking-widest leading-none">Ventures</span>
+                  <span className="font-outfit font-extrabold text-md text-white tracking-tight mt-1">
+                    +91 7355578289
+                  </span>
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="p-2.5 rounded-full bg-brandGold/20 text-brandGold shrink-0">
+                  <Phone className="w-5 h-5 animate-pulse" />
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-[9px] text-gray-400 font-outfit uppercase tracking-widest leading-none">Secure Service</span>
+                  <span className="font-outfit font-extrabold text-md text-white tracking-tight mt-1">
+                    +91 8887192782
+                  </span>
+                </div>
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-4 shrink-0 w-full md:w-auto">
+            <div className="flex flex-col sm:flex-row gap-4 shrink-0 w-full lg:w-auto">
               <a 
-                href="https://wa.me/917355578289?text=Hello%20Shine%20Group%20I%20want%20to%20inquire%20about%20your%20services."
+                href="https://wa.me/918176991385?text=Hello%20Shine%20Group%2C%20I%20want%20to%20inquire%20about%20your%20services."
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="gold-btn px-6 py-3.5 rounded text-center text-xs tracking-wider uppercase font-bold"
+                className="gold-btn px-6 py-3.5 rounded text-center text-xs tracking-wider uppercase font-bold flex items-center justify-center gap-2"
               >
+                <svg className="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.5-5.739-1.453L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.42 9.864-9.858.002-2.635-1.023-5.11-2.887-6.978C16.578 1.94 14.104.916 11.474.915 6.038.915 1.619 5.335 1.615 10.772c-.001 1.702.453 3.361 1.314 4.816l-.972 3.553 3.639-.954z"/>
+                </svg>
                 Chat on Whatsapp
               </a>
               <a 
                 href="#inquiry-form" 
                 className="gold-outline-btn px-6 py-3.5 rounded text-center text-xs tracking-wider uppercase font-bold"
               >
-                Contact Us Form
+                Inquiry Form
               </a>
             </div>
           </div>
@@ -631,10 +657,10 @@ const Home = () => {
                     onChange={handleInputChange}
                     className="px-4 py-2.5 text-xs rounded-lg glass-input font-outfit text-gray-600 bg-white"
                   >
-                    <option value="General Inquiry">General Corporate Office</option>
-                    <option value="Shine Education">Shine Education Consultation</option>
-                    <option value="Shine Ventures">Shine Ventures (Solar Grid)</option>
-                    <option value="Shine Security Services">Shine Security Services</option>
+                     <option value="General Corporate">General Corporate Office</option>
+                     <option value="Shine Group of Education">Shine Group of Education</option>
+                     <option value="Shine Ventures">Shine Ventures</option>
+                     <option value="Shine Secure Service">Shine Secure Service</option>
                   </select>
                 </div>
 

@@ -165,7 +165,7 @@ const Security = () => {
           Tactical Operations Command
         </span>
         <h1 className="text-3xl sm:text-5xl font-outfit font-bold tracking-tight text-brandNavy">
-          Shine Security Services
+          Shine Secure Service
         </h1>
         <p className="text-gray-500 text-sm sm:text-base max-w-xl leading-relaxed mt-2 font-light font-outfit">
           Premium physical defense forces. Review licensed armed units, executive close protection details, standard pricing structures, and submit service bookings instantly.
@@ -238,7 +238,7 @@ const Security = () => {
                 Inquire Service
               </button>
               <a
-                href="https://wa.me/917355578289?text=Hello%20Shine%20Security%20Services%2C%20I%20need%20security%20coverage."
+                href="https://wa.me/918176991385?text=Hello%20Shine%20Secure%20Service%2C%20I%20need%20security%20coverage."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-4 py-2.5 rounded-lg border border-gray-200 text-emerald-600 hover:border-brandGold hover:text-brandGold transition duration-300 text-xs font-outfit font-bold tracking-widest uppercase flex items-center justify-center gap-1.5"
@@ -421,7 +421,7 @@ const Security = () => {
                       type="tel"
                       name="phone"
                       required
-                      placeholder="e.g. +91 7355578289"
+                      placeholder="e.g. +91 8887192782"
                       value={formData.phone}
                       onChange={handleInputChange}
                       className="w-full px-3 py-2 text-xs rounded-lg glass-input"

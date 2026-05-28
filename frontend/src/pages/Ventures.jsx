@@ -308,7 +308,7 @@ const Ventures = () => {
         </div>
 
         <a
-          href="https://wa.me/917355578289?text=Hello%20Shine%20Ventures%2C%20I%20want%20solar%20panel%20details."
+          href="https://wa.me/918176991385?text=Hello%20Shine%20Ventures%2C%20I%20want%20solar%20panel%20details."
           target="_blank"
           rel="noopener noreferrer"
           className="w-full text-center py-2.5 bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-outfit font-bold uppercase tracking-widest rounded-lg transition duration-300 shadow-[0_4px_12px_rgba(37,211,102,0.2)]"

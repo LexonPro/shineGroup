@@ -54,19 +54,19 @@ const seedDatabase = async () => {
       await EducationInquiry.insertMany([
         {
           name: 'Sarah Johnson',
-          phone: '+1 555-0199',
+          phone: '+91 8176991385',
           email: 'sarah.j@example.com',
-          interestedCollege: 'Shine Institute of Advanced Technology',
-          message: 'Interested in B.Tech in Artificial Intelligence. What is the fee structure and placement details?',
+          interestedCollege: 'Undergraduate Degree Portal (UG)',
+          message: 'Interested in B.Tech and B.Pharma options. What is the fee structure and placement details?',
           status: 'pending',
           createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000) // 3 days ago
         },
         {
           name: 'David Carter',
-          phone: '+1 555-0143',
+          phone: '+91 8176991385',
           email: 'david.carter@example.com',
-          interestedCollege: 'Quantum Business Academy',
-          message: 'Looking for MBA executive admissions and evening class details. Do you offer corporate scholarships?',
+          interestedCollege: 'Postgraduate Degree Academy (PG)',
+          message: 'Looking for MBA admissions and counseling details. Do you offer distance learning?',
           status: 'contacted',
           createdAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000) // 1 day ago
         }
@@ -79,20 +79,20 @@ const seedDatabase = async () => {
       await VenturesInquiry.insertMany([
         {
           name: 'Helix Enterprise Ltd',
-          phone: '+1 555-0182',
-          city: 'New York',
-          requirement: 'Solar Grid Installation - 50kW capacity',
-          budget: '$25,000 - $35,000',
-          message: 'Need a customized brand analysis and comparison for Longi vs Canadian Solar panels. Also, inform about state subsidies.',
+          phone: '+91 7355578289',
+          city: 'Jaunpur',
+          requirement: 'Solar Grid Installation - 10kW capacity',
+          budget: '$5,000 - $10,000',
+          message: 'Need a customized quote for industrial setup. Also, inform about state subsidies.',
           status: 'pending',
           createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000) // 2 days ago
         },
         {
           name: 'Apex Supermarket',
-          phone: '+1 555-0121',
-          city: 'Boston',
-          requirement: 'Solar Panels - 15kW capacity',
-          budget: '$10,000 - $15,000',
+          phone: '+91 7355578289',
+          city: 'Varanasi',
+          requirement: 'Solar Panels - 5kW capacity',
+          budget: 'Less than $5,000',
           message: 'We are seeking commercial rooftop installation. Please send installation pricing estimates.',
           status: 'contacted',
           createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000) // 5 days ago
@@ -106,23 +106,23 @@ const seedDatabase = async () => {
       await SecurityInquiry.insertMany([
         {
           name: 'Shine Corporate Summit',
-          phone: '+1 555-0105',
-          serviceType: 'Event Security',
-          location: 'Vegas Convention Center',
-          requirement: '30 Armed guards and perimeter patrol teams',
+          phone: '+91 8887192782',
+          serviceType: 'Armed Security Detail',
+          location: 'Varanasi Convention Center',
+          requirement: 'Armed guard perimeters and patrol teams',
           duration: '3 Days',
-          message: 'Securing an upcoming global high-tech electronics showcase. High-profile VIP attendees expected.',
+          message: 'Securing an upcoming corporate expo. High-profile VIP attendees expected.',
           status: 'pending',
           createdAt: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000) // 4 days ago
         },
         {
           name: 'Victoria Vance',
-          phone: '+1 555-0177',
-          serviceType: 'Bodyguards',
-          location: 'Manhattan, NY',
-          requirement: '1 Personal protection specialist / executive escort',
+          phone: '+91 8887192782',
+          serviceType: 'Executive Bodyguards',
+          location: 'Lucknow, U.P.',
+          requirement: 'Personal protection specialist / escort detail',
           duration: '1 Month',
-          message: 'Seeking a licensed bodyguard for daily close-protection commutes and public appearances.',
+          message: 'Seeking bodyguard services for bi-weekly transits and public appearances.',
           status: 'pending',
           createdAt: new Date() // Today
         }

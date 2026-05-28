@@ -6,7 +6,7 @@ import API from '../utils/api';
 const Education = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCourse, setSelectedCourse] = useState('All');
-  const [maxFee, setMaxFee] = useState(15000); // Max fee slider
+  const [maxFee, setMaxFee] = useState(25000); // Max fee slider
   const [activeCollegeForForm, setActiveCollegeForForm] = useState(null); // Triggers overlay
   
   // Intake Form states
@@ -20,59 +20,59 @@ const Education = () => {
   const [formSuccess, setFormSuccess] = useState(false);
   const [formError, setFormError] = useState('');
 
-  // Sample seed colleges (Futuristic Elite Institutions updated to corporate high-end universities)
+  // Real-world directories based on the Shine Group of Education banner
   const colleges = [
     {
       id: 1,
-      name: 'Shine Institute of Advanced Technology',
-      location: 'Silicon Valley Campus, CA',
-      courses: ['B.Tech Artificial Intelligence', 'M.Tech Quantum Systems', 'B.Tech Robotics'],
-      courseType: 'Engineering',
-      feeStructure: 12000, // per year
-      placementDetails: '98.4% Placement (Top recruiters: NVIDIA, Google, Tesla. Avg package: $145K)',
-      admissionProcess: 'Online technical entrance test followed by coding screening and committee interview.',
+      name: 'Senior Secondary Board Education (10th & 12th)',
+      location: 'Regular & Distance Learning, India',
+      courses: ['10th Grade (Matriculation)', '12th Grade (Intermediate - Science / Commerce / Arts)'],
+      courseType: 'Senior Secondary',
+      feeStructure: 5000, // per year in ₹
+      placementDetails: '100% verified board records. Seamless transition support to higher university degrees.',
+      admissionProcess: 'Verification of past school documents followed by board enrollment mapping.',
       icon: <GraduationCap className="w-8 h-8 text-brandNavy" />,
       glow: 'shadow-premium',
-      desc: 'Specialized premium academy centered around machine learning systems, cloud computing, and advanced engineering.'
+      desc: 'Government recognized board programs ideal for private candidates and distance learning aspirants seeking secondary certifications.'
     },
     {
       id: 2,
-      name: 'Shine Global Business School',
-      location: 'New York Financial District, NY',
-      courses: ['MBA Executive Management', 'BBA Global Analytics', 'M.Sc Investment Banking'],
-      courseType: 'Management',
-      feeStructure: 14500,
-      placementDetails: '96.2% Placement (Top recruiters: Goldman Sachs, Morgan Stanley, McKinsey. Avg package: $130K)',
-      admissionProcess: 'Academic transcripts screening, professional statement evaluation, and case analysis interview.',
+      name: 'Undergraduate Degree Portal (UG)',
+      location: 'UGC Approved Universities, India',
+      courses: ['B.A.', 'B.Sc', 'B.Com', 'B.C.A.', 'B.B.A.', 'B.Tech', 'B.Ed.', 'B.Pharma', 'B.Sc (Nursing)', 'L.L.B.', 'B.Lib.'],
+      courseType: 'UG',
+      feeStructure: 12000,
+      placementDetails: 'Complete career mentoring. Placements in top commercial & public sector institutions.',
+      admissionProcess: 'Academic screening, university option counseling, and board documentation verification.',
       icon: <GraduationCap className="w-8 h-8 text-brandNavy" />,
       glow: 'shadow-premium',
-      desc: 'Developing next-generation corporate managers and investment analysts who command global finance grids.'
+      desc: 'Premium bachelor programs fully recognized by UGC, AICTE, BTE, PCI, BCI, NCTE & others in regular/distance modes.'
     },
     {
       id: 3,
-      name: 'Shine Cybersecurity Defense Academy',
-      location: 'Washington Defense Corridor, DC',
-      courses: ['B.Sc Enterprise Security', 'M.Sc Cryptography Operations'],
-      courseType: 'Cyber Security',
-      feeStructure: 9500,
-      placementDetails: '100% Placement (Top recruiters: CrowdStrike, Palo Alto Networks, Lockheed. Avg package: $160K)',
-      admissionProcess: 'Clearance background screening and intensive virtual cyber capture-the-flag intake challenge.',
+      name: 'Postgraduate Degree Academy (PG)',
+      location: 'UGC Approved Universities, India',
+      courses: ['M.A.', 'M.Sc.', 'M.Com', 'M.C.A.', 'M.B.A.', 'M.Tech', 'M.Ed.', 'M.Pharma', 'L.L.M.', 'M.Lib', 'Ph.D'],
+      courseType: 'PG',
+      feeStructure: 18000,
+      placementDetails: 'Executive corporate network alignment, research mentoring, and Ph.D preparation.',
+      admissionProcess: 'Graduation transcript evaluation, professional statement review, and counseling selection.',
       icon: <GraduationCap className="w-8 h-8 text-brandNavy" />,
       glow: 'shadow-premium',
-      desc: 'Training enterprise-grade corporate security strategists and virtual threat prevention specialists.'
+      desc: 'Flexible master degrees and doctorate programs tailored for professional growth and academic specialization.'
     },
     {
       id: 4,
-      name: 'Stellar Aerospace Research Center',
-      location: 'Houston Space Hub, TX',
-      courses: ['B.Eng Propulsion Systems', 'M.Eng Orbital Engineering'],
-      courseType: 'Aerospace',
-      feeStructure: 11000,
-      placementDetails: '94.8% Placement (Top recruiters: SpaceX, NASA, Blue Origin. Avg package: $138K)',
-      admissionProcess: 'STEM merit review, physics aptitude assessment, and project thesis evaluation.',
+      name: 'Vocational & Technical Diploma CenterCenter',
+      location: 'Government Recognized Technical Boards',
+      courses: ['D.El.Ed', 'Polytechnic (Diploma)', 'PGD (Yoga)', 'A.N.M.', 'G.N.M.', 'PGDCA', 'ADCA', 'CCC'],
+      courseType: 'Diploma',
+      feeStructure: 9500,
+      placementDetails: 'Practical corporate training, nursing placements, and technical industrial job drives.',
+      admissionProcess: 'Class 10/12 merit verification and technical board direct registration.',
       icon: <GraduationCap className="w-8 h-8 text-brandNavy" />,
       glow: 'shadow-premium',
-      desc: 'Incubating deep-space propulsion researchers, orbital scientists, and satellite design pioneers.'
+      desc: 'Elementary education, engineering polytechnics, yoga and nursing diplomas, and computer literacy certifications.'
     }
   ];
 
@@ -139,16 +139,24 @@ const Education = () => {
     <div className="relative w-full px-6 pt-28 pb-16 max-w-7xl mx-auto bg-offWhite min-h-screen text-charcoal">
       
       {/* Header Info */}
-      <div className="flex flex-col items-center gap-2 text-center mb-16 mt-6">
+      <div className="flex flex-col items-center gap-2.5 text-center mb-16 mt-6">
         <span className="font-outfit text-xs font-bold text-brandGold tracking-widest uppercase">
           Academic Directorate
         </span>
-        <h1 className="text-3xl sm:text-5xl font-outfit font-bold tracking-tight text-brandNavy">
-          Shine Education
+        <h1 className="text-3xl sm:text-5xl font-outfit font-black tracking-tight text-brandNavy">
+          Shine Group of Education
         </h1>
         <p className="text-gray-500 text-sm sm:text-base max-w-xl leading-relaxed mt-2 font-light">
-          Unlock premier educational horizons. Browse verified, elite institutions specializing in technology, management, aerospace, and advanced security.
+          UGC Approved Universities. All courses recognized by the Government of India. 100% full records and verification in Distance and Regular modes.
         </p>
+        
+        {/* Corporate Badges row */}
+        <div className="flex flex-wrap items-center justify-center gap-3 mt-4 text-[10px] font-outfit font-bold text-gray-500">
+          <span className="px-3 py-1 bg-brandNavy/5 text-brandNavy border border-brandNavy/15 rounded-md">Reg No: UP-38-0025187</span>
+          <span className="px-3 py-1 bg-brandNavy/5 text-brandNavy border border-brandNavy/15 rounded-md">Since 2015</span>
+          <span className="px-3 py-1 bg-[#25D366]/10 text-emerald-700 border border-[#25D366]/20 rounded-md">Counselor Support</span>
+        </div>
+        
         <div className="w-12 h-[2px] bg-brandGold mt-4"></div>
       </div>
 
@@ -181,11 +189,11 @@ const Education = () => {
             onChange={(e) => setSelectedCourse(e.target.value)}
             className="w-full px-3 py-2 text-xs rounded-lg glass-input border border-gray-150 font-outfit text-gray-600 bg-white"
           >
-            <option value="All">All Fields</option>
-            <option value="Engineering">Engineering</option>
-            <option value="Management">Management</option>
-            <option value="Cyber Security">Cyber Security</option>
-            <option value="Aerospace">Aerospace</option>
+            <option value="All">All Categories</option>
+            <option value="Senior Secondary">Senior Secondary (10th/12th)</option>
+            <option value="UG">Undergraduate (UG)</option>
+            <option value="PG">Postgraduate (PG)</option>
+            <option value="Diploma">Diploma & Professional</option>
           </select>
         </div>
 
@@ -193,12 +201,12 @@ const Education = () => {
         <div className="flex flex-col gap-2">
           <div className="flex justify-between font-outfit text-[11px] font-bold text-gray-500 uppercase tracking-wider">
             <span>Budget Ceiling</span>
-            <span className="text-brandGold font-bold">${maxFee.toLocaleString()}/yr</span>
+            <span className="text-brandGold font-bold">₹{maxFee.toLocaleString()}/yr</span>
           </div>
           <input
             type="range"
-            min="9000"
-            max="16000"
+            min="4000"
+            max="25000"
             step="500"
             value={maxFee}
             onChange={(e) => setMaxFee(Number(e.target.value))}
@@ -208,7 +216,7 @@ const Education = () => {
 
         {/* WhatsApp Link */}
         <a
-          href="https://wa.me/917355578289?text=Hello%20Shine%20Education%2C%20I%20want%20admission%20details."
+          href="https://wa.me/918176991385?text=Hello%20Shine%20Group%20of%20Education%2C%20I%20want%20admission%20details."
           target="_blank"
           rel="noopener noreferrer"
           className="w-full text-center py-2.5 bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-outfit font-bold uppercase tracking-widest rounded-lg transition-all duration-300 shadow-[0_4px_12px_rgba(37,211,102,0.2)]"
@@ -275,11 +283,11 @@ const Education = () => {
                   <span className="font-outfit text-[10px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1">
                     <CircleDollarSign className="w-3 h-3 text-emerald-600" /> Base Tuition Fee
                   </span>
-                  <span className="text-sm font-bold text-emerald-600 font-outfit">${college.feeStructure.toLocaleString()}/yr</span>
+                  <span className="text-sm font-bold text-emerald-600 font-outfit">₹{college.feeStructure.toLocaleString()}/yr</span>
                 </div>
                 <div className="flex flex-col gap-1">
                   <span className="font-outfit text-[10px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1">
-                    <GraduationCap className="w-3 h-3 text-brandNavy" /> Placements Success
+                    <GraduationCap className="w-3 h-3 text-brandNavy" /> Recognition / Placements
                   </span>
                   <span className="text-[11px] text-gray-600 leading-snug font-medium">{college.placementDetails}</span>
                 </div>
@@ -288,13 +296,13 @@ const Education = () => {
               {/* Admission & Apply buttons */}
               <div className="flex flex-col sm:flex-row gap-3 mt-4">
                 <button
-                  onClick={() => setActiveCollegeForForm(college)}
+                   onClick={() => setActiveCollegeForForm(college)}
                   className="flex-1 text-center py-2.5 bg-brandNavy hover:bg-brandNavyLight text-white hover:text-brandGold text-xs font-outfit font-bold uppercase tracking-widest rounded-lg transition-all duration-300"
                 >
                   Apply Now
                 </button>
                 <a
-                  href={`https://wa.me/917355578289?text=Hello%20Shine%20Education%2C%20I%20want%20details%20for%20${encodeURIComponent(college.name)}`}
+                  href={`https://wa.me/918176991385?text=Hello%20Shine%20Group%20of%20Education%2C%20I%20want%20details%20for%20${encodeURIComponent(college.name)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="sm:w-1/3 text-center py-2.5 border border-gray-200 text-gray-500 hover:border-brandGold hover:text-brandGold text-[10px] font-outfit font-bold uppercase tracking-widest rounded-lg transition-all duration-300"
@@ -397,7 +405,7 @@ const Education = () => {
                       type="tel"
                       name="phone"
                       required
-                      placeholder="e.g. +91 7355578289"
+                      placeholder="e.g. +91 8176991385"
                       value={formData.phone}
                       onChange={handleInputChange}
                       className="w-full px-3 py-2 text-xs rounded-lg glass-input"
