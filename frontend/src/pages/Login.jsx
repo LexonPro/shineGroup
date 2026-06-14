@@ -91,7 +91,7 @@ const Login = () => {
               <input
                 type="text"
                 required
-                placeholder="e.g. admin"
+                placeholder="Enter your username"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 className="w-full pl-9 pr-4 py-2.5 text-xs rounded-lg glass-input-dark"
@@ -109,7 +109,7 @@ const Login = () => {
               <input
                 type="password"
                 required
-                placeholder="e.g. admin123"
+                placeholder="Enter your password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="w-full pl-9 pr-4 py-2.5 text-xs rounded-lg glass-input-dark"
@@ -117,10 +117,6 @@ const Login = () => {
             </div>
           </div>
 
-          {/* Seed credentials notice */}
-          <span className="text-[10px] text-gray-500 font-mono text-center -mt-1 block">
-            Developer Defaults: admin / admin123
-          </span>
 
           {/* Submit */}
           <button

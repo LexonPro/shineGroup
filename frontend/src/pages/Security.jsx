@@ -174,13 +174,21 @@ const Security = () => {
         <span className="font-outfit text-xs font-bold text-brandGold tracking-widest uppercase">
           Tactical Operations Command
         </span>
-        <h1 className="text-3xl sm:text-5xl font-outfit font-bold tracking-tight text-brandNavy">
-          Shine Secure Security Service
+        <h1 className="text-3xl sm:text-5xl font-outfit font-black tracking-tight text-brandNavy">
+          Shine Secure Security Services
         </h1>
-        <p className="text-gray-500 text-sm sm:text-base max-w-xl leading-relaxed mt-2 font-light font-outfit">
-          Premium physical defense forces. Review licensed armed units, executive close protection details, standard pricing structures, and submit service bookings instantly.
+        <p className="text-gray-500 text-sm sm:text-base max-w-xl leading-relaxed mt-2 font-light">
+          Bouncers & Gunner Supply. Trained & disciplined professionals for VIP Protection, Events, Clubs, and High-Value Asset Security with 24/7 Deployment.
         </p>
-        <div className="w-12 h-[2px] bg-brandGold mt-4"></div>
+
+        {/* Corporate Badges row */}
+        <div className="flex flex-wrap items-center justify-center gap-3 mt-4 text-[10px] font-outfit font-bold text-gray-500">
+          <span className="px-3 py-1 bg-brandNavy/5 text-brandNavy border border-brandNavy/15 rounded-md">Reg No: P-SEC-921-2026</span>
+          <span className="px-3 py-1 bg-brandNavy/5 text-brandNavy border border-brandNavy/15 rounded-md">Professional Security Solutions | India</span>
+          <span className="px-3 py-1 bg-[#25D366]/10 text-emerald-700 border border-[#25D366]/20 rounded-md">Trusted. Reliable. Secure.</span>
+        </div>
+
+        <div className="w-12 h-[2px] bg-brandGold mt-6"></div>
       </div>
 
       {/* 2. LICENSURE & LEGAL CERTIFICATE STRIP */}
@@ -248,7 +256,7 @@ const Security = () => {
                 Inquire Service
               </button>
               <a
-                href="https://wa.me/918176991385?text=Hello%20Shine%20Secure%20Service%2C%20I%20need%20security%20coverage."
+                href="https://wa.me/918887192782?text=Hello%20Shine%20Secure%20Service%2C%20I%20need%20security%20coverage."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-4 py-2.5 rounded-lg border border-gray-200 text-emerald-600 hover:border-brandGold hover:text-brandGold transition duration-300 text-xs font-outfit font-bold tracking-widest uppercase flex items-center justify-center gap-1.5"
