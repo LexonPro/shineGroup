@@ -1,143 +1,108 @@
-# 🌌 Shine Group | Futuristic Full-Stack Platform
+# Shine Group | Corporate Full-Stack Platform
 
-> **Empowering Education, Business & Security**
+> **Empowering Education, Ventures & Security**
 
-Shine Group is a premium, futuristic full-stack conglomerate portal engineered with a visually stunning, high-tech glassmorphic UI. The platform hosts three distinct enterprise divisions alongside a secure, real-time administrative command console connected to a Node.js/Express + MongoDB backend.
-
----
-
-## 🚀 Live Visual Experience & Mockup
-
-![Shine Group Platform Mockup](.system_generated/logs/shine_group_homepage_interface_1779577921550.png)
-*(Note: If you have loaded the generated mockup image into your repository, it will display here. You can also drop your own hosted screenshot into this slot!)*
+Shine Group is a full-stack corporate web platform featuring three public divisions (**Shine Group of Education**, **Shine Ventures**, and **Shine Secure Security Service**) and a hardened, role-based **Admin Panel** powered by Node.js/Express, MongoDB/Mongoose, and React/Vite.
 
 ---
 
-## 🛠️ The Tech Stack
+## Tech Stack
 
-| Frontend Core | Backend Engine | Database & Infrastructure |
+| Frontend | Backend | Database & Security |
 | :--- | :--- | :--- |
-| **React.js** (Vite Compiler) | **Node.js** | **MongoDB Atlas** (Cloud Database) |
-| **Tailwind CSS** (v3.x Neon Theme) | **Express.js** | **Mongoose** (ODM) |
-| **Framer Motion** (Spring Animations) | **JWT Authentication** | **Render Blueprints** (Orchestrated Deploy) |
-| **Axios** (API Client) | **BcryptJS** (Password Hashing) | **Vercel** (Edge Static CDN) |
-| **Lucide Icons** | **CORS & Dotenv** | **UptimeRobot** (Free Keep-Alive) |
+| React 19 (Vite 8) | Node.js + Express 4 | MongoDB + Mongoose 9 (`sanitizeFilter`, `strictQuery`) |
+| Tailwind CSS 3 | HttpOnly JWT Cookies (`HS256`) | `bcryptjs` password hashing (cost 12) |
+| Framer Motion | Role-Based Access Control (`superadmin`, `admin`) | `helmet`, strict CORS, CSRF guard, `express-rate-limit` |
+| Axios (`withCredentials`) | Input validation & XSS/NoSQL sanitization | Account lockout & `tokenVersion` session revocation |
 
 ---
 
-## 🛡️ Key Features & Portal Divisions
+## Access Model
 
-### 1. 🎓 Shine Education Portal
-* **Elite Academy Directory:** Highly detailed listings of specialized technology, cybersecurity, management, and aerospace institutes.
-* **Intelligent Filter & Search:** Search academies dynamically by name/location, select specific courses, and filter by tuition budget limits in real time.
-* **Admissions Intake Forms:** Submit student names, phone numbers, emails, college interest selections, and target messages securely to the database.
-
-### 2. ☀️ Shine Ventures (Solar Solutions)
-* **Interactive Subsidy Calculator:** Slider tool accepting custom kW load inputs to dynamically output required physical solar panel counts, gross cost, federal subsidies (30%), and estimated net cost.
-* **Specification Matrix:** Clean grid displaying capacity, efficiencies, unit prices, government incentives, installation overheads, and long-term warranties across leading solar hardware brands.
-
-### 3. 🛡️ Shine Security Services
-* **Tactical Defense Showcase:** Professional catalog offering bodyguards escorts, perimeter guards, armed details, and crowd control setups.
-* **Sentinel Billing Plans:** Toggle hourly/daily/custom quotes matrices for Sentinel Daily, Vanguard Weekly, and Citadel Enterprise programs.
-* **Defense Booking Forms:** Log guard requirements, locations, intake constraints, and durations.
-
-### 📊 4. Core Console (Admin Dashboard)
-* **Real-time Analytics Feed:** Interactive counters presenting total, pending, and completed inquiries across all divisions.
-* **Glowing SVG Weekly Trend Line:** Dynamic line chart drawn dynamically using database aggregates of form traffic for the last 7 days.
-* **CRUD Inquiry Management:** View details, update statuses ("Mark Contacted"), and permanently delete database entries.
-* **Database Backups:** Full-database export mechanism compiling inquiry records into single JSON downloads.
+- **Public Pages (No Authentication Required):** `/`, `/education`, `/ventures`, `/security`, `/privacy`, `/terms`, and public inquiry submission endpoints (`POST /api/inquiries/{education,ventures,security}`).
+- **Hidden Admin Portal (Auth + RBAC Required):** Not linked in public navigation or footer and marked `noindex, nofollow`. Paths default to:
+  - Sign-In: `/portal-access` (configurable via `VITE_ADMIN_LOGIN_PATH`)
+  - Console: `/portal-console` (configurable via `VITE_ADMIN_DASHBOARD_PATH`)
+- **Roles:**
+  - `admin`: View/search/export inquiries, mark inquiries contacted, delete inquiries, view stats, change own password, revoke own sessions, view admin directory, and **create new `admin` accounts**.
+  - `superadmin`: Everything `admin` can do, plus create `superadmin` accounts and activate, deactivate, or delete other administrator accounts (with safeguards preventing self-deletion or removing the last active `superadmin`).
 
 ---
 
-## 📂 Repository Structure
+## Repository Structure
 
-```
-shine-group/
+```text
+shineGroup/
 ├── backend/
-│   ├── config/db.js              # MongoDB connector using Mongoose
-│   ├── controllers/              # Auth, inquiries, and stats controllers
-│   ├── middleware/               # JWT validation guards
-│   ├── models/                   # Schemas (Admin, Education, Ventures, Security)
-│   ├── routes/                   # API routes (Auth, Inquiries, Stats)
-│   ├── server.js                 # Express initializer & self-seeding routine
-│   └── package.json
+│   ├── config/          # Strict env validation (env.js) & hardened Mongoose setup (db.js)
+│   ├── controllers/     # Auth/RBAC, inquiries, and aggregated stats controllers
+│   ├── middleware/      # Auth/RBAC, CSRF, sanitizer, validation, rate limits, error handler
+│   ├── models/          # Admin, EducationInquiry, VenturesInquiry, SecurityInquiry schemas
+│   ├── routes/          # /api/auth, /api/inquiries, /api/stats
+│   ├── scripts/         # CLI admin bootstrap script (createAdmin.js)
+│   ├── tests/           # Security unit & integration tests (node:test)
+│   ├── utils/           # Input/XSS/NoSQL sanitization & password policy helpers
+│   ├── .env.example     # Safe environment variable template
+│   └── server.js        # Hardened Express entrypoint & graceful shutdown
 ├── frontend/
 │   ├── src/
-│   │   ├── components/           # Frosted Navbar, Footer, ParticleBg, WhatsAppButton
-│   │   ├── context/AuthContext   # Admin JWT session manager
-│   │   ├── pages/                # Home, Education, Ventures, Security, Login, Admin
-│   │   ├── utils/api.js          # Unified pre-configured Axios client
-│   │   ├── App.jsx               # Router & layouts
-│   │   └── main.jsx
-│   ├── tailwind.config.js        # Futuristic visual extensions
-│   └── package.json
-└── render.yaml                   # Monorepo Blueprint Infrastructure-as-code
+│   │   ├── components/  # Navbar, Footer, ProtectedRoute, NoIndex, BackendStatus, WhatsAppButton
+│   │   ├── context/     # Cookie-backed AuthContext
+│   │   ├── pages/       # Home, Education, Ventures, Security, Login, AdminDashboard, Legal, NotFound
+│   │   └── utils/       # Axios API client & configurable admin route helpers
+│   ├── .env.example
+│   └── vite.config.js
+└── render.yaml          # Hardened Render deployment blueprint
 ```
 
 ---
 
-## 💻 Local Quickstart
+## Local Setup
 
-### Prerequisites
-* [Node.js](https://nodejs.org/) (v16+ recommended)
-* Local MongoDB instance OR MongoDB Atlas connection string.
+### 1. Backend
+```bash
+cd backend
+npm install
+cp .env.example .env
+```
+Edit `backend/.env`:
+- Generate a strong `JWT_SECRET`:
+  ```bash
+  node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+  ```
+- Set `MONGO_URI` and `CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173`.
+- Bootstrap your first `superadmin` securely via CLI (no hardcoded defaults exist):
+  ```bash
+  npm run create-admin -- --role=superadmin
+  ```
+- Start in dev mode (Node native watch mode):
+  ```bash
+  npm run dev
+  ```
+- Run security tests:
+  ```bash
+  npm test
+  ```
 
-### Step 1: Boot the API Backend
-1. Navigate to the `backend/` folder:
-   ```bash
-   cd backend
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Set up your `.env` variables (A default `.env` fallback is configured automatically).
-4. Launch the developer engine:
-   ```bash
-   npm run dev
-   ```
-   *Note: On launch, the server automatically seeds a default administrator account (`admin` / `admin123`) and 6 gorgeous test inquiries to populate the charts immediately!*
-
-### Step 2: Boot the React Client
-1. Navigate to the `frontend/` folder:
-   ```bash
-   cd ../frontend
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Launch the Vite compiler:
-   ```bash
-   npm run dev
-   ```
-4. Open your browser to **[http://localhost:5173](http://localhost:5173)**!
+### 2. Frontend
+```bash
+cd frontend
+npm install
+cp .env.example .env
+npm run dev
+```
 
 ---
 
-## ☁️ Production Deployment
+## Security & Production Deployment Notes
 
-### Option A: One-Click Automated Render Blueprint (Recommended)
-This repository includes a `render.yaml` file that allows Render to provision both services in one workflow:
-
-1. Create a free database on **[MongoDB Atlas](https://www.mongodb.com/)**, allow network access from `0.0.0.0/0`, and copy your connection string.
-2. Go to your **[Render Dashboard](https://render.com/)**, click **New + > Blueprint**.
-3. Connect this Git repository.
-4. Paste your copied connection string into the **`MONGO_URI`** variable prompt.
-5. Click **Approve / Deploy**. Render will automatically configure, link, and compile both frontend and backend services!
-
-### Option B: Manual Splits (Render API + Vercel Static)
-1. **API Backend**: Deploy the `backend/` folder as a Render Node Web Service. Configure `MONGO_URI`, `JWT_SECRET`, and `PORT=5000` environment variables.
-2. **Frontend UI**: Deploy the `frontend/` folder to Vercel (Root Directory: `frontend`, Framework Preset: `Vite`). Add the environment variable **`VITE_API_URL`** pointing to your live Render API URL ending in `/api`.
+1. **Secrets & Environment:** Never commit `.env` files. If secrets were previously committed in Git history, **rotate `JWT_SECRET`, database credentials, and admin passwords immediately**, and consider purging old blobs with `git filter-repo` before force-pushing (coordinate with all collaborators).
+2. **Database Least Privilege:** In MongoDB Atlas, create a dedicated database user scoped only to your application database (`readWrite`). Restrict Network Access to your hosting provider's outbound IP ranges whenever your plan provides static IPs rather than leaving `0.0.0.0/0` open indefinitely.
+3. **Cookies & Cross-Origin Hosting:** On Render/Vercel with different parent domains, set `COOKIE_SAMESITE=none` and exact HTTPS `CORS_ORIGINS`. Note that Safari may block third-party cookies across unrelated domains; for full cross-browser cookie support, host frontend and API under the same parent domain (e.g. `example.com` + `api.example.com` with `COOKIE_DOMAIN=.example.com` and `COOKIE_SAMESITE=lax`) or proxy `/api/*` through your frontend edge host.
+4. **Admin Routes:** Set custom private paths via `VITE_ADMIN_LOGIN_PATH` and `VITE_ADMIN_DASHBOARD_PATH` during the frontend build. Remember that route obscurity is defense-in-depth—real protection comes from authentication, RBAC, CSRF protection, rate limiting, and strong passwords.
 
 ---
 
-## 🔑 Administrative Defaults (Local/Test)
-* **Terminal Portal**: [http://localhost:5173/login](http://localhost:5173/login)
-* **Identifier (Username)**: `admin`
-* **Cipher (Password)**: `admin123`
+## License
 
----
-
-## 📄 License
-This project is hosted under the MIT License. Feel free to copy, modify, and build upon this blueprint!
+MIT License
