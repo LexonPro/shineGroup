@@ -1,37 +1,38 @@
 import axios from 'axios';
 
-// Dynamically sanitize the API base URL to ensure compatibility with Render blueprint bindings
-let rawBaseURL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const resolveApiBaseUrl = () => {
+  let rawBaseURL = (import.meta.env.VITE_API_URL || '').trim();
 
-// Prepend https:// protocol if we have a raw domain name (e.g. shine-group-api.onrender.com)
-if (rawBaseURL && !rawBaseURL.startsWith('http://') && !rawBaseURL.startsWith('https://') && !rawBaseURL.startsWith('/')) {
-  rawBaseURL = `https://${rawBaseURL}`;
-}
+  if (!rawBaseURL) {
+    rawBaseURL = import.meta.env.PROD ? '/api' : 'http://localhost:5000/api';
+  }
 
-// Guarantee that /api is appended to the root endpoint (e.g. https://domain.com -> https://domain.com/api)
-if (rawBaseURL && !rawBaseURL.endsWith('/api') && !rawBaseURL.endsWith('/api/')) {
-  rawBaseURL = rawBaseURL.endsWith('/') ? `${rawBaseURL}api` : `${rawBaseURL}/api`;
-}
+  // Prepend https:// if a bare hostname is provided by Render blueprints
+  if (!rawBaseURL.startsWith('http://') && !rawBaseURL.startsWith('https://') && !rawBaseURL.startsWith('/')) {
+    rawBaseURL = `https://${rawBaseURL}`;
+  }
+
+  // Upgrade insecure HTTP origins in production builds (except localhost)
+  if (import.meta.env.PROD && rawBaseURL.startsWith('http://') && !rawBaseURL.includes('localhost') && !rawBaseURL.includes('127.0.0.1')) {
+    rawBaseURL = rawBaseURL.replace(/^http:\/\//, 'https://');
+  }
+
+  // Guarantee /api suffix
+  if (!rawBaseURL.endsWith('/api') && !rawBaseURL.endsWith('/api/')) {
+    rawBaseURL = rawBaseURL.endsWith('/') ? `${rawBaseURL}api` : `${rawBaseURL}/api`;
+  }
+
+  return rawBaseURL.replace(/\/+$/, '');
+};
 
 const API = axios.create({
-  baseURL: rawBaseURL,
+  baseURL: resolveApiBaseUrl(),
+  withCredentials: true,
+  timeout: 15000,
   headers: {
     'Content-Type': 'application/json',
+    'X-Requested-With': 'ShineClient',
   },
 });
-
-// Request Interceptor to inject token on the fly
-API.interceptors.request.use(
-  (config) => {
-    const token = localStorage.getItem('adminToken');
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
-    return config;
-  },
-  (error) => {
-    return Promise.reject(error);
-  }
-);
 
 export default API;

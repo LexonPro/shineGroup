@@ -1,41 +1,57 @@
 /* eslint-disable react-refresh/only-export-components */
-import { createContext, useState, useEffect, useContext } from 'react';
+import { createContext, useState, useEffect, useContext, useCallback } from 'react';
 import API from '../utils/api';
 
-const AuthContext = createContext();
+const AuthContext = createContext(null);
+const VALID_ADMIN_ROLES = new Set(['admin', 'superadmin']);
 
 export const AuthProvider = ({ children }) => {
   const [admin, setAdmin] = useState(null);
-  const [token, setToken] = useState(localStorage.getItem('adminToken') || null);
-  // Lazy initialize loading state based on presence of a token to avoid synchronous state transitions in effects
-  const [loading, setLoading] = useState(!!localStorage.getItem('adminToken'));
+  const [loading, setLoading] = useState(true);
 
-  const logout = () => {
-    localStorage.removeItem('adminToken');
-    setToken(null);
-    setAdmin(null);
-    setLoading(false);
+  const clearLegacyStorage = () => {
+    try {
+      localStorage.removeItem('adminToken');
+    } catch {
+      // Ignore storage access errors in restricted browsing modes
+    }
   };
 
-  // Verify security profile with backend on startup if token is present
-  useEffect(() => {
-    if (!token) return;
+  const refreshProfile = useCallback(async () => {
+    try {
+      const response = await API.get('/auth/profile');
+      const profile = response.data?.success ? response.data.admin : null;
+      if (profile && VALID_ADMIN_ROLES.has(profile.role)) {
+        setAdmin(profile);
+        return profile;
+      }
+      setAdmin(null);
+      return null;
+    } catch {
+      // Any auth or verification error clears local authenticated state immediately
+      setAdmin(null);
+      return null;
+    }
+  }, []);
 
+  useEffect(() => {
+    clearLegacyStorage();
     let isMounted = true;
-    
+
     API.get('/auth/profile')
-      .then(response => {
-        if (isMounted) {
-          if (response.data.success) {
-            setAdmin(response.data.admin);
-          } else {
-            logout();
-          }
+      .then((response) => {
+        if (!isMounted) return;
+        const profile = response.data?.success ? response.data.admin : null;
+        if (profile && VALID_ADMIN_ROLES.has(profile.role)) {
+          setAdmin(profile);
+        } else {
+          setAdmin(null);
         }
       })
-      .catch(err => {
-        console.error('[AUTH CONTEXT] Token verification failed:', err.message);
-        // Do not wipe local auth token if connection failed (e.g. backend warming up/offline)
+      .catch(() => {
+        if (isMounted) {
+          setAdmin(null);
+        }
       })
       .finally(() => {
         if (isMounted) {
@@ -46,20 +62,62 @@ export const AuthProvider = ({ children }) => {
     return () => {
       isMounted = false;
     };
-  }, [token]);
+  }, []);
 
-  const login = (jwtToken, adminData) => {
-    localStorage.setItem('adminToken', jwtToken);
-    setToken(jwtToken);
-    setAdmin(adminData);
-  };
+  const login = useCallback((adminData) => {
+    clearLegacyStorage();
+    if (adminData && VALID_ADMIN_ROLES.has(adminData.role)) {
+      setAdmin(adminData);
+    }
+  }, []);
+
+  const logout = useCallback(async () => {
+    try {
+      await API.post('/auth/logout');
+    } catch {
+      // Even if the network request fails, clear local session state
+    } finally {
+      clearLegacyStorage();
+      setAdmin(null);
+    }
+  }, []);
+
+  const logoutAll = useCallback(async () => {
+    try {
+      await API.post('/auth/logout-all');
+    } finally {
+      clearLegacyStorage();
+      setAdmin(null);
+    }
+  }, []);
+
+  const isAuthenticated = Boolean(admin && VALID_ADMIN_ROLES.has(admin.role));
+  const isSuperAdmin = Boolean(admin && admin.role === 'superadmin');
 
   return (
-    <AuthContext.Provider value={{ admin, token, loading, login, logout, isAuthenticated: !!token }}>
+    <AuthContext.Provider
+      value={{
+        admin,
+        loading,
+        isAuthenticated,
+        isSuperAdmin,
+        login,
+        logout,
+        logoutAll,
+        refreshProfile,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );
 };
 
-export const useAuth = () => useContext(AuthContext);
+export const useAuth = () => {
+  const context = useContext(AuthContext);
+  if (!context) {
+    throw new Error('useAuth must be used within an AuthProvider');
+  }
+  return context;
+};
+
 export default AuthContext;
