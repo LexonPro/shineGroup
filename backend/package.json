@@ -1,22 +1,24 @@
 {
   "name": "shine-group-backend",
-  "version": "1.0.0",
-  "description": "Shine Group Premium Business Corporate backend API service",
+  "version": "1.1.0",
+  "description": "Shine Group Corporate backend API service",
   "main": "server.js",
   "type": "commonjs",
   "scripts": {
     "start": "node server.js",
-    "dev": "nodemon server.js"
+    "dev": "node --watch server.js",
+    "create-admin": "node scripts/createAdmin.js",
+    "test": "node --test tests/*.test.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
-    "cors": "^2.8.5",
-    "dotenv": "^16.4.5",
-    "express": "^4.19.2",
-    "jsonwebtoken": "^9.0.2",
-    "mongoose": "^8.3.1"
-  },
-  "devDependencies": {
-    "nodemon": "^3.1.0"
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^4.22.3",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.6"
   }
 }

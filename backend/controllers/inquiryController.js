@@ -136,7 +136,7 @@ const markAsContacted = async (req, res, next) => {
     const inquiry = await Model.findByIdAndUpdate(
       id,
       { $set: { status: 'contacted' } },
-      { new: true, runValidators: true, projection: '-__v' }
+      { returnDocument: 'after', runValidators: true, projection: '-__v' }
     ).lean();
 
     if (!inquiry) {
