@@ -1,13 +1,29 @@
 const mongoose = require('mongoose');
 
-const connectDB = async () => {
-  try {
-    const conn = await mongoose.connect(process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/shine_group');
-    console.log(`[DATABASE] MongoDB Connected successfully to: ${conn.connection.host}`);
-  } catch (error) {
-    console.error(`[DATABASE ERROR] MongoDB Connection Failed: ${error.message}`);
-    // Do not crash the process to prevent Render boot-loops, allowing descriptive debugging and hot-reloads
+// Prevent unsafe query operators and filter injection globally
+mongoose.set('strictQuery', true);
+mongoose.set('sanitizeFilter', true);
+
+const connectDB = async (mongoUri) => {
+  if (!mongoUri || typeof mongoUri !== 'string') {
+    throw new Error('A valid MongoDB connection URI is required.');
+  }
+
+  const conn = await mongoose.connect(mongoUri, {
+    serverSelectionTimeoutMS: 10000,
+    socketTimeoutMS: 45000,
+    maxPoolSize: 10,
+  });
+
+  console.log(`[DATABASE] MongoDB connected to host: ${conn.connection.host}`);
+  return conn;
+};
+
+const closeDB = async () => {
+  if (mongoose.connection.readyState !== 0) {
+    await mongoose.connection.close(false);
+    console.log('[DATABASE] MongoDB connection closed cleanly.');
   }
 };
 
-module.exports = connectDB;
+module.exports = { connectDB, closeDB };
