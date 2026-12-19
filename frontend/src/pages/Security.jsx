@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Shield, ShieldAlert, Award, Star, UserCheck, ShieldCheck, Users, Clock, X, Send, Sparkles, CheckCircle } from 'lucide-react';
 import API from '../utils/api';
 import securityLogo from '../assets/security_logo.jpg';
-import securityBanner from '../assets/security_banner.jpg.jpeg';
+import securityBanner from '../assets/security_banner.jpg';
 
 const Security = () => {
   const [activeServiceForForm, setActiveServiceForForm] = useState(null);
