@@ -2,84 +2,97 @@ const EducationInquiry = require('../models/EducationInquiry');
 const VenturesInquiry = require('../models/VenturesInquiry');
 const SecurityInquiry = require('../models/SecurityInquiry');
 
-// @desc    Get dashboard metrics & trend analytics
+const getUtcDayKey = (date) => date.toISOString().slice(0, 10);
+
+const aggregateDivision = async (Model, startDate) => {
+  const [result] = await Model.aggregate([
+    {
+      $facet: {
+        statusCounts: [{ $group: { _id: '$status', count: { $sum: 1 } } }],
+        dailyCounts: [
+          { $match: { createdAt: { $gte: startDate } } },
+          {
+            $group: {
+              _id: {
+                $dateToString: { format: '%Y-%m-%d', date: '$createdAt', timezone: 'UTC' },
+              },
+              count: { $sum: 1 },
+            },
+          },
+        ],
+      },
+    },
+  ]);
+
+  let pending = 0;
+  let contacted = 0;
+  for (const row of result?.statusCounts || []) {
+    if (row._id === 'pending') pending = row.count;
+    if (row._id === 'contacted') contacted = row.count;
+  }
+
+  const dailyMap = new Map();
+  for (const row of result?.dailyCounts || []) {
+    dailyMap.set(row._id, row.count);
+  }
+
+  return {
+    total: pending + contacted,
+    pending,
+    contacted,
+    dailyMap,
+  };
+};
+
+// @desc    Get dashboard metrics & 7-day trend analytics (3 parallel aggregations)
 // @route   GET /api/stats/dashboard
-// @access  Private (Admin Only)
-const getDashboardStats = async (req, res) => {
+// @access  Private (Admin / Superadmin)
+const getDashboardStats = async (_req, res, next) => {
   try {
-    // 1. Sector counts
-    const countEdu = await EducationInquiry.countDocuments();
-    const countVentures = await VenturesInquiry.countDocuments();
-    const countSecurity = await SecurityInquiry.countDocuments();
-    
-    // 2. Pending vs Contacted counts
-    const eduPending = await EducationInquiry.countDocuments({ status: 'pending' });
-    const eduContacted = await EducationInquiry.countDocuments({ status: 'contacted' });
+    const now = new Date();
+    const startDate = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - 6));
 
-    const venturesPending = await VenturesInquiry.countDocuments({ status: 'pending' });
-    const venturesContacted = await VenturesInquiry.countDocuments({ status: 'contacted' });
+    const [edu, ventures, security] = await Promise.all([
+      aggregateDivision(EducationInquiry, startDate),
+      aggregateDivision(VenturesInquiry, startDate),
+      aggregateDivision(SecurityInquiry, startDate),
+    ]);
 
-    const securityPending = await SecurityInquiry.countDocuments({ status: 'pending' });
-    const securityContacted = await SecurityInquiry.countDocuments({ status: 'contacted' });
-
-    const totalInquiries = countEdu + countVentures + countSecurity;
-    const totalPending = eduPending + venturesPending + securityPending;
-    const totalContacted = eduContacted + venturesContacted + securityContacted;
-
-    // 3. Simple Weekly Trend (Last 7 Days)
     const trends = [];
-    const today = new Date();
-    
-    for (let i = 6; i >= 0; i--) {
-      const date = new Date(today);
-      date.setDate(today.getDate() - i);
-      
-      const startOfDay = new Date(date.setHours(0, 0, 0, 0));
-      const endOfDay = new Date(date.setHours(23, 59, 59, 999));
-
-      const dayName = startOfDay.toLocaleDateString('en-US', { weekday: 'short' });
-      
-      const eduDayCount = await EducationInquiry.countDocuments({
-        createdAt: { $gte: startOfDay, $lte: endOfDay }
-      });
-      const venturesDayCount = await VenturesInquiry.countDocuments({
-        createdAt: { $gte: startOfDay, $lte: endOfDay }
-      });
-      const securityDayCount = await SecurityInquiry.countDocuments({
-        createdAt: { $gte: startOfDay, $lte: endOfDay }
-      });
+    for (let i = 6; i >= 0; i -= 1) {
+      const dayDate = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() - i));
+      const key = getUtcDayKey(dayDate);
+      const eduCount = edu.dailyMap.get(key) || 0;
+      const venturesCount = ventures.dailyMap.get(key) || 0;
+      const securityCount = security.dailyMap.get(key) || 0;
 
       trends.push({
-        day: dayName,
-        date: startOfDay.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
-        education: eduDayCount,
-        ventures: venturesDayCount,
-        security: securityDayCount,
-        total: eduDayCount + venturesDayCount + securityDayCount
+        day: dayDate.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' }),
+        date: dayDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }),
+        education: eduCount,
+        ventures: venturesCount,
+        security: securityCount,
+        total: eduCount + venturesCount + securityCount,
       });
     }
 
-    res.json({
+    return res.json({
       success: true,
       data: {
         summary: {
-          totalInquiries,
-          totalPending,
-          totalContacted,
-          education: { total: countEdu, pending: eduPending, contacted: eduContacted },
-          ventures: { total: countVentures, pending: venturesPending, contacted: venturesContacted },
-          security: { total: countSecurity, pending: securityPending, contacted: securityContacted }
+          totalInquiries: edu.total + ventures.total + security.total,
+          totalPending: edu.pending + ventures.pending + security.pending,
+          totalContacted: edu.contacted + ventures.contacted + security.contacted,
+          education: { total: edu.total, pending: edu.pending, contacted: edu.contacted },
+          ventures: { total: ventures.total, pending: ventures.pending, contacted: ventures.contacted },
+          security: { total: security.total, pending: security.pending, contacted: security.contacted },
         },
-        trends
-      }
+        trends,
+      },
     });
-
   } catch (error) {
-    console.error('[STATS ERROR]', error.message);
-    res.status(500).json({ success: false, message: 'Failed to aggregate dashboard analytics' });
+    return next(error);
   }
 };
 
-module.exports = {
-  getDashboardStats
-};
+module.exports = { getDashboardStats };

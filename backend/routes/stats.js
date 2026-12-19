@@ -1,8 +1,14 @@
 const express = require('express');
-const router = express.Router();
 const { getDashboardStats } = require('../controllers/statsController');
-const { protect } = require('../middleware/authMiddleware');
+const { noCacheNoIndex } = require('../middleware/securityMiddleware');
 
-router.get('/dashboard', protect, getDashboardStats);
+const createStatsRouter = ({ authMiddleware }) => {
+  const router = express.Router();
+  const { protect, authorize } = authMiddleware;
 
-module.exports = router;
+  router.get('/dashboard', noCacheNoIndex, protect, authorize('superadmin', 'admin'), getDashboardStats);
+
+  return router;
+};
+
+module.exports = { createStatsRouter };
