@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sun, CheckCircle, Search, CircleDollarSign, Percent, ShieldCheck, Settings, Wrench, X, Send, Sparkles } from 'lucide-react';
 import API from '../utils/api';
@@ -16,6 +16,7 @@ const Ventures = () => {
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
+    email: '',
     city: '',
     budget: '$5,000 - $10,000',
     message: '',
@@ -23,6 +24,27 @@ const Ventures = () => {
   const [formLoading, setFormLoading] = useState(false);
   const [formSuccess, setFormSuccess] = useState(false);
   const [formError, setFormError] = useState('');
+  const closeTimerRef = useRef(null);
+
+  const closeModal = () => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    setActiveProductForForm(null);
+    setFormError('');
+    setFormSuccess(false);
+  };
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape' && activeProductForForm) {
+        closeModal();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    };
+  }, [activeProductForForm]);
 
   // Sample Solar Products data
   const products = [
@@ -92,26 +114,21 @@ const Ventures = () => {
       };
 
       const res = await API.post('/inquiries/ventures', payload);
-      if (res.data.success) {
+      if (res.data?.success) {
         setFormSuccess(true);
-        setFormData({ name: '', phone: '', city: '', budget: '$5,000 - $10,000', message: '' });
-        setTimeout(() => {
+        setFormData({ name: '', phone: '', email: '', city: '', budget: '$5,000 - $10,000', message: '' });
+        if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+        closeTimerRef.current = setTimeout(() => {
           setActiveProductForForm(null);
           setFormSuccess(false);
         }, 2200);
+      } else {
+        setFormError('Failed to submit inquiry. Please try again.');
       }
     } catch (err) {
-      console.error(err);
-      setFormError(err.response?.data?.message || 'Connection to Mongoose database failed. Inquiry saved locally.');
-      // Simulate success for offline validation
-      setTimeout(() => {
-        setFormSuccess(true);
-        setFormData({ name: '', phone: '', city: '', budget: '$5,000 - $10,000', message: '' });
-        setTimeout(() => {
-          setActiveProductForForm(null);
-          setFormSuccess(false);
-        }, 2000);
-      }, 1000);
+      setFormError(
+        err.response?.data?.message || 'Unable to submit your inquiry right now. Please try again or contact us on WhatsApp.'
+      );
     } finally {
       setFormLoading(false);
     }
@@ -215,7 +232,11 @@ const Ventures = () => {
 
             {/* CTA action to apply with computed kW */}
             <button
-              onClick={() => setActiveProductForForm({ brandName: `Solar Setup Grid (${calculatorInput} kW)` })}
+              onClick={() => {
+                setFormError('');
+                setFormSuccess(false);
+                setActiveProductForForm({ brandName: `Solar Setup Grid (${calculatorInput} kW)` });
+              }}
               className="py-3 bg-brandNavy hover:bg-brandNavyLight text-white hover:text-brandGold text-xs font-outfit font-bold uppercase tracking-widest rounded-lg transition-all duration-300 shadow-md"
             >
               Request Quote For {calculatorInput}kW System
@@ -252,7 +273,7 @@ const Ventures = () => {
               <span className="font-outfit text-[10px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
                 <CircleDollarSign className="w-3.5 h-3.5 text-brandGold shrink-0" /> Estimated Net Cost
               </span>
-              <span className="text-md font-bold font-outfit text-brandNavy">${setupMetrics.netCost.toLocaleString()}</span>
+              <span className="text-base font-bold font-outfit text-brandNavy">${setupMetrics.netCost.toLocaleString()}</span>
               <span className="text-[10px] text-gray-400 font-light">After subsidy deduction</span>
             </div>
           </div>
@@ -296,7 +317,7 @@ const Ventures = () => {
               placeholder="Search by brand name..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 text-xs rounded-lg glass-input border border-gray-150"
+              className="w-full pl-9 pr-4 py-2 text-xs rounded-lg glass-input border border-gray-200"
             />
           </div>
         </div>
@@ -308,7 +329,7 @@ const Ventures = () => {
           <select
             value={minWarranty}
             onChange={(e) => setMinWarranty(Number(e.target.value))}
-            className="w-full px-3 py-2 text-xs rounded-lg glass-input border border-gray-150 font-outfit text-gray-600 bg-white"
+            className="w-full px-3 py-2 text-xs rounded-lg glass-input border border-gray-200 font-outfit text-gray-600 bg-white"
           >
             <option value="0">All Warranties</option>
             <option value="15">15+ Years</option>
@@ -328,6 +349,22 @@ const Ventures = () => {
       </div>
 
       {/* 5. PRODUCT CARDS */}
+      {filteredProducts.length === 0 ? (
+        <div className="bg-white rounded-xl border border-gray-100 shadow-premium p-12 text-center flex flex-col items-center gap-4">
+          <Sun className="w-10 h-10 text-gray-300" />
+          <p className="font-outfit font-bold text-brandNavy text-sm uppercase tracking-wider">No Matching Solar Hardware</p>
+          <p className="text-xs text-gray-500 font-light">Try adjusting your brand search or minimum warranty filter.</p>
+          <button
+            onClick={() => {
+              setSearchTerm('');
+              setMinWarranty(0);
+            }}
+            className="px-5 py-2 rounded-lg bg-brandNavy text-white hover:text-brandGold text-xs font-outfit font-bold uppercase tracking-widest transition"
+          >
+            Reset Filters
+          </button>
+        </div>
+      ) : (
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <AnimatePresence>
           {filteredProducts.map((prod) => (
@@ -346,7 +383,7 @@ const Ventures = () => {
                 <span className="text-[10px] font-outfit font-bold text-brandGold uppercase tracking-wider bg-brandGold/10 border border-brandGold/20 px-2.5 py-0.5 rounded w-fit">
                   {prod.efficiency} Efficiency
                 </span>
-                <h3 className="font-outfit font-bold text-md text-brandNavy mt-1 group-hover:text-brandGold transition duration-300">
+                <h3 className="font-outfit font-bold text-base text-brandNavy mt-1 group-hover:text-brandGold transition duration-300">
                   {prod.brandName}
                 </h3>
                 <span className="text-[10px] text-gray-400 font-light font-outfit">{prod.wattCapacity} Watt Peak Capacity</span>
@@ -375,13 +412,17 @@ const Ventures = () => {
 
               {/* Warranty */}
               <div className="flex items-center gap-2 text-xs text-gray-500 font-light">
-                <ShieldCheck className="w-4.5 h-4.5 text-brandGold shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-brandGold shrink-0" />
                 <span>{prod.warranty} Year Full Warranty</span>
               </div>
 
               {/* Apply / Order CTA */}
               <button
-                onClick={() => setActiveProductForForm(prod)}
+                onClick={() => {
+                  setFormError('');
+                  setFormSuccess(false);
+                  setActiveProductForForm(prod);
+                }}
                 className="w-full py-2.5 bg-brandNavy hover:bg-brandNavyLight text-white hover:text-brandGold text-xs font-outfit font-bold uppercase tracking-widest rounded-lg transition duration-300"
               >
                 Inquire Brand Quote
@@ -391,17 +432,18 @@ const Ventures = () => {
           ))}
         </AnimatePresence>
       </div>
+      )}
 
       {/* VENTURES INQUIRY FORM MODAL OVERLAY */}
       <AnimatePresence>
         {activeProductForForm && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-6">
+          <div role="dialog" aria-modal="true" aria-labelledby="ventures-modal-title" className="fixed inset-0 z-50 flex items-center justify-center p-6">
             {/* Backdrop */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              onClick={() => setActiveProductForForm(null)}
+              onClick={closeModal}
               className="absolute inset-0 bg-brandNavyDark/80 backdrop-blur-md"
             ></motion.div>
 
@@ -410,14 +452,15 @@ const Ventures = () => {
               initial={{ scale: 0.9, y: 20, opacity: 0 }}
               animate={{ scale: 1, y: 0, opacity: 1 }}
               exit={{ scale: 0.9, y: 20, opacity: 0 }}
-              className="relative w-full max-w-md bg-white text-charcoal border border-gray-100 p-8 rounded-xl shadow-2xl z-10 overflow-hidden"
+              className="relative w-full max-w-md max-h-[90vh] overflow-y-auto bg-white text-charcoal border border-gray-100 p-8 rounded-xl shadow-2xl z-10"
             >
               {/* Top Accent Line */}
               <div className="absolute top-0 left-0 w-full h-[4px] bg-brandGold"></div>
 
               {/* Close Button */}
               <button
-                onClick={() => setActiveProductForForm(null)}
+                onClick={closeModal}
+                aria-label="Close modal"
                 className="absolute top-4 right-4 text-gray-400 hover:text-brandGold transition duration-300"
               >
                 <X className="w-5 h-5" />
@@ -428,7 +471,7 @@ const Ventures = () => {
                 <span className="flex items-center gap-1.5 font-outfit text-[10px] font-bold text-brandGold uppercase tracking-widest">
                   <Sparkles className="w-3.5 h-3.5 shrink-0 animate-pulse" /> Solar Solutions Division
                 </span>
-                <h3 className="font-outfit font-bold text-xl text-brandNavy uppercase mt-1">
+                <h3 id="ventures-modal-title" className="font-outfit font-bold text-xl text-brandNavy uppercase mt-1">
                   Solar Inquiry File
                 </h3>
                 <p className="text-gray-500 text-xs font-light">
@@ -446,7 +489,7 @@ const Ventures = () => {
               {formSuccess ? (
                 <div className="flex flex-col items-center justify-center py-12 gap-4 text-center">
                   <CheckCircle className="w-16 h-16 text-emerald-600 bg-emerald-50 rounded-full p-1" />
-                  <h4 className="font-outfit font-bold text-brandNavy text-md tracking-wider">
+                  <h4 className="font-outfit font-bold text-brandNavy text-base tracking-wider">
                     TRANSMISSION SUCCESSFUL
                   </h4>
                   <p className="text-gray-500 text-xs max-w-xs font-light">
@@ -464,6 +507,8 @@ const Ventures = () => {
                       type="text"
                       name="name"
                       required
+                      minLength={2}
+                      maxLength={100}
                       placeholder="e.g. John Miller"
                       value={formData.name}
                       onChange={handleInputChange}
@@ -480,8 +525,25 @@ const Ventures = () => {
                       type="tel"
                       name="phone"
                       required
+                      maxLength={25}
                       placeholder="e.g. +91 7355578289"
                       value={formData.phone}
+                      onChange={handleInputChange}
+                      className="w-full px-3 py-2 text-xs rounded-lg glass-input"
+                    />
+                  </div>
+
+                  {/* Email (optional) */}
+                  <div className="flex flex-col gap-1.5">
+                    <label className="font-outfit text-[11px] font-bold text-gray-500 uppercase tracking-wider">
+                      Email Address (Optional)
+                    </label>
+                    <input
+                      type="email"
+                      name="email"
+                      maxLength={254}
+                      placeholder="e.g. john@example.com"
+                      value={formData.email}
                       onChange={handleInputChange}
                       className="w-full px-3 py-2 text-xs rounded-lg glass-input"
                     />
@@ -496,6 +558,8 @@ const Ventures = () => {
                       type="text"
                       name="city"
                       required
+                      minLength={2}
+                      maxLength={120}
                       placeholder="e.g. Mumbai"
                       value={formData.city}
                       onChange={handleInputChange}
@@ -529,6 +593,8 @@ const Ventures = () => {
                     <textarea
                       name="message"
                       required
+                      minLength={5}
+                      maxLength={2000}
                       rows="2"
                       placeholder="Roof dimensions, shading, average monthly electrical bill info..."
                       value={formData.message}

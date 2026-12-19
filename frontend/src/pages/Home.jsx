@@ -1,24 +1,23 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { 
-  GraduationCap, 
-  Briefcase, 
-  Shield, 
-  ArrowRight, 
-  Target, 
-  Eye, 
-  Users, 
-  Clock, 
-  Award, 
+import {
+  GraduationCap,
+  Briefcase,
+  Shield,
+  ArrowRight,
+  Target,
+  Eye,
+  Users,
+  Clock,
+  Award,
   Phone,
   Send,
   Building,
   CheckCircle,
-  HelpCircle,
+  AlertCircle,
   UserCheck,
-  TrendingUp,
-  MapPin
+  TrendingUp
 } from 'lucide-react';
 import API from '../utils/api';
 import corporateSkyscraper from '../assets/corporate_skyscraper.png';
@@ -34,12 +33,19 @@ const Home = () => {
     name: '',
     email: '',
     phone: '',
-    department: 'General Inquiry',
+    department: 'General Corporate',
     message: ''
   });
   const [formLoading, setFormLoading] = useState(false);
   const [formSuccess, setFormSuccess] = useState(false);
   const [formError, setFormError] = useState('');
+  const successTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (successTimerRef.current) clearTimeout(successTimerRef.current);
+    };
+  }, []);
 
   const handleInputChange = (e) => {
     setContactData({
@@ -52,6 +58,7 @@ const Home = () => {
     e.preventDefault();
     setFormLoading(true);
     setFormError('');
+    setFormSuccess(false);
 
     try {
       const dept = contactData.department;
@@ -86,7 +93,7 @@ const Home = () => {
           message: contactData.message
         });
       } else {
-        // General Inquiry routed to ventures
+        // General Corporate inquiry routed to ventures
         res = await API.post('/inquiries/ventures', {
           name: contactData.name,
           phone: contactData.phone,
@@ -98,29 +105,24 @@ const Home = () => {
         });
       }
 
-      if (res && res.data && res.data.success) {
+      if (res?.data?.success) {
         setFormSuccess(true);
         setContactData({
           name: '',
           email: '',
           phone: '',
-          department: 'General Inquiry',
+          department: 'General Corporate',
           message: ''
         });
-        setTimeout(() => setFormSuccess(false), 4000);
+        if (successTimerRef.current) clearTimeout(successTimerRef.current);
+        successTimerRef.current = setTimeout(() => setFormSuccess(false), 5000);
+      } else {
+        setFormError('Failed to submit inquiry. Please verify your details and try again.');
       }
     } catch (err) {
-      console.error(err);
-      // Fallback local simulation so user doesn't experience errors if backend connection is offline
-      setFormSuccess(true);
-      setContactData({
-        name: '',
-        email: '',
-        phone: '',
-        department: 'General Inquiry',
-        message: ''
-      });
-      setTimeout(() => setFormSuccess(false), 4000);
+      setFormError(
+        err.response?.data?.message || 'Unable to submit your inquiry right now. Please try again or reach us on WhatsApp.'
+      );
     } finally {
       setFormLoading(false);
     }
@@ -303,7 +305,7 @@ const Home = () => {
                 <div className="absolute top-0 left-0 w-full h-[4px] bg-brandGold rounded-t-xl opacity-0 group-hover:opacity-100 transition duration-300"></div>
                 
                 {/* Logo Box */}
-                <div className="w-16 h-16 rounded-full overflow-hidden mb-6 border border-gray-150 shadow-sm flex items-center justify-center bg-white transform group-hover:scale-105 transition-all duration-300">
+                <div className="w-16 h-16 rounded-full overflow-hidden mb-6 border border-gray-200 shadow-sm flex items-center justify-center bg-white transform group-hover:scale-105 transition-all duration-300">
                   <img src={div.logo} alt={div.title} className="w-full h-full object-cover" />
                 </div>
 
@@ -378,7 +380,7 @@ const Home = () => {
             <p className="text-gray-300 text-sm sm:text-base leading-relaxed font-light mt-2">
               Shine Group stands for absolute integrity, execution, and continuous innovation. We are committed to developing high-value solutions that empower progressive communities, shield core business operations, and pioneer corporate ventures.
             </p>
-            <p className="text-gray-450 text-xs sm:text-sm leading-relaxed font-light">
+            <p className="text-gray-400 text-xs sm:text-sm leading-relaxed font-light">
               Through strategic cross-sector collaboration and premium standards, we enable seamless academic counseling, deploy clean photovoltaic infrastructure, and direct specialized security assets. We operate on a foundation of sheer professionalism.
             </p>
 
@@ -389,7 +391,7 @@ const Home = () => {
                   <Target className="w-5 h-5" />
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <h4 className="font-outfit font-bold text-md text-white">Our Mission</h4>
+                  <h4 className="font-outfit font-bold text-base text-white">Our Mission</h4>
                   <p className="text-gray-400 text-xs leading-relaxed font-light">
                     To deliver exceptional operations with relentless integrity, safety, and sustainable innovation.
                   </p>
@@ -401,7 +403,7 @@ const Home = () => {
                   <Eye className="w-5 h-5" />
                 </div>
                 <div className="flex flex-col gap-1.5">
-                  <h4 className="font-outfit font-bold text-md text-white">Our Vision</h4>
+                  <h4 className="font-outfit font-bold text-base text-white">Our Vision</h4>
                   <p className="text-gray-400 text-xs leading-relaxed font-light">
                     To be the foremost trusted partner globally, driving sector integration and creating lifetime asset value.
                   </p>
@@ -423,7 +425,7 @@ const Home = () => {
             { value: '100+', label: 'Security Professionals', icon: <Award className="w-5 h-5 text-brandGold" /> }
           ].map((stat, idx) => (
             <div key={idx} className="flex items-center justify-center gap-4 text-left border-r last:border-r-0 border-gray-100 px-4 md:px-0">
-              <div className="hidden sm:flex p-2.5 rounded-full bg-gray-50 border border-gray-150">
+              <div className="hidden sm:flex p-2.5 rounded-full bg-gray-50 border border-gray-200">
                 {stat.icon}
               </div>
               <div className="flex flex-col">
@@ -500,7 +502,7 @@ const Home = () => {
                 <div className="mx-auto w-10 h-10 rounded-full bg-brandNavy text-brandGold flex items-center justify-center font-outfit font-bold text-sm">
                   {idx + 1}
                 </div>
-                <h3 className="font-outfit font-bold text-md text-brandNavy">{item.title}</h3>
+                <h3 className="font-outfit font-bold text-base text-brandNavy">{item.title}</h3>
                 <p className="text-gray-500 text-xs leading-relaxed font-light">{item.desc}</p>
               </div>
             ))}
@@ -524,7 +526,7 @@ const Home = () => {
                 </div>
                 <div className="flex flex-col">
                   <span className="text-[9px] text-gray-400 font-outfit uppercase tracking-widest leading-none">Education</span>
-                  <span className="font-outfit font-extrabold text-md text-white tracking-tight mt-1">
+                  <span className="font-outfit font-extrabold text-base text-white tracking-tight mt-1">
                     +91 8176991385
                   </span>
                 </div>
@@ -535,7 +537,7 @@ const Home = () => {
                 </div>
                 <div className="flex flex-col">
                   <span className="text-[9px] text-gray-400 font-outfit uppercase tracking-widest leading-none">Ventures</span>
-                  <span className="font-outfit font-extrabold text-md text-white tracking-tight mt-1">
+                  <span className="font-outfit font-extrabold text-base text-white tracking-tight mt-1">
                     +91 7355578289
                   </span>
                 </div>
@@ -546,7 +548,7 @@ const Home = () => {
                 </div>
                 <div className="flex flex-col">
                   <span className="text-[9px] text-gray-400 font-outfit uppercase tracking-widest leading-none">Secure Service</span>
-                  <span className="font-outfit font-extrabold text-md text-white tracking-tight mt-1">
+                  <span className="font-outfit font-extrabold text-base text-white tracking-tight mt-1">
                     +91 8887192782
                   </span>
                 </div>
@@ -589,8 +591,15 @@ const Home = () => {
             </div>
 
             {/* Alert Status */}
+            {formError && (
+              <div role="alert" className="p-4 mb-6 rounded-lg border border-red-500/20 bg-red-50 text-red-700 text-xs flex items-center gap-3">
+                <AlertCircle className="w-5 h-5 shrink-0 text-red-600" />
+                <span>{formError}</span>
+              </div>
+            )}
+
             {formSuccess && (
-              <div className="p-4 mb-6 rounded-lg border border-emerald-500/20 bg-emerald-50 text-emerald-700 text-xs flex items-center gap-3">
+              <div role="status" className="p-4 mb-6 rounded-lg border border-emerald-500/20 bg-emerald-50 text-emerald-700 text-xs flex items-center gap-3">
                 <CheckCircle className="w-5 h-5 shrink-0 text-emerald-600" />
                 <span>Transmission Successful! Your inquiry has been logged securely in our system. An executive will contact you shortly.</span>
               </div>
@@ -608,6 +617,8 @@ const Home = () => {
                     type="text"
                     name="name"
                     required
+                    minLength={2}
+                    maxLength={100}
                     placeholder="e.g. Alexander Pierce"
                     value={contactData.name}
                     onChange={handleInputChange}
@@ -624,6 +635,7 @@ const Home = () => {
                     type="email"
                     name="email"
                     required
+                    maxLength={254}
                     placeholder="e.g. pierce@consultancy.com"
                     value={contactData.email}
                     onChange={handleInputChange}
@@ -644,6 +656,7 @@ const Home = () => {
                     type="tel"
                     name="phone"
                     required
+                    maxLength={25}
                     placeholder="e.g. +91 7355578289"
                     value={contactData.phone}
                     onChange={handleInputChange}
@@ -679,6 +692,8 @@ const Home = () => {
                 <textarea
                   name="message"
                   required
+                  minLength={5}
+                  maxLength={2000}
                   rows="4"
                   placeholder="Specify your inquiry goals, college choice, or security coverage requirements..."
                   value={contactData.message}

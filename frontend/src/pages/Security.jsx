@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Shield, ShieldAlert, Award, Star, UserCheck, ShieldCheck, Users, Clock, X, Send, Sparkles, CheckCircle } from 'lucide-react';
 import API from '../utils/api';
@@ -12,6 +12,7 @@ const Security = () => {
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
+    email: '',
     location: '',
     duration: '1 Day',
     message: '',
@@ -19,6 +20,27 @@ const Security = () => {
   const [formLoading, setFormLoading] = useState(false);
   const [formSuccess, setFormSuccess] = useState(false);
   const [formError, setFormError] = useState('');
+  const closeTimerRef = useRef(null);
+
+  const closeModal = () => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    setActiveServiceForForm(null);
+    setFormError('');
+    setFormSuccess(false);
+  };
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape' && activeServiceForForm) {
+        closeModal();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    };
+  }, [activeServiceForForm]);
 
   const services = [
     {
@@ -71,7 +93,7 @@ const Security = () => {
         'Real-time GPS Tracking Feed',
         'Basic threat matrix assessment'
       ],
-      glow: 'border-gray-150 hover:border-brandGold'
+      glow: 'border-gray-200 hover:border-brandGold'
     },
     {
       name: 'Vanguard Weekly',
@@ -97,7 +119,7 @@ const Security = () => {
         'Integrated CCTV control setups',
         'Full operational liability audits'
       ],
-      glow: 'border-gray-150 hover:border-brandGold'
+      glow: 'border-gray-200 hover:border-brandGold'
     }
   ];
 
@@ -127,32 +149,29 @@ const Security = () => {
     setFormError('');
 
     try {
+      const selectedService = activeServiceForForm ? activeServiceForForm.title : 'General Security Audit';
       const payload = {
         ...formData,
-        serviceType: activeServiceForForm ? activeServiceForForm.title : 'General Security Audit',
+        serviceType: selectedService,
+        requirement: selectedService,
       };
 
       const res = await API.post('/inquiries/security', payload);
-      if (res.data.success) {
+      if (res.data?.success) {
         setFormSuccess(true);
-        setFormData({ name: '', phone: '', location: '', duration: '1 Day', message: '' });
-        setTimeout(() => {
+        setFormData({ name: '', phone: '', email: '', location: '', duration: '1 Day', message: '' });
+        if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+        closeTimerRef.current = setTimeout(() => {
           setActiveServiceForForm(null);
           setFormSuccess(false);
         }, 2200);
+      } else {
+        setFormError('Failed to submit inquiry. Please try again.');
       }
     } catch (err) {
-      console.error(err);
-      setFormError(err.response?.data?.message || 'Connection to Mongoose database failed. Inquiry logged locally.');
-      // Simulate success for offline validation
-      setTimeout(() => {
-        setFormSuccess(true);
-        setFormData({ name: '', phone: '', location: '', duration: '1 Day', message: '' });
-        setTimeout(() => {
-          setActiveServiceForForm(null);
-          setFormSuccess(false);
-        }, 2000);
-      }, 1000);
+      setFormError(
+        err.response?.data?.message || 'Unable to submit your inquiry right now. Please try again or contact us on WhatsApp.'
+      );
     } finally {
       setFormLoading(false);
     }
@@ -260,7 +279,11 @@ const Security = () => {
 
             <div className="flex gap-4 mt-2">
               <button
-                onClick={() => setActiveServiceForForm(srv)}
+                onClick={() => {
+                  setFormError('');
+                  setFormSuccess(false);
+                  setActiveServiceForForm(srv);
+                }}
                 className="flex-1 py-2.5 bg-brandNavy hover:bg-brandNavyLight text-white hover:text-brandGold text-xs font-outfit font-bold uppercase tracking-widest rounded-lg transition duration-300"
               >
                 Inquire Service
@@ -298,7 +321,7 @@ const Security = () => {
           >
             <div className="flex flex-col gap-4 text-left">
               <div className="flex flex-col gap-1.5">
-                <h3 className="font-outfit font-bold text-md text-brandNavy uppercase tracking-wide group-hover:text-brandGold transition duration-300">{plan.name}</h3>
+                <h3 className="font-outfit font-bold text-base text-brandNavy uppercase tracking-wide group-hover:text-brandGold transition duration-300">{plan.name}</h3>
                 <p className="text-gray-500 text-xs leading-relaxed font-light">{plan.desc}</p>
               </div>
 
@@ -307,7 +330,7 @@ const Security = () => {
                 <span className="text-xs text-gray-400 font-medium font-outfit">/ {plan.period}</span>
               </div>
 
-              <hr className="border-gray-150 my-2" />
+              <hr className="border-gray-200 my-2" />
 
               <ul className="flex flex-col gap-3 text-xs text-gray-500">
                 {plan.features.map((feat, idx) => (
@@ -320,7 +343,11 @@ const Security = () => {
             </div>
 
             <button
-              onClick={() => setActiveServiceForForm({ title: `${plan.name} (${plan.price})` })}
+              onClick={() => {
+                setFormError('');
+                setFormSuccess(false);
+                setActiveServiceForForm({ title: `${plan.name} (${plan.price})` });
+              }}
               className="w-full py-3 border border-gray-200 hover:border-brandGold text-brandNavy hover:text-brandGold text-xs font-outfit font-bold uppercase tracking-widest rounded-lg transition duration-300"
             >
               Order Configuration
@@ -334,13 +361,13 @@ const Security = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-24 bg-white p-8 sm:p-12 rounded-xl border border-gray-100 shadow-premium text-left">
         <div className="flex flex-col gap-5">
           <span className="font-outfit text-xs font-bold text-brandGold uppercase tracking-wider flex items-center gap-1.5">
-            <ShieldCheck className="w-4.5 h-4.5 text-brandGold shrink-0" /> Tactical Preparedness
+            <ShieldCheck className="w-4 h-4 text-brandGold shrink-0" /> Tactical Preparedness
           </span>
           <h3 className="font-outfit font-bold text-xl text-brandNavy">Tactical Training Vetting</h3>
           <p className="text-gray-500 text-xs leading-relaxed font-light">
             Every Shine Group security officer undergoes continuous and rigorous tactical vetting. Our comprehensive operational syllabus incorporates:
           </p>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-gray-650 font-medium">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-gray-600 font-medium">
             <li className="flex items-center gap-2"><Clock className="w-4 h-4 text-brandGold shrink-0" /> Close Combatives Vetting</li>
             <li className="flex items-center gap-2"><Clock className="w-4 h-4 text-brandGold shrink-0" /> Tactical Convoy Maneuvers</li>
             <li className="flex items-center gap-2"><Clock className="w-4 h-4 text-brandGold shrink-0" /> Crowds &amp; Egress Vetting</li>
@@ -350,10 +377,10 @@ const Security = () => {
         
         <div className="flex flex-col gap-6">
           <span className="font-outfit text-xs font-bold text-brandGold uppercase tracking-wider flex items-center gap-1.5">
-            <Star className="w-4.5 h-4.5 text-brandGold shrink-0 animate-pulse" /> Operational Reputation
+            <Star className="w-4 h-4 text-brandGold shrink-0 animate-pulse" /> Operational Reputation
           </span>
           {testimonials.map((test, i) => (
-            <div key={i} className="flex flex-col gap-1 border-l-3 border-brandGold/40 pl-4 py-1.5">
+            <div key={i} className="flex flex-col gap-1 border-l-4 border-brandGold/40 pl-4 py-1.5">
               <p className="text-gray-500 text-xs italic font-light">"{test.quote}"</p>
               <span className="font-outfit text-[11px] font-bold text-brandNavy mt-2">{test.author} — <span className="text-brandGold">{test.role}</span></span>
             </div>
@@ -364,13 +391,13 @@ const Security = () => {
       {/* SECURITY INTAKE FORM MODAL OVERLAY */}
       <AnimatePresence>
         {activeServiceForForm && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-6">
+          <div role="dialog" aria-modal="true" aria-labelledby="security-modal-title" className="fixed inset-0 z-50 flex items-center justify-center p-6">
             {/* Backdrop */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              onClick={() => setActiveServiceForForm(null)}
+              onClick={closeModal}
               className="absolute inset-0 bg-brandNavyDark/80 backdrop-blur-md"
             ></motion.div>
 
@@ -379,14 +406,15 @@ const Security = () => {
               initial={{ scale: 0.9, y: 20, opacity: 0 }}
               animate={{ scale: 1, y: 0, opacity: 1 }}
               exit={{ scale: 0.9, y: 20, opacity: 0 }}
-              className="relative w-full max-w-md bg-white text-charcoal border border-gray-100 p-8 rounded-xl shadow-2xl z-10 overflow-hidden"
+              className="relative w-full max-w-md max-h-[90vh] overflow-y-auto bg-white text-charcoal border border-gray-100 p-8 rounded-xl shadow-2xl z-10"
             >
               {/* Gold Top Line Accent */}
               <div className="absolute top-0 left-0 w-full h-[4px] bg-brandGold"></div>
 
               {/* Close Button */}
               <button
-                onClick={() => setActiveServiceForForm(null)}
+                onClick={closeModal}
+                aria-label="Close modal"
                 className="absolute top-4 right-4 text-gray-400 hover:text-brandGold transition duration-300"
               >
                 <X className="w-5 h-5" />
@@ -397,7 +425,7 @@ const Security = () => {
                 <span className="flex items-center gap-1.5 font-outfit text-[10px] font-bold text-brandGold uppercase tracking-widest">
                   <Sparkles className="w-3.5 h-3.5 shrink-0" /> Security Command Secretariat
                 </span>
-                <h3 className="font-outfit font-bold text-xl text-brandNavy uppercase mt-1">
+                <h3 id="security-modal-title" className="font-outfit font-bold text-xl text-brandNavy uppercase mt-1">
                   Defense Booking File
                 </h3>
                 <p className="text-gray-500 text-xs font-light">
@@ -415,7 +443,7 @@ const Security = () => {
               {formSuccess ? (
                 <div className="flex flex-col items-center justify-center py-12 gap-4 text-center">
                   <CheckCircle className="w-16 h-16 text-emerald-600 bg-emerald-50 rounded-full p-1" />
-                  <h4 className="font-outfit font-bold text-brandNavy text-md tracking-wider">
+                  <h4 className="font-outfit font-bold text-brandNavy text-base tracking-wider">
                     TRANSMISSION SUCCESSFUL
                   </h4>
                   <p className="text-gray-500 text-xs max-w-xs font-light">
@@ -433,6 +461,8 @@ const Security = () => {
                       type="text"
                       name="name"
                       required
+                      minLength={2}
+                      maxLength={100}
                       placeholder="e.g. Wayne Enterprises"
                       value={formData.name}
                       onChange={handleInputChange}
@@ -449,8 +479,25 @@ const Security = () => {
                       type="tel"
                       name="phone"
                       required
+                      maxLength={25}
                       placeholder="e.g. +91 8887192782"
                       value={formData.phone}
+                      onChange={handleInputChange}
+                      className="w-full px-3 py-2 text-xs rounded-lg glass-input"
+                    />
+                  </div>
+
+                  {/* Email (optional) */}
+                  <div className="flex flex-col gap-1.5">
+                    <label className="font-outfit text-[11px] font-bold text-gray-500 uppercase tracking-wider">
+                      Email Address (Optional)
+                    </label>
+                    <input
+                      type="email"
+                      name="email"
+                      maxLength={254}
+                      placeholder="e.g. ops@example.com"
+                      value={formData.email}
                       onChange={handleInputChange}
                       className="w-full px-3 py-2 text-xs rounded-lg glass-input"
                     />
@@ -465,6 +512,8 @@ const Security = () => {
                       type="text"
                       name="location"
                       required
+                      minLength={2}
+                      maxLength={150}
                       placeholder="e.g. New Delhi"
                       value={formData.location}
                       onChange={handleInputChange}
@@ -481,7 +530,7 @@ const Security = () => {
                       name="duration"
                       value={formData.duration}
                       onChange={handleInputChange}
-                      className="w-full px-3 py-2 text-xs rounded-lg glass-input font-outfit text-gray-650 bg-white"
+                      className="w-full px-3 py-2 text-xs rounded-lg glass-input font-outfit text-gray-600 bg-white"
                     >
                       <option value="1 Day">1 Day Detail</option>
                       <option value="1 Week">1 Week Detail</option>
@@ -498,6 +547,8 @@ const Security = () => {
                     <textarea
                       name="message"
                       required
+                      minLength={5}
+                      maxLength={2000}
                       rows="2"
                       placeholder="Detail physical assets, perimeter parameters, potential threat profiles..."
                       value={formData.message}

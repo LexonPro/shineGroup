@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, MapPin, BookOpen, CircleDollarSign, GraduationCap, X, Send, Sparkles, CheckCircle } from 'lucide-react';
 import API from '../utils/api';
@@ -21,6 +21,27 @@ const Education = () => {
   const [formLoading, setFormLoading] = useState(false);
   const [formSuccess, setFormSuccess] = useState(false);
   const [formError, setFormError] = useState('');
+  const closeTimerRef = useRef(null);
+
+  const closeModal = () => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    setActiveCollegeForForm(null);
+    setFormError('');
+    setFormSuccess(false);
+  };
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape' && activeCollegeForForm) {
+        closeModal();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    };
+  }, [activeCollegeForForm]);
 
   // Real-world directories based on the Shine Group of Education banner
   const colleges = [
@@ -65,7 +86,7 @@ const Education = () => {
     },
     {
       id: 4,
-      name: 'Vocational & Technical Diploma CenterCenter',
+      name: 'Vocational & Technical Diploma Center',
       location: 'Government Recognized Technical Boards',
       courses: ['D.El.Ed', 'Polytechnic (Diploma)', 'PGD (Yoga)', 'A.N.M.', 'G.N.M.', 'PGDCA', 'ADCA', 'CCC'],
       courseType: 'Diploma',
@@ -99,27 +120,21 @@ const Education = () => {
       };
 
       const res = await API.post('/inquiries/education', payload);
-      if (res.data.success) {
+      if (res.data?.success) {
         setFormSuccess(true);
         setFormData({ name: '', phone: '', email: '', message: '' });
-        // Close modal after brief interval
-        setTimeout(() => {
+        if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+        closeTimerRef.current = setTimeout(() => {
           setActiveCollegeForForm(null);
           setFormSuccess(false);
         }, 2200);
+      } else {
+        setFormError('Failed to submit inquiry. Please try again.');
       }
     } catch (err) {
-      console.error(err);
-      setFormError(err.response?.data?.message || 'Connection to Mongoose database failed. Inquiry saved locally.');
-      // Simulate success for offline validation
-      setTimeout(() => {
-        setFormSuccess(true);
-        setFormData({ name: '', phone: '', email: '', message: '' });
-        setTimeout(() => {
-          setActiveCollegeForForm(null);
-          setFormSuccess(false);
-        }, 2000);
-      }, 1000);
+      setFormError(
+        err.response?.data?.message || 'Unable to submit your inquiry right now. Please try again or contact us on WhatsApp.'
+      );
     } finally {
       setFormLoading(false);
     }
@@ -194,7 +209,7 @@ const Education = () => {
               placeholder="Search by name or city..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 text-xs rounded-lg glass-input border border-gray-150"
+              className="w-full pl-9 pr-4 py-2 text-xs rounded-lg glass-input border border-gray-200"
             />
           </div>
         </div>
@@ -207,7 +222,7 @@ const Education = () => {
           <select
             value={selectedCourse}
             onChange={(e) => setSelectedCourse(e.target.value)}
-            className="w-full px-3 py-2 text-xs rounded-lg glass-input border border-gray-150 font-outfit text-gray-600 bg-white"
+            className="w-full px-3 py-2 text-xs rounded-lg glass-input border border-gray-200 font-outfit text-gray-600 bg-white"
           >
             <option value="All">All Categories</option>
             <option value="Senior Secondary">Senior Secondary (10th/12th)</option>
@@ -246,6 +261,23 @@ const Education = () => {
       </div>
 
       {/* COLLEGE CARDS DIRECTORY */}
+      {filteredColleges.length === 0 ? (
+        <div className="bg-white rounded-xl border border-gray-100 shadow-premium p-12 text-center flex flex-col items-center gap-4">
+          <GraduationCap className="w-10 h-10 text-gray-300" />
+          <p className="font-outfit font-bold text-brandNavy text-sm uppercase tracking-wider">No Matching Programs Found</p>
+          <p className="text-xs text-gray-500 font-light">Try adjusting your search query, category, or tuition budget ceiling.</p>
+          <button
+            onClick={() => {
+              setSearchTerm('');
+              setSelectedCourse('All');
+              setMaxFee(25000);
+            }}
+            className="px-5 py-2 rounded-lg bg-brandNavy text-white hover:text-brandGold text-xs font-outfit font-bold uppercase tracking-widest transition"
+          >
+            Reset Filters
+          </button>
+        </div>
+      ) : (
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <AnimatePresence>
           {filteredColleges.map((college) => (
@@ -316,7 +348,11 @@ const Education = () => {
               {/* Admission & Apply buttons */}
               <div className="flex flex-col sm:flex-row gap-3 mt-4">
                 <button
-                   onClick={() => setActiveCollegeForForm(college)}
+                  onClick={() => {
+                    setFormError('');
+                    setFormSuccess(false);
+                    setActiveCollegeForForm(college);
+                  }}
                   className="flex-1 text-center py-2.5 bg-brandNavy hover:bg-brandNavyLight text-white hover:text-brandGold text-xs font-outfit font-bold uppercase tracking-widest rounded-lg transition-all duration-300"
                 >
                   Apply Now
@@ -335,17 +371,18 @@ const Education = () => {
           ))}
         </AnimatePresence>
       </div>
+      )}
 
       {/* INTAKE FORM MODAL OVERLAY */}
       <AnimatePresence>
         {activeCollegeForForm && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-6">
+          <div role="dialog" aria-modal="true" aria-labelledby="edu-modal-title" className="fixed inset-0 z-50 flex items-center justify-center p-6">
             {/* Backdrop */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              onClick={() => setActiveCollegeForForm(null)}
+              onClick={closeModal}
               className="absolute inset-0 bg-brandNavyDark/80 backdrop-blur-md"
             ></motion.div>
 
@@ -361,7 +398,8 @@ const Education = () => {
 
               {/* Close Button */}
               <button
-                onClick={() => setActiveCollegeForForm(null)}
+                onClick={closeModal}
+                aria-label="Close modal"
                 className="absolute top-4 right-4 text-gray-400 hover:text-brandGold transition duration-300"
               >
                 <X className="w-5 h-5" />
@@ -372,7 +410,7 @@ const Education = () => {
                 <span className="flex items-center gap-1.5 font-outfit text-[10px] font-bold text-brandGold uppercase tracking-widest">
                   <Sparkles className="w-3.5 h-3.5 shrink-0" /> Academic Admissions Dossier
                 </span>
-                <h3 className="font-outfit font-bold text-xl text-brandNavy uppercase mt-1">
+                <h3 id="edu-modal-title" className="font-outfit font-bold text-xl text-brandNavy uppercase mt-1">
                   Application Dossier
                 </h3>
                 <p className="text-gray-500 text-xs font-light leading-relaxed">
@@ -391,7 +429,7 @@ const Education = () => {
               {formSuccess ? (
                 <div className="flex flex-col items-center justify-center py-12 gap-4 text-center">
                   <CheckCircle className="w-16 h-16 text-emerald-600 bg-emerald-50 rounded-full p-1" />
-                  <h4 className="font-outfit font-bold text-brandNavy text-md tracking-wider">
+                  <h4 className="font-outfit font-bold text-brandNavy text-base tracking-wider">
                     TRANSMISSION SUCCESSFUL
                   </h4>
                   <p className="text-gray-500 text-xs max-w-xs font-light">
@@ -409,6 +447,8 @@ const Education = () => {
                       type="text"
                       name="name"
                       required
+                      minLength={2}
+                      maxLength={100}
                       placeholder="e.g. Sarah Connor"
                       value={formData.name}
                       onChange={handleInputChange}
@@ -425,6 +465,7 @@ const Education = () => {
                       type="tel"
                       name="phone"
                       required
+                      maxLength={25}
                       placeholder="e.g. +91 8176991385"
                       value={formData.phone}
                       onChange={handleInputChange}
@@ -441,6 +482,7 @@ const Education = () => {
                       type="email"
                       name="email"
                       required
+                      maxLength={254}
                       placeholder="e.g. s.connor@shinegroup.com"
                       value={formData.email}
                       onChange={handleInputChange}
@@ -456,6 +498,8 @@ const Education = () => {
                     <textarea
                       name="message"
                       required
+                      minLength={5}
+                      maxLength={2000}
                       rows="3"
                       placeholder="Specify your academic goals, research interest, or placement objectives..."
                       value={formData.message}
