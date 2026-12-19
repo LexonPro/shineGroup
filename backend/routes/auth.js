@@ -1,31 +1,66 @@
 const express = require('express');
-const router = express.Router();
-const { loginAdmin, getAdminProfile } = require('../controllers/authController');
-const { protect } = require('../middleware/authMiddleware');
+const { createAuthController } = require('../controllers/authController');
+const {
+  validateLogin,
+  validateCreateAdmin,
+  validateChangePassword,
+  validateAdminStatus,
+  validateObjectIdParam,
+} = require('../middleware/validate');
+const { noCacheNoIndex } = require('../middleware/securityMiddleware');
 
-router.post('/login', loginAdmin);
-router.get('/profile', protect, getAdminProfile);
+const createAuthRouter = ({ config, authMiddleware, rateLimiters }) => {
+  const router = express.Router();
+  const { protect, authorize } = authMiddleware;
+  const controller = createAuthController(config);
 
-// Public fail-safe endpoint to force-reset and heal admin credentials
-router.get('/reset', async (req, res) => {
-  try {
-    const Admin = require('../models/Admin');
-    const username = process.env.ADMIN_USERNAME || 'admin';
-    const password = process.env.ADMIN_PASSWORD || 'admin123';
-    
-    // Purge any corrupted old accounts
-    await Admin.deleteOne({ username });
-    
-    // Create clean new account (hashes exactly once)
-    await Admin.create({ username, password });
-    
-    res.json({
-      success: true,
-      message: `Admin account successfully reset! Credentials: Username: "${username}" | Password: "${password}"`
-    });
-  } catch (err) {
-    res.status(500).json({ success: false, error: err.message });
-  }
-});
+  router.use(noCacheNoIndex);
 
-module.exports = router;
+  // Public auth endpoints (strictly rate-limited)
+  router.post('/login', rateLimiters.loginLimiter, validateLogin, controller.loginAdmin);
+  router.post('/logout', controller.logoutAdmin);
+
+  // Authenticated admin/superadmin endpoints
+  router.post('/logout-all', protect, authorize('superadmin', 'admin'), controller.logoutAllSessions);
+  router.get('/profile', protect, authorize('superadmin', 'admin'), controller.getAdminProfile);
+  router.put(
+    '/change-password',
+    protect,
+    authorize('superadmin', 'admin'),
+    rateLimiters.adminMutationLimiter,
+    validateChangePassword,
+    controller.changePassword
+  );
+
+  // Admin account management (RBAC: admin can create admin; only superadmin can create superadmin / deactivate / delete)
+  router.get('/admins', protect, authorize('superadmin', 'admin'), controller.listAdmins);
+  router.post(
+    '/admins',
+    protect,
+    authorize('superadmin', 'admin'),
+    rateLimiters.adminMutationLimiter,
+    validateCreateAdmin,
+    controller.createAdmin
+  );
+  router.patch(
+    '/admins/:id/status',
+    protect,
+    authorize('superadmin'),
+    rateLimiters.adminMutationLimiter,
+    validateObjectIdParam,
+    validateAdminStatus,
+    controller.updateAdminStatus
+  );
+  router.delete(
+    '/admins/:id',
+    protect,
+    authorize('superadmin'),
+    rateLimiters.adminMutationLimiter,
+    validateObjectIdParam,
+    controller.deleteAdmin
+  );
+
+  return router;
+};
+
+module.exports = { createAuthRouter };
