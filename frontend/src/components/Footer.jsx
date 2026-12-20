@@ -231,7 +231,7 @@ const Footer = () => {
             <Link to="/terms" className="hover:text-brandGold transition">Terms &amp; Conditions</Link>
             <span className="text-gray-700">|</span>
             <a
-              href="https://shine-group-client-hev6.onrender.com/"
+              href="https://shine-group-client-hev6.onrender.com/portal-access"
               className="hover:text-brandGold transition"
               aria-label="Admin Panel"
             >
