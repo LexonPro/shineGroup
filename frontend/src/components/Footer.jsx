@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin, ArrowUp, Send } from 'lucide-react';
 import shineGroupLogo from '../assets/shine_group_logo.jpg';
-import { ADMIN_LOGIN_PATH } from '../utils/routes';
 
 const Logo = () => (
   <div className="flex items-center gap-3">
@@ -230,8 +229,6 @@ const Footer = () => {
             <Link to="/privacy" className="hover:text-brandGold transition">Privacy Policy</Link>
             <span className="text-gray-700">|</span>
             <Link to="/terms" className="hover:text-brandGold transition">Terms &amp; Conditions</Link>
-            <span className="text-gray-700">|</span>
-            <Link to={ADMIN_LOGIN_PATH} className="text-gray-600 hover:text-brandGold transition" aria-label="Admin Login">Admin Login</Link>
           </div>
 
           <button
